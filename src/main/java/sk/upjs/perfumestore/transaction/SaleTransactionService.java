@@ -112,9 +112,7 @@ public class SaleTransactionService {
             throw new IllegalArgumentException("To change its status, a SaleTransaction must have the status PENDING.");
         }
 
-        saleTransactionDao.changeStatus(saleTransaction.id(), orderStatus);
-        return saleTransactionDao.findById(saleTransaction.id()).status().equals(SaleTransaction.OrderStatus.COMPLETED)
-                || saleTransactionDao.findById(saleTransaction.id()).status().equals(SaleTransaction.OrderStatus.CANCELLED);
+        return saleTransactionDao.changeStatus(saleTransaction.id(), orderStatus);
     }
 
     public List<SaleTransaction> getAllCompletedOrdersForCashier(Long id) {

@@ -9,11 +9,11 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-
-<ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER" pannable="true" stylesheets="@../../css/style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sk.upjs.perfumestore.controller.RegisterController">
+<ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER" pannable="true" stylesheets="@../../css/style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sk.upjs.perfumestore.controller.RegisterController">
    <content>
       <GridPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minWidth="0.0" prefWidth="800.0" stylesheets="@../../css/style.css">
         <columnConstraints>
@@ -56,16 +56,13 @@
                         <Insets />
                      </VBox.margin>
                   </TextField>
-                  <PasswordField fx:id="passwordField" promptText="Password" styleClass="input-field">
-                     <VBox.margin>
-                        <Insets />
-                     </VBox.margin>
-                  </PasswordField>
-                  <PasswordField fx:id="confirmPasswordField" promptText="Confirm password" styleClass="input-field">
-                     <VBox.margin>
-                        <Insets />
-                     </VBox.margin>
-                  </PasswordField>
+                  <HBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" spacing="12.0">
+                     <children>
+                        <PasswordField fx:id="passwordField" maxWidth="1.7976931348623157E308" promptText="Password" styleClass="input-field" HBox.hgrow="ALWAYS" />
+                        <Button mnemonicParsing="false" prefHeight="40.0" styleClass="primary-button" text="Show pass" />
+                     </children>
+                  </HBox>
+                  <PasswordField fx:id="confirmPasswordField" promptText="Confirm password" styleClass="input-field" />
                </children>
                <GridPane.margin>
                   <Insets bottom="10.0" />
@@ -78,7 +75,7 @@
                         <Insets bottom="10.0" />
                      </VBox.margin>
                   </Button>
-                  <Hyperlink styleClass="app-link" onAction="#backToLoginAction" text="Back to login" />
+                  <Hyperlink onAction="#backToLoginAction" styleClass="app-link" text="Back to login" />
                </children>
             </VBox>
          </children>

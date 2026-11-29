@@ -1,6 +1,9 @@
 package sk.upjs.perfumestore.config;
 
 import javafx.scene.control.*;
+import javafx.scene.text.Text;
+import sk.upjs.perfumestore.user.UserAccount;
+
 import java.math.BigDecimal;
 import java.sql.Timestamp;
 import java.time.format.DateTimeFormatter;
@@ -49,6 +52,34 @@ public class UIComponentConfigurator {
                 super.updateItem(date, empty);
 
                 setText(empty || date == null ? null : date.toLocalDateTime().format(formatter));
+            }
+        });
+    }
+
+    public static <T> void setupStatusColumn(TableColumn<T, String> column) {
+        column.setCellFactory(cl -> new TableCell<>() {
+
+            private final Text status = new Text();
+
+            @Override
+            protected void updateItem(String value, boolean empty) {
+                super.updateItem(value, empty);
+
+                if(empty || value == null) {
+                    setGraphic(null);
+                } else {
+                    status.getStyleClass().removeAll("active-status", "inactive-status");
+
+                    if (value.equals("true")) {
+                        status.setText("ACTIVE");
+                        status.getStyleClass().add("active-status");
+                    } else if (value.equals("false")) {
+                        status.setText("INACTIVE");
+                        status.getStyleClass().add("inactive-status");
+                    }
+
+                    setGraphic(status);
+                }
             }
         });
     }

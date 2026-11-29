@@ -1,13 +1,14 @@
 package sk.upjs.perfumestore.user;
 
-import sk.upjs.perfumestore.config.Factory;
 import sk.upjs.perfumestore.exception.BadRequestException;
 
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
 import de.mkammerer.argon2.Argon2;
 import de.mkammerer.argon2.Argon2Factory;
+import sk.upjs.perfumestore.exception.NotFoundException;
 
 public class UserAccountService {
 
@@ -139,5 +140,29 @@ public class UserAccountService {
         }
 
         return userAccountDao.findById(customerId).orElseThrow();
+    }
+
+    public List<UserAccount> getAllEmloyees() {
+        return userAccountDao.findAllByRole(UserAccount.Role.CASHIER);
+    }
+
+    public void changeStatusForEmployer(UserAccount employer) {
+        if (employer == null) {
+            throw new IllegalArgumentException("Employer cannot be null");
+        }
+
+        if (employer.role() != UserAccount.Role.CASHIER) {
+            throw new IllegalArgumentException("User must be a cashier");
+        }
+
+        if (!userAccountDao.existsByEmail(employer.email())) {
+            throw new NotFoundException("Employer does not exist");
+        }
+
+        if (employer.isActive()) {
+            userAccountDao.deactive(employer);
+        } else {
+            userAccountDao.active(employer);
+        }
     }
 }

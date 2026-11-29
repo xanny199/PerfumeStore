@@ -315,7 +315,13 @@ public class JdbcSaleTransactionDAO implements SaleTransactionDAO {
 
         if (status == SaleTransaction.OrderStatus.PENDING) return false;
 
-        String sql = "UPDATE sale_transaction SET status = ?::order_status WHERE id = ?";
+        String sql = """
+                UPDATE sale_transaction
+                SET status = ?::order_status\s
+                WHERE id = ?
+                    AND transaction_type = 'ONLINE_ORDER'
+                    AND status = 'PENDING'
+               \s""";
         int rowsAffected = jdbcTemplate.update(sql, status.name(), id);
 
         if(rowsAffected != 1) return false;

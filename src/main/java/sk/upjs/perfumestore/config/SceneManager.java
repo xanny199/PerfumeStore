@@ -128,7 +128,11 @@ public class SceneManager {
             }
             if (controllerClass.equals(SalesHistoryController.class)) {
                 return new SalesHistoryController(saleTransactionService, this, mainLayoutController);
-            } throw new IllegalArgumentException(
+            }
+            if (controllerClass.equals(EmployeeManagementController.class)) {
+                return new EmployeeManagementController(userAccountService, this);
+            }
+            throw new IllegalArgumentException(
                     "Unknown controller: " + controllerClass.getName()
             );
         });

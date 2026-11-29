@@ -34,6 +34,7 @@
                   <Button fx:id="myOrdersButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#myOrdersButtonOnAction" prefHeight="42.0" styleClass="nav-button" text="My Orders" />
                   <Button fx:id="cashRegisterButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#cashRegisterButtonOnAction" prefHeight="42.0" styleClass="nav-button" text="Cash Register" />
                   <Button fx:id="manageProductsButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#manageProductsButtonOnAction" prefHeight="42.0" styleClass="nav-button" text="Manage Products" />
+                  <Button fx:id="manageEmployersButton" mnemonicParsing="false" onAction="#manageEmployersButtonOnAction" styleClass="nav-button" text="Manage Employers" />
                   <Button fx:id="stockButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#stockButtonOnAction" prefHeight="42.0" styleClass="nav-button" text="Stock" />
                   <Button fx:id="ordersButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#ordersButtonOnAction" prefHeight="42.0" styleClass="nav-button" text="Order Managment" />
                   <Button fx:id="statisticsButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#statisticsButtonOnAction" prefHeight="42.0" styleClass="nav-button" text="Statistics" />

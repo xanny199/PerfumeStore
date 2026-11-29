@@ -107,6 +107,14 @@ public class OrdersDetailsContorller {
 
     public void setPreviousPage(PreviousPage previousPage) {
         this.previousPage = previousPage;
+
+        if (previousPage == PreviousPage.MY_ORDERS) {
+            backButton.setText("Back to orders");
+        } else if (previousPage == PreviousPage.ORDER_MANAGEMENT) {
+            backButton.setText("Back to order management");
+        } else if (previousPage == PreviousPage.SALES_HISTORY) {
+            backButton.setText("Back to sale history");
+        }
     }
 
     @FXML
@@ -125,14 +133,6 @@ public class OrdersDetailsContorller {
         );
 
         initializeTableItems();
-
-        if (previousPage == PreviousPage.MY_ORDERS) {
-            backButton.setText("Back to orders");
-        } else if (previousPage == PreviousPage.ORDER_MANAGEMENT) {
-            backButton.setText("Back to order management");
-        } else if (previousPage == PreviousPage.SALES_HISTORY) {
-            backButton.setText("Back to sale history");
-        }
     }
 
     @FXML

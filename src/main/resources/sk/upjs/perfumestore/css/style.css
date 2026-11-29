@@ -1976,3 +1976,15 @@
 .quantity-spinner > .decrement-arrow-button > .decrement-arrow {
     -fx-background-color: #E5EAF2;
 }
+
+.active-status {
+    -fx-fill: #22c55e;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+}
+
+.inactive-status {
+    -fx-fill: #ef4444;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+}

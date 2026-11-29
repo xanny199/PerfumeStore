@@ -28,6 +28,9 @@ public class MainLayoutController {
     private Button manageProductsButton;
 
     @FXML
+    private Button manageEmployersButton;
+
+    @FXML
     private Button myOrdersButton;
 
     @FXML
@@ -71,6 +74,7 @@ public class MainLayoutController {
                 setButtonVisibility(cashRegisterButton, false);
                 setButtonVisibility(ordersButton, false);
                 setButtonVisibility(manageProductsButton, false);
+                setButtonVisibility(manageEmployersButton, false);
                 setButtonVisibility(statisticsButton, false);
                 setButtonVisibility(stockButton, false);
                 break;
@@ -79,6 +83,7 @@ public class MainLayoutController {
                 setButtonVisibility(cartButton, false);
                 setButtonVisibility(myOrdersButton, false);
                 setButtonVisibility(manageProductsButton, false);
+                setButtonVisibility(manageEmployersButton, false);
                 setButtonVisibility(stockButton, false);
                 break;
             case MANAGER:
@@ -118,6 +123,11 @@ public class MainLayoutController {
     @FXML
     void manageProductsButtonOnAction(ActionEvent event) {
         loadContentPage("/sk/upjs/perfumestore/fxml/manager/product-managment.fxml");
+    }
+
+    @FXML
+    void manageEmployersButtonOnAction(ActionEvent event) {
+        loadContentPage("/sk/upjs/perfumestore/fxml/manager/employee-managment.fxml");
     }
 
     @FXML

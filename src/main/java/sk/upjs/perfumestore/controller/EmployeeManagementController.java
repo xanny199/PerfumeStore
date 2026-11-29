@@ -1,0 +1,181 @@
+package sk.upjs.perfumestore.controller;
+
+import javafx.beans.binding.Bindings;
+import javafx.beans.property.ReadOnlyObjectWrapper;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.scene.control.*;
+import sk.upjs.perfumestore.config.SceneManager;
+import sk.upjs.perfumestore.config.UIComponentConfigurator;
+import sk.upjs.perfumestore.user.UserAccount;
+import sk.upjs.perfumestore.user.UserAccountService;
+
+import java.util.stream.Stream;
+
+public class EmployeeManagementController {
+
+    @FXML
+    private TextField employeeSearchField;
+
+    @FXML
+    private Button addCashierButton;
+
+    @FXML
+    private TableView<UserAccount> employeesTable;
+
+    @FXML
+    private TableColumn<UserAccount, String> nameColumn;
+
+    @FXML
+    private TableColumn<UserAccount, String> emailColumn;
+
+    @FXML
+    private TableColumn<UserAccount, String> phoneColumn;
+
+    @FXML
+    private TableColumn<UserAccount, String> statusColumn;
+
+    @FXML
+    private TableColumn<UserAccount, Void> actionColumn;
+
+
+    private final ObservableList<UserAccount> allEmployees =
+            FXCollections.observableArrayList();
+
+    private final ObservableList<UserAccount> filteredEmployees =
+            FXCollections.observableArrayList();
+
+    private final UserAccountService userAccountService;
+
+    private final SceneManager sceneManager;
+
+    public EmployeeManagementController(UserAccountService userAccountService, SceneManager sceneManager) {
+        this.userAccountService = userAccountService;
+        this.sceneManager = sceneManager;
+    }
+
+    @FXML
+    public void initialize() {
+        loadEmloyees();
+        setupFilterListener();
+
+        employeesTable.setItems(filteredEmployees);
+        employeesTable.setFixedCellSize(40);
+        employeesTable.prefHeightProperty().bind(
+                Bindings.createDoubleBinding(
+                        () -> Math.min(
+                                350.0,
+                                Math.max(85.0, filteredEmployees.size() * 40.0 + 55.0)
+                        ),
+                        filteredEmployees
+                )
+        );
+
+        initializeTable();
+    }
+
+    private void loadEmloyees() {
+        allEmployees.setAll(userAccountService.getAllEmloyees());
+        applyFilters();
+    }
+
+    private void initializeTable() {
+        nameColumn.setCellValueFactory(data ->
+                new ReadOnlyObjectWrapper<>(data.getValue().firstName() + " " + data.getValue().lastName())
+        );
+
+        emailColumn.setCellValueFactory(data ->
+                new ReadOnlyObjectWrapper<>(data.getValue().email()));
+
+        phoneColumn.setCellValueFactory(data ->
+                new ReadOnlyObjectWrapper<>(data.getValue().phone()));
+
+        statusColumn.setCellValueFactory(data ->
+                new ReadOnlyObjectWrapper<>(data.getValue().isActive().toString())
+        );
+        UIComponentConfigurator.setupStatusColumn(statusColumn);
+
+        setupActionColumn();
+    }
+
+    private void applyFilters() {
+        String search = employeeSearchField.getText().trim().toLowerCase();
+
+        Stream<UserAccount> stream = allEmployees.stream();
+
+        if (!search.isEmpty()) {
+            stream = stream.filter(
+                    user -> {
+                        String fullName = (user.firstName() + " " + user.lastName()).toLowerCase();
+                        return fullName.contains(search);
+                    }
+            );
+        }
+
+        filteredEmployees.setAll(stream.toList());
+    }
+
+    private void setupFilterListener() {
+        employeeSearchField.textProperty().addListener(
+                (observable, oldValue, newValue) -> applyFilters()
+        );
+    }
+
+    private void setupActionColumn() {
+        actionColumn.setCellFactory(column -> new TableCell<>() {
+
+            private final Button button = new Button();
+
+            @Override
+            protected void updateItem(Void item, boolean empty) {
+                super.updateItem(item, empty);
+
+                if (empty) {
+                    setGraphic(null);
+                    return;
+                }
+
+                UserAccount cashier = getTableRow().getItem();
+                if (cashier == null) {
+                    setGraphic(null);
+                    return;
+                }
+
+                if (!cashier.isActive()) {
+                    button.setText("Activate");
+                } else {
+                    button.setText("Deactivate");
+                }
+
+                button.getStyleClass().add("secondary-button");
+                button.setOnAction(event -> {
+                    UserAccount selectedCashier = getTableRow().getItem();
+                    if (selectedCashier != null) {
+                        boolean confirm = showAlert("Change cashier status?", "Cashier: " + cashier.firstName() + " " + cashier.lastName());
+                        if (!confirm) return;
+                        userAccountService.changeStatusForEmployer(selectedCashier);
+                        loadEmloyees();
+                    }
+                });
+
+                setGraphic(button);
+            }
+        });
+    }
+
+    private boolean showAlert(String header, String message) {
+        Alert confirmation = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmation.setTitle("Perfume Store");
+        confirmation.setHeaderText(header);
+        confirmation.setContentText(message);
+
+        return confirmation.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK;
+    }
+
+    @FXML
+    void addCashierButtonOnAction(ActionEvent event) {
+
+    }
+}
