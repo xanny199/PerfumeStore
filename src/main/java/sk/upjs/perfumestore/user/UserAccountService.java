@@ -165,4 +165,37 @@ public class UserAccountService {
             userAccountDao.active(employer);
         }
     }
+
+    public UserAccount createEmployeeAccount(String firstName, String lastName, String email, String phone, String password) {
+        if (firstName == null || firstName.isBlank()
+                || lastName == null || lastName.isBlank()
+                || email == null || email.isBlank()) {
+            throw new BadRequestException("Please fill all required fields");
+        }
+
+        String cleanEmail = email.trim().toLowerCase();
+        String cleanPhone = (phone == null || phone.isBlank()) ? null : phone.trim();
+
+        if (password == null || password.isBlank() || password.length() < 8) {
+            throw new BadRequestException("Password must be at least 8 characters long");
+        }
+
+        if (userAccountDao.existsByEmail(cleanEmail)) {
+            throw new BadRequestException("User with this email already exists");
+        }
+
+        String passwordHash = argon2.hash(10, 65536, 1, password.toCharArray());
+
+        UserAccount newCashier = new UserAccount(
+                null,
+                cleanEmail,
+                firstName.trim(),
+                lastName.trim(),
+                cleanPhone,
+                UserAccount.Role.CASHIER,
+                true
+        );
+
+        return userAccountDao.create(newCashier, passwordHash);
+    }
 }

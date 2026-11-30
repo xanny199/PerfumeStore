@@ -235,4 +235,28 @@ public class SceneManager {
 
         return root;
     }
+
+    public boolean showAddEmployeeDialogs() throws IOException {
+        var loader = new FXMLLoader(getClass().getResource("/sk/upjss/perfumestore/fxml/dialogs/employee-edit.fxml"));
+
+        loader.setControllerFactory(controllerClass -> {
+            if(controllerClass.equals(EmployeeEditController.class)) {
+                return new EmployeeEditController(userAccountService);
+            } throw new IllegalArgumentException(
+                    "Unknown controller: " + controllerClass.getName()
+            );
+        });
+
+        Parent root = loader.load();
+
+        Stage dialogStage = new Stage();
+        dialogStage.setTitle("Add Employee");
+        dialogStage.initModality(Modality.APPLICATION_MODAL);
+        dialogStage.setScene(new Scene(root));
+        dialogStage.centerOnScreen();
+        dialogStage.showAndWait();
+
+        EmployeeEditController controller = loader.getController();
+        return controller.isCreated();
+    }
 }

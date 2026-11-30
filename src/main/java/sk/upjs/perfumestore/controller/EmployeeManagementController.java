@@ -12,6 +12,7 @@ import sk.upjs.perfumestore.config.UIComponentConfigurator;
 import sk.upjs.perfumestore.user.UserAccount;
 import sk.upjs.perfumestore.user.UserAccountService;
 
+import java.io.IOException;
 import java.util.stream.Stream;
 
 public class EmployeeManagementController {
@@ -176,6 +177,13 @@ public class EmployeeManagementController {
 
     @FXML
     void addCashierButtonOnAction(ActionEvent event) {
-
+        try {
+            boolean created = sceneManager.showAddEmployeeDialogs();
+            if (created) {
+                loadEmloyees();
+            }
+        } catch (IOException e) {
+            throw new IllegalStateException("Failed to open Add Cashier dialogs", e);
+        }
     }
 }
