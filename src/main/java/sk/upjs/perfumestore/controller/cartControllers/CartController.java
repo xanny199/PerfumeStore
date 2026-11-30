@@ -11,13 +11,16 @@ import sk.upjs.perfumestore.cart.Cart;
 import sk.upjs.perfumestore.cart.CartItem;
 import sk.upjs.perfumestore.cart.CartService;
 import sk.upjs.perfumestore.config.SceneManager;
+import sk.upjs.perfumestore.exception.NotFoundException;
 import sk.upjs.perfumestore.product.Product;
 import sk.upjs.perfumestore.product.ProductService;
+import sk.upjs.perfumestore.transaction.SaleTransactionService;
 import sk.upjs.perfumestore.user.DeliveryAddress;
 import sk.upjs.perfumestore.user.DeliveryAddressService;
 import sk.upjs.perfumestore.user.UserAccount;
 
 import java.io.IOException;
+import java.io.NotActiveException;
 import java.math.BigDecimal;
 import java.util.List;
 
@@ -48,10 +51,13 @@ public class CartController {
 
     private final UserAccount  currentUser;
 
-    public CartController(CartService cartService, ProductService productService, DeliveryAddressService deliveryAddressService, SceneManager sceneManager, UserAccount userAccount) {
+    private final SaleTransactionService saleTransactionService;
+
+    public CartController(CartService cartService, ProductService productService, DeliveryAddressService deliveryAddressService, SaleTransactionService saleTransactionService, SceneManager sceneManager, UserAccount userAccount) {
         this.cartService = cartService;
         this.productService = productService;
         this.deliveryAddressService = deliveryAddressService;
+        this.saleTransactionService = saleTransactionService;
         this.sceneManager = sceneManager;
         this.currentUser = userAccount;
     }
@@ -88,7 +94,18 @@ public class CartController {
 
     @FXML
     void placeOrderButtonOnAction(){
-
+        DeliveryAddress deliveryAddress = deliveryAddressComboBox.getValue();
+        if (deliveryAddress == null){
+            showAlert(Alert.AlertType.WARNING,"No address","Please select a delivery address");
+            return;
+        }
+        try{
+            saleTransactionService.placeOnlineOrder(currentUser.id(),deliveryAddress.id());
+            loadCartItems();
+            showAlert(Alert.AlertType.INFORMATION,"Success","Your order has been placed successfully");
+        }catch (IllegalArgumentException | IllegalStateException | NotFoundException e){
+            showAlert(Alert.AlertType.ERROR,"Error",e.getMessage());
+        }
     }
 
     @FXML

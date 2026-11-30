@@ -44,7 +44,10 @@ public class UserAccountService {
             throw new BadRequestException("Invalid email or password");
         }
 
-        if (!argon2.verify(user.passwordHash(), userAccountPassword)) {
+        String passwordHash = userAccountDao.findHashByEmail(cleanUserAccountEmail)
+                .orElseThrow(() -> new BadRequestException("Invalid email or password"));
+
+        if (!argon2.verify(passwordHash, userAccountPassword)) {
             throw new BadRequestException("Invalid email or password");
         }
 
@@ -72,9 +75,9 @@ public class UserAccountService {
         }
         String passwordHash = argon2.hash(10, 65536, 1, password.toCharArray());
 
-        UserAccount newUser = new UserAccount(null, cleanEmail, passwordHash, firstName.trim(), lastName.trim(), cleanPhone, UserAccount.Role.CLIENT, true);
+        UserAccount newUser = new UserAccount(null, cleanEmail, firstName.trim(), lastName.trim(), cleanPhone, UserAccount.Role.CLIENT, true);
 
-        return userAccountDao.create(newUser);
+        return userAccountDao.create(newUser, passwordHash);
     }
 
     public UserAccount updateAccount(UserAccount currentUser, String firstName, String lastName, String phone, String currentPassword, String newPassword, String confirmPassword) {
@@ -113,17 +116,16 @@ public class UserAccountService {
         if (currentPassword == null || currentPassword.isBlank()) {
             throw new BadRequestException("Current password is required to save changes");
         }
-        if (!argon2.verify(currentUser.passwordHash(), currentPassword)) {
+        String currentPasswordHash = userAccountDao.findHashByEmail(currentUser.email())
+                .orElseThrow(() -> new NotFoundException("User account not found"));
+
+        if (!argon2.verify(currentPasswordHash, currentPassword)) {
             throw new BadRequestException("Current password is incorrect");
         }
-        String passwordHashToSave = isPasswordChangeRequested
-                ? argon2.hash(10, 65536, 1, newPassword.toCharArray())
-                : currentUser.passwordHash();
 
         UserAccount updated = new UserAccount(
                 currentUser.id(),
                 currentUser.email(),
-                passwordHashToSave,
                 cleanFirstName,
                 cleanLastName,
                 cleanPhone,
@@ -131,6 +133,12 @@ public class UserAccountService {
                 currentUser.isActive()
         );
         userAccountDao.update(updated);
+
+        if (isPasswordChangeRequested) {
+            String newPasswordHash = argon2.hash(10, 65536, 1, newPassword.toCharArray());
+            userAccountDao.updatePasswordHash(currentUser.id(), newPasswordHash);
+        }
+
         return updated;
     }
 

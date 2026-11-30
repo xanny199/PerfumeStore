@@ -26,17 +26,34 @@ public class RegisterController {
     private TextField phoneField;
 
     @FXML
+    private TextField passwordVisibleField;
+
+    @FXML
     private PasswordField passwordField;
+
+    @FXML
+    private TextField confirmPasswordVisibleField;
 
     @FXML
     private PasswordField confirmPasswordField;
 
+    @FXML
+    private Button togglePasswordsButton;
+
     private final UserAccountService userAccountService;
 
     private final SceneManager sceneManager;
+
+    private boolean visibility;
     public RegisterController(UserAccountService userAccountService, SceneManager sceneManager) {
         this.userAccountService = userAccountService;
         this.sceneManager = sceneManager;
+    }
+
+    @FXML
+    private void initialize() {
+        passwordField.textProperty().bindBidirectional(passwordVisibleField.textProperty());
+        confirmPasswordField.textProperty().bindBidirectional(confirmPasswordVisibleField.textProperty());
     }
 
     private void showAlert(String header, String message) {
@@ -83,6 +100,22 @@ public class RegisterController {
     void backToLoginAction(ActionEvent event) throws IOException {
         Stage stage = (Stage) emailField.getScene().getWindow();
         sceneManager.showLogin(stage);
+    }
+
+    @FXML
+    void togglePasswordsAction(ActionEvent event) {
+        visibility = !visibility;
+        setPasswordFieldVisible(passwordField,passwordVisibleField,visibility);
+        setPasswordFieldVisible(confirmPasswordField,confirmPasswordVisibleField,visibility);
+        togglePasswordsButton.setText(visibility ? "Hide Pass" : "Show Pass");
+    }
+
+
+    private void setPasswordFieldVisible(PasswordField hidden,TextField visible,boolean show) {
+        visible.setVisible(show);
+        visible.setManaged(show);
+        hidden.setVisible(!show);
+        hidden.setManaged(!show);
     }
 
 }

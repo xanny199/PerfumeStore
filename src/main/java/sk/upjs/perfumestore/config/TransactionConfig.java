@@ -18,6 +18,11 @@ public class TransactionConfig {
 
     @Bean
     public SaleTransactionService saleTransactionService() {
-        return new SaleTransactionService(Factory.INSTANCE.getSaleTransactionDao(), Factory.INSTANCE.getUserAccountDao());
+        return new SaleTransactionService(
+                Factory.INSTANCE.getSaleTransactionDao(),
+                Factory.INSTANCE.getUserAccountDao(),
+                Factory.INSTANCE.getCartDao(),
+                Factory.INSTANCE.getProductDao()
+                );
     }
 }

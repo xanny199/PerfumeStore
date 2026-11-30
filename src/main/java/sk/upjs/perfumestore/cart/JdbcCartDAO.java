@@ -56,7 +56,9 @@ public class JdbcCartDAO implements CartDAO {
                     ci.quantity AS ci_quantity
                     FROM cart c
                     LEFT JOIN cart_item ci ON c.id = ci.cart_id
+                    LEFT JOIN product p ON p.id = ci.product_id
                     WHERE c.user_id = ?
+                    ORDER BY p.brand,p.name
                 """;
 
         List<Cart> cart = jdbcTemplate.query(sql, extractor, userId);

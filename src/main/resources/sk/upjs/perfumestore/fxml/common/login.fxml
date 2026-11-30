@@ -12,6 +12,7 @@
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
@@ -60,11 +61,17 @@
                         <String fx:value="input-field" />
                      </styleClass>
                   </TextField>
-                  <PasswordField fx:id="loginPasswordTextField" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="50.0" prefWidth="520.0" promptText="Enter your password" styleClass="input-field">
-                     <VBox.margin>
-                        <Insets />
-                     </VBox.margin>
-                  </PasswordField>
+                  <HBox alignment="CENTER_LEFT" maxHeight="-Infinity" maxWidth="-Infinity" prefWidth="520.0" spacing="12.0">
+                     <children>
+                        <StackPane maxWidth="1.7976931348623157E308" minWidth="0.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <TextField fx:id="loginPasswordVisibleField" managed="false" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="50.0" promptText="Enter your password" styleClass="input-field" visible="false" />
+                              <PasswordField fx:id="loginPasswordTextField" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="50.0" promptText="Enter your password" styleClass="input-field" />
+                           </children>
+                        </StackPane>
+                        <Button fx:id="togglePasswordButton" minWidth="-Infinity" mnemonicParsing="false" onAction="#togglePasswordAction" prefHeight="50.0" styleClass="primary-button" text="Show pass" />
+                     </children>
+                  </HBox>
                </children>
             </VBox>
             <Button fx:id="signInButton" defaultButton="true" alignment="CENTER" contentDisplay="TOP" mnemonicParsing="false" onAction="#signInButtonOnAction" prefHeight="44.0" prefWidth="150.0" styleClass="primary-button" text="Sign in" GridPane.halignment="RIGHT" GridPane.hgrow="NEVER" GridPane.rowIndex="2" GridPane.valignment="BOTTOM" GridPane.vgrow="NEVER">

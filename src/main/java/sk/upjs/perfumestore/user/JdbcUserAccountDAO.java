@@ -19,7 +19,6 @@ public class JdbcUserAccountDAO implements UserAccountDAO {
             return new UserAccount(
                     rs.getLong("id"),
                     rs.getString("email"),
-                    rs.getString("password_hash"),
                     rs.getString("first_name"),
                     rs.getString("last_name"),
                     rs.getString("phone"),
@@ -47,7 +46,6 @@ public class JdbcUserAccountDAO implements UserAccountDAO {
                 SELECT\s
                     id,
                     email,
-                    password_hash,
                     first_name,
                     last_name,
                     phone,
@@ -79,7 +77,6 @@ public class JdbcUserAccountDAO implements UserAccountDAO {
                 SELECT\s
                     id,
                     email,
-                    password_hash,
                     first_name,
                     last_name,
                     phone,
@@ -98,12 +95,30 @@ public class JdbcUserAccountDAO implements UserAccountDAO {
     }
 
     @Override
+    public Optional<String> findHashByEmail(String email) {
+        if (email == null ||  email.isBlank()) {
+            throw new IllegalArgumentException("Email must not be null or blank");
+        }
+        String sql = """
+                SELECT password_hash
+                FROM user_account
+                WHERE email=?
+                """;
+
+        var resultSQL = jdbcTemplate.queryForList(sql, String.class, email);
+        if (resultSQL.isEmpty()) {
+            return Optional.empty();
+        } else {
+            return Optional.of(resultSQL.getFirst());
+        }
+    }
+
+    @Override
     public List<UserAccount> findAll() {
         String sql = """
                 SELECT\s
                     id,
                     email,
-                    password_hash,
                     first_name,
                     last_name,
                     phone,
@@ -126,7 +141,6 @@ public class JdbcUserAccountDAO implements UserAccountDAO {
                 SELECT\s
                     id,
                     email,
-                    password_hash,
                     first_name,
                     last_name,
                     phone,
@@ -146,7 +160,6 @@ public class JdbcUserAccountDAO implements UserAccountDAO {
                 SELECT\s
                     id,
                     email,
-                    password_hash,
                     first_name,
                     last_name,
                     phone,
@@ -182,7 +195,7 @@ public class JdbcUserAccountDAO implements UserAccountDAO {
     }
 
     @Override
-    public UserAccount create(UserAccount userAccount) {
+    public UserAccount create(UserAccount userAccount, String passwordHash) {
         if (userAccount == null) {
             throw new IllegalArgumentException("UserAccount cannot be null");
         }
@@ -192,6 +205,7 @@ public class JdbcUserAccountDAO implements UserAccountDAO {
         }
 
         validateUserAccountData(userAccount);
+        validatePasswordHash(passwordHash);
 
         String sql = """
                 INSERT INTO user_account\s
@@ -204,7 +218,7 @@ public class JdbcUserAccountDAO implements UserAccountDAO {
         jdbcTemplate.update(connection -> {
             var ps = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
             ps.setString(1, userAccount.email());
-            ps.setString(2, userAccount.passwordHash());
+            ps.setString(2, passwordHash);
             ps.setString(3, userAccount.firstName());
             ps.setString(4, userAccount.lastName());
             ps.setString(5, userAccount.phone());
@@ -224,14 +238,13 @@ public class JdbcUserAccountDAO implements UserAccountDAO {
 
         String sql = """
                 UPDATE user_account
-                SET email=?, password_hash=?, first_name=?, last_name=?, phone=?, role=CAST(? AS user_role), is_active=?
+                SET email=?, first_name=?, last_name=?, phone=?, role=CAST(? AS user_role), is_active=?
                 WHERE id=?
                 """;
 
         var affectedRows = jdbcTemplate.update(
                 sql,
                 userAccount.email(),
-                userAccount.passwordHash(),
                 userAccount.firstName(),
                 userAccount.lastName(),
                 userAccount.phone(),
@@ -240,6 +253,24 @@ public class JdbcUserAccountDAO implements UserAccountDAO {
                 userAccount.id()
         );
 
+        if (affectedRows == 0) throw new RuntimeException("UserAccount was not found");
+    }
+
+    @Override
+    public void updatePasswordHash(Long id, String passwordHash) {
+        if (id == null || id <= 0) {
+            throw new IllegalArgumentException("Id must be greater than zero");
+        }
+
+        validatePasswordHash(passwordHash);
+
+        String sql = """
+                UPDATE user_account
+                SET password_hash=?
+                WHERE id=?
+                """;
+
+        var affectedRows = jdbcTemplate.update(sql, passwordHash, id);
         if (affectedRows == 0) throw new RuntimeException("UserAccount was not found");
     }
 
@@ -298,10 +329,6 @@ public class JdbcUserAccountDAO implements UserAccountDAO {
             throw new IllegalArgumentException("Email must not be null or blank");
         }
 
-        if (userAccount.passwordHash() == null || userAccount.passwordHash().isBlank()) {
-            throw new IllegalArgumentException("Password hash must not be null or blank");
-        }
-
         if (userAccount.firstName() == null || userAccount.firstName().isBlank()) {
             throw new IllegalArgumentException("First name must not be null or blank");
         }
@@ -312,6 +339,12 @@ public class JdbcUserAccountDAO implements UserAccountDAO {
 
         if (userAccount.role() == null) {
             throw new IllegalArgumentException("Role must not be null");
+        }
+    }
+
+    private void validatePasswordHash(String passwordHash) {
+        if (passwordHash == null || passwordHash.isBlank()) {
+            throw new IllegalArgumentException("Password hash must not be null or blank");
         }
     }
 }

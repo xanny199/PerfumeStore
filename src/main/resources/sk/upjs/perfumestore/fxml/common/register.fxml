@@ -11,6 +11,7 @@
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
 <ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER" pannable="true" stylesheets="@../../css/style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sk.upjs.perfumestore.controller.RegisterController">
@@ -56,13 +57,31 @@
                         <Insets />
                      </VBox.margin>
                   </TextField>
-                  <HBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" spacing="12.0">
+                  <GridPane hgap="12.0" maxWidth="1.7976931348623157E308" vgap="15.0">
+                     <columnConstraints>
+                        <ColumnConstraints hgrow="ALWAYS" minWidth="0.0" />
+                        <ColumnConstraints hgrow="NEVER" />
+                     </columnConstraints>
+                     <rowConstraints>
+                        <RowConstraints vgrow="NEVER" />
+                        <RowConstraints vgrow="NEVER" />
+                     </rowConstraints>
                      <children>
-                        <PasswordField fx:id="passwordField" maxWidth="1.7976931348623157E308" promptText="Password" styleClass="input-field" HBox.hgrow="ALWAYS" />
-                        <Button mnemonicParsing="false" prefHeight="40.0" styleClass="primary-button" text="Show pass" />
+                        <StackPane maxWidth="1.7976931348623157E308" minWidth="0.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                           <children>
+                              <TextField fx:id="passwordVisibleField" managed="false" maxWidth="1.7976931348623157E308" minWidth="0.0" promptText="Password" styleClass="input-field" visible="false" />
+                              <PasswordField fx:id="passwordField" maxWidth="1.7976931348623157E308" minWidth="0.0" promptText="Password" styleClass="input-field" />
+                           </children>
+                        </StackPane>
+                        <Button fx:id="togglePasswordsButton" minWidth="-Infinity" mnemonicParsing="false" onAction="#togglePasswordsAction" prefHeight="40.0" styleClass="primary-button" text="Show pass" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                        <StackPane maxWidth="1.7976931348623157E308" minWidth="0.0" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                           <children>
+                              <TextField fx:id="confirmPasswordVisibleField" managed="false" maxWidth="1.7976931348623157E308" minWidth="0.0" promptText="Confirm password" styleClass="input-field" visible="false" />
+                              <PasswordField fx:id="confirmPasswordField" maxWidth="1.7976931348623157E308" minWidth="0.0" promptText="Confirm password" styleClass="input-field" />
+                           </children>
+                        </StackPane>
                      </children>
-                  </HBox>
-                  <PasswordField fx:id="confirmPasswordField" promptText="Confirm password" styleClass="input-field" />
+                  </GridPane>
                </children>
                <GridPane.margin>
                   <Insets bottom="10.0" />
