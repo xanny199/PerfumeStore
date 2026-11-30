@@ -237,7 +237,7 @@ public class SceneManager {
     }
 
     public boolean showAddEmployeeDialogs() throws IOException {
-        var loader = new FXMLLoader(getClass().getResource("/sk/upjss/perfumestore/fxml/dialogs/employee-edit.fxml"));
+        var loader = new FXMLLoader(getClass().getResource("/sk/upjs/perfumestore/fxml/dialogs/employee-edit.fxml"));
 
         loader.setControllerFactory(controllerClass -> {
             if(controllerClass.equals(EmployeeEditController.class)) {
