@@ -124,7 +124,7 @@ public class SceneManager {
                 return new OrderManagementController(saleTransactionService, userAccountService, this, mainLayoutController);
             }
             if(controllerClass.equals(CartController.class)) {
-                return new CartController(cartService, productService, deliveryAddressService, this, currentUserAccount);
+                return new CartController(cartService, productService, deliveryAddressService, saleTransactionService, this, currentUserAccount);
             }
             if (controllerClass.equals(SalesHistoryController.class)) {
                 return new SalesHistoryController(saleTransactionService, this, mainLayoutController);

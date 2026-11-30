@@ -8,6 +8,8 @@ public interface UserAccountDAO {
 
     Optional<UserAccount> findByEmail(String email);
 
+    Optional<String> findHashByEmail(String email);
+
     List<UserAccount> findAll();
 
     List<UserAccount> findAllByRole(UserAccount.Role role);
@@ -16,9 +18,11 @@ public interface UserAccountDAO {
 
     boolean existsByEmail(String email);
 
-    UserAccount create(UserAccount userAccount);
+    UserAccount create(UserAccount userAccount, String passwordHash);
 
     void update(UserAccount userAccount);
+
+    void updatePasswordHash(Long id, String passwordHash);
 
     void deactive(UserAccount userAccount);
 

@@ -1,8 +1,13 @@
 package sk.upjs.perfumestore.transaction;
 
 import org.springframework.transaction.annotation.Transactional;
+import sk.upjs.perfumestore.cart.Cart;
+import sk.upjs.perfumestore.cart.CartDAO;
+import sk.upjs.perfumestore.cart.CartItem;
 import sk.upjs.perfumestore.exception.NotFoundException;
 import sk.upjs.perfumestore.product.Product;
+import sk.upjs.perfumestore.product.ProductDAO;
+import sk.upjs.perfumestore.user.DeliveryAddress;
 import sk.upjs.perfumestore.user.UserAccount;
 import sk.upjs.perfumestore.user.UserAccountDAO;
 
@@ -15,10 +20,14 @@ public class SaleTransactionService {
 
     private final SaleTransactionDAO saleTransactionDao;
     private final UserAccountDAO userAccountDao;
+    private final CartDAO cartDao;
+    private final ProductDAO productDao;
 
-    public SaleTransactionService(SaleTransactionDAO saleTransactionDao, UserAccountDAO userAccountDao) {
+    public SaleTransactionService(SaleTransactionDAO saleTransactionDao, UserAccountDAO userAccountDao, CartDAO cartDao, ProductDAO productDao) {
         this.saleTransactionDao = saleTransactionDao;
         this.userAccountDao = userAccountDao;
+        this.cartDao = cartDao;
+        this.productDao = productDao;
     }
 
     public List<SaleTransaction> getUserOrders(Long userId) {
@@ -137,4 +146,52 @@ public class SaleTransactionService {
                         && order.transactionType().equals(SaleTransaction.TransactionType.IN_STORE_SALE))
                 .toList();
     }
+
+    @Transactional
+    public SaleTransaction placeOnlineOrder(Long customerId, Long deliveryAddressId) {
+        if (customerId == null || customerId <= 0) {
+            throw new IllegalArgumentException("Invalid customer id");
+        }
+        if (deliveryAddressId == null || deliveryAddressId <= 0) {
+            throw new IllegalArgumentException("Invalid delivery address id");
+        }
+
+        Cart cart = cartDao.findByUserId(customerId).orElseThrow(() -> new NotFoundException("There is no cart with this id"));
+        if(cart.items().isEmpty()) {
+            throw new NotFoundException("Cart is empty");
+        }
+        List<TransactionItem> items = new ArrayList<>();
+        BigDecimal total = BigDecimal.ZERO;
+        for(CartItem item : cart.items()) {
+            Product product = productDao.findById(item.productId()).orElseThrow(() -> new NotFoundException("There is no product with this id" + item.productId()));
+            items.add(new TransactionItem(
+                    null,
+                    null,
+                    product.id(),
+                    item.quantity(),
+                    product.price()
+            ));
+            total = total.add(product.price().multiply(BigDecimal.valueOf(item.quantity())));
+        }
+        SaleTransaction order = new SaleTransaction(
+                null,
+                customerId,
+                null,
+                SaleTransaction.TransactionType.ONLINE_ORDER,
+                deliveryAddressId,
+                null,
+                SaleTransaction.OrderStatus.PENDING,
+                total,
+                items
+        );
+        SaleTransaction saved = saleTransactionDao.save(order);
+        cartDao.clearAll(cart.id());
+        return saved;
+    }
 }
+
+
+
+
+
+

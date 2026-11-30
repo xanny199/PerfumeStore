@@ -23,11 +23,23 @@ public class LoginController {
     private PasswordField loginPasswordTextField;
 
     @FXML
+    private TextField loginPasswordVisibleField;
+
+    @FXML
     private Button signInButton;
+
+    @FXML
+    private Button togglePasswordButton;
 
     private final UserAccountService userAccountService;
     private final SceneManager sceneManager;
+    private boolean visible;
 
+
+    @FXML
+    public void initialize() {
+        loginPasswordTextField.textProperty().bindBidirectional(loginPasswordVisibleField.textProperty());
+    }
     public LoginController(UserAccountService userAccountService, SceneManager sceneManager) {
         this.userAccountService = userAccountService;
         this.sceneManager = sceneManager;
@@ -68,6 +80,20 @@ public class LoginController {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    @FXML
+    void togglePasswordAction(ActionEvent event) {
+        visible = !visible;
+        setPasswordFieldVisible(loginPasswordTextField,loginPasswordVisibleField,visible);
+        togglePasswordButton.setText(visible ? "Hide Pass" : "Show Pass");
+    }
+
+    private void setPasswordFieldVisible(PasswordField hidden,TextField visible,boolean show) {
+        visible.setVisible(show);
+        visible.setManaged(show);
+        hidden.setVisible(!show);
+        hidden.setManaged(!show);
     }
 
 }
