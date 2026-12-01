@@ -46,4 +46,8 @@ public class ProductService {
 
         return (product.currentStock() - count) >= 0;
     }
+
+    public List<Product> getAllProducts() {
+        return productDAO.findAll();
+    }
 }

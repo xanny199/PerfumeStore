@@ -1988,3 +1988,9 @@
     -fx-font-weight: bold;
     -fx-font-size: 13px;
 }
+
+.out-off-stock {
+    -fx-fill: #ffff00;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+}

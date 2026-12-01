@@ -9,17 +9,16 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-
-<VBox maxWidth="1.7976931348623157E308" minWidth="0.0" prefWidth="750.0" spacing="18.0" styleClass="stock-root" stylesheets="@../../css/style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+<VBox maxWidth="1.7976931348623157E308" minWidth="0.0" prefWidth="750.0" spacing="18.0" styleClass="stock-root" stylesheets="@../../css/style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sk.upjs.perfumestore.controller.StockManagementController">
    <children>
       <Label styleClass="page-title" text="Stock Management" />
       <HBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" minWidth="0.0" spacing="10.0">
          <children>
             <TextField fx:id="productSearchField" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="40.0" promptText="Search product..." styleClass="input-field" HBox.hgrow="ALWAYS" />
-            <Button fx:id="addSupplyButton" minHeight="-Infinity" mnemonicParsing="false" prefHeight="40.0" styleClass="primary-button" text="+ Add Supply" />
+            <Button fx:id="addSupplyButton" minHeight="-Infinity" mnemonicParsing="false" onAction="#addSupplyButtonOnAction" prefHeight="40.0" styleClass="primary-button" text="+ Add New Supply" />
          </children>
       </HBox>
-      <TableView fx:id="stockTable" maxWidth="1.7976931348623157E308" minHeight="180.0" minWidth="0.0" prefHeight="350.0" VBox.vgrow="NEVER">
+      <TableView fx:id="stockTable" maxWidth="1.7976931348623157E308" minWidth="0.0" VBox.vgrow="NEVER">
         <columns>
             <TableColumn fx:id="productColumn" prefWidth="75.0" text="Product" />
           <TableColumn fx:id="brandColumn" prefWidth="75.0" text="Brand" />

@@ -3,13 +3,13 @@ package sk.upjs.perfumestore.app;
 import javafx.application.Application;
 import javafx.stage.Stage;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
-import sk.upjs.perfumestore.cart.CartDAO;
 import sk.upjs.perfumestore.cart.CartService;
 import sk.upjs.perfumestore.config.Factory;
 import sk.upjs.perfumestore.config.SceneManager;
 import sk.upjs.perfumestore.config.TransactionConfig;
 import sk.upjs.perfumestore.product.ProductService;
 import sk.upjs.perfumestore.product.productImage.ProductImageService;
+import sk.upjs.perfumestore.supply.StockSupplyService;
 import sk.upjs.perfumestore.user.DeliveryAddressService;
 import sk.upjs.perfumestore.transaction.SaleTransactionService;
 import sk.upjs.perfumestore.user.UserAccountService;
@@ -40,13 +40,17 @@ public class PerfumeStoreApp extends Application {
         CartService cartService =
                 new CartService(Factory.INSTANCE.getCartDao());
 
+        StockSupplyService stockSupplyService =
+                springContext.getBean(StockSupplyService.class);
+
         SceneManager sceneManager = new SceneManager(
                 userAccountService,
                 productService,
                 productImageService,
                 deliveryAddressService,
                 saleTransactionService,
-                cartService
+                cartService,
+                stockSupplyService
         );
 
         sceneManager.showLogin(stage);

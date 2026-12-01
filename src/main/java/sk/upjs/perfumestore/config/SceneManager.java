@@ -14,8 +14,10 @@ import sk.upjs.perfumestore.controller.MyOrdersControllers.MyOrdersController;
 import sk.upjs.perfumestore.controller.OrdersDetailsContorller;
 import sk.upjs.perfumestore.controller.cartControllers.CartController;
 import sk.upjs.perfumestore.controller.cartControllers.CartItemController;
+import sk.upjs.perfumestore.product.Product;
 import sk.upjs.perfumestore.product.ProductService;
 import sk.upjs.perfumestore.product.productImage.ProductImageService;
+import sk.upjs.perfumestore.supply.StockSupplyService;
 import sk.upjs.perfumestore.transaction.SaleTransaction;
 import sk.upjs.perfumestore.transaction.SaleTransactionService;
 import sk.upjs.perfumestore.user.DeliveryAddressService;
@@ -39,13 +41,16 @@ public class SceneManager {
 
     private final CartService cartService;
 
-    public SceneManager(UserAccountService userAccountService, ProductService productService, ProductImageService productImageService, DeliveryAddressService deliveryAddressService, SaleTransactionService saleTransactionService, CartService cartService) {
+    private final StockSupplyService stockSupplyService;
+
+    public SceneManager(UserAccountService userAccountService, ProductService productService, ProductImageService productImageService, DeliveryAddressService deliveryAddressService, SaleTransactionService saleTransactionService, CartService cartService, StockSupplyService stockSupplyService) {
         this.userAccountService = userAccountService;
         this.productService = productService;
         this.productImageService = productImageService;
         this.deliveryAddressService = deliveryAddressService;
         this.saleTransactionService = saleTransactionService;
         this.cartService = cartService;
+        this.stockSupplyService = stockSupplyService;
     }
 
     public void showLogin(Stage stage) throws IOException {
@@ -131,6 +136,9 @@ public class SceneManager {
             }
             if (controllerClass.equals(EmployeeManagementController.class)) {
                 return new EmployeeManagementController(userAccountService, this);
+            }
+            if (controllerClass.equals(StockManagementController.class)) {
+                return new StockManagementController(productService, this);
             }
             throw new IllegalArgumentException(
                     "Unknown controller: " + controllerClass.getName()
@@ -257,6 +265,34 @@ public class SceneManager {
         dialogStage.showAndWait();
 
         EmployeeEditController controller = loader.getController();
+        return controller.isCreated();
+    }
+
+    public boolean showAddSupplyDialogs(Product selectedProduct) throws IOException {
+        var loader = new FXMLLoader(getClass().getResource("/sk/upjs/perfumestore/fxml/dialogs/supply-edit.fxml"));
+
+        loader.setControllerFactory(controllerClass -> {
+            if(controllerClass.equals(SupplyEditController.class)) {
+                return new SupplyEditController(productService, stockSupplyService);
+            } throw new IllegalArgumentException(
+                    "Unknown controller: " + controllerClass.getName()
+            );
+        });
+
+        Parent root = loader.load();
+
+        SupplyEditController controller = loader.getController();
+        if (selectedProduct != null) {
+            controller.setSelectedProduct(selectedProduct);
+        }
+
+        Stage dialogStage = new Stage();
+        dialogStage.setTitle("Add Supply");
+        dialogStage.initModality(Modality.APPLICATION_MODAL);
+        dialogStage.setScene(new Scene(root));
+        dialogStage.centerOnScreen();
+        dialogStage.showAndWait();
+
         return controller.isCreated();
     }
 }

@@ -142,6 +142,17 @@ public class JdbcProductDAO implements ProductDAO {
     }
 
     @Override
+    public int increaseStock(Long productId, Integer quantity) {
+        String sql = """
+                UPDATE product
+                SET current_stock = current_stock + ?
+                WHERE id = ?
+                """;
+
+        return jdbcTemplate.update(sql, quantity, productId);
+    }
+
+    @Override
     public Boolean deleteById(Long id) {
         if(id == null || id <= 0) {
             throw new IllegalArgumentException("id must be greater than zero");

@@ -11,6 +11,8 @@ public interface ProductDAO {
 
     Product save(Product product);
 
+    int increaseStock (Long productId, Integer quantity);
+
     Boolean deleteById(Long id);
 
     List<Product> findByNote(FragranceNote note);
