@@ -82,7 +82,7 @@ public class ProductService {
 
     public Product createProduct(String name, String brand, Product.CategoryType category,
                                  Product.TargetAudience audience, Integer volume, BigDecimal price,
-                                 Integer releaseYear, String description, boolean isAvailable) {
+                                 Integer releaseYear, String description,Integer quantity) {
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Product name must not be null or blank");
         }
@@ -108,6 +108,9 @@ public class ProductService {
         if (releaseYear == null || releaseYear <= 1980 || releaseYear > currentYear) {
             throw new IllegalArgumentException("Release year must be between 1980 and " + currentYear);
         }
+        if(quantity == null || quantity < 0) {
+            throw new IllegalArgumentException("Product quantity must be greater then zero");
+        }
 
         String cleanName = name.trim();
 
@@ -115,6 +118,7 @@ public class ProductService {
             throw new IllegalArgumentException("Product " + name + volume + releaseYear + "already exists");
         }
         String cleanDescription = (description == null || description.isBlank()) ? "" : description.trim();
+        boolean isAvailable = quantity > 0;
         Product newProduct = new Product(
                 null,
                 cleanName,
@@ -125,7 +129,7 @@ public class ProductService {
                 volume,
                 price,
                 releaseYear,
-                0,
+                quantity,
                 isAvailable,
                 new ArrayList<>()
         );

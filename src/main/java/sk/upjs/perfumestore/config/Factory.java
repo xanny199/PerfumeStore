@@ -10,6 +10,7 @@ import sk.upjs.perfumestore.product.ProductDAO;
 import sk.upjs.perfumestore.product.productImage.JdbcProductImageDAO;
 import sk.upjs.perfumestore.product.productImage.ProductImageDAO;
 import sk.upjs.perfumestore.supply.JdbcPriceHistoryDAO;
+import sk.upjs.perfumestore.supply.JdbcStockSupplyDAO;
 import sk.upjs.perfumestore.supply.PriceHistoryDAO;
 import sk.upjs.perfumestore.supply.StockSupplyDAO;
 import sk.upjs.perfumestore.transaction.JdbcSaleTransactionDAO;

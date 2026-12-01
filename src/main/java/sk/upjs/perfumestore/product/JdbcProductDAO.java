@@ -97,7 +97,7 @@ public class JdbcProductDAO implements ProductDAO {
                      FROM product p
                      LEFT JOIN product_note pn ON p.id = pn.product_id
                      LEFT JOIN fragrance_note fn ON pn.note_id = fn.id
-                     WHERE p.is_available = TRUE AND p.current_stock >= 0
+                     WHERE p.is_available = TRUE AND p.current_stock > 0
                      ORDER BY p.id       \s
                \s""";
 

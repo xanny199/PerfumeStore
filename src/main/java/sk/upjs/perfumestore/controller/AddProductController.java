@@ -28,13 +28,13 @@ public class AddProductController {
     private TextField releaseYearField;
 
     @FXML
+    private TextField quantityField;
+
+    @FXML
     private ComboBox<Product.CategoryType> categoryTypeComboBox;
 
     @FXML
     private ComboBox<Product.TargetAudience> targetAudienceComboBox;
-
-    @FXML
-    private CheckBox availableCheckBox;
 
     @FXML
     private TextArea descriptionArea;
@@ -57,7 +57,7 @@ public class AddProductController {
             Integer volume = Integer.parseInt(volumeField.getText().trim());
             BigDecimal price = new BigDecimal(priceField.getText().trim().replace(",", "."));
             Integer releaseYear = Integer.parseInt(releaseYearField.getText().trim());
-
+            Integer quantity = Integer.parseInt(quantityField.getText().trim());
             productService.createProduct(
                     nameField.getText(),
                     brandField.getText(),
@@ -67,7 +67,7 @@ public class AddProductController {
                     price,
                     releaseYear,
                     descriptionArea.getText(),
-                    availableCheckBox.isSelected()
+                    quantity
             );
             cancelOnAction(event);
         }catch(NumberFormatException e){
