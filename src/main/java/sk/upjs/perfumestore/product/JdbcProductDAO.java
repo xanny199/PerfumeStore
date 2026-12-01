@@ -4,7 +4,9 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.ResultSetExtractor;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
+import sk.upjs.perfumestore.exception.NotFoundException;
 
+import java.math.BigDecimal;
 import java.sql.PreparedStatement;
 import java.sql.Statement;
 import java.util.*;
@@ -69,6 +71,33 @@ public class JdbcProductDAO implements ProductDAO {
                      FROM product p
                      LEFT JOIN product_note pn ON p.id = pn.product_id
                      LEFT JOIN fragrance_note fn ON pn.note_id = fn.id
+                     ORDER BY p.id       \s
+               \s""";
+
+        return jdbcTemplate.query(sql, this.extractor);
+    }
+
+    @Override
+    public List<Product> findAllAvailable() {
+        String sql = """
+                    SELECT\s
+                     p.id AS product_id,
+                     p.name AS product_name,
+                     p.brand,
+                     p.category_type,
+                     p.description,
+                     p.target_audience,
+                     p.volume_ml,
+                     p.price,
+                     p.release_year,
+                     p.current_stock,
+                     p.is_available,
+                     fn.id AS note_id,
+                     fn.name AS note_name
+                     FROM product p
+                     LEFT JOIN product_note pn ON p.id = pn.product_id
+                     LEFT JOIN fragrance_note fn ON pn.note_id = fn.id
+                     WHERE p.is_available = TRUE AND p.current_stock >= 0
                      ORDER BY p.id       \s
                \s""";
 
@@ -153,6 +182,48 @@ public class JdbcProductDAO implements ProductDAO {
         int rowAffected = jdbcTemplate.update(deleteProductSql, id);
 
         return rowAffected > 0;
+    }
+
+    @Override
+    public void updatePrice(Long id, BigDecimal newPrice) {
+        if(id == null || id <= 0) {
+            throw new IllegalArgumentException("id must be greater than zero");
+        }
+        if(newPrice == null || newPrice.compareTo(BigDecimal.ZERO) <= 0) {
+            throw new IllegalArgumentException("new price must be greater than zero");
+        }
+
+        String sql = "UPDATE product SET price = ? WHERE id = ?";
+        int rowsUpdated = jdbcTemplate.update(sql, newPrice, id);
+        if(rowsUpdated == 0) {
+            throw new NotFoundException("product not found");
+        }
+    }
+
+    @Override
+    public void changeAvailability(Long id, Boolean newAvailability) {
+        if(id == null || id <= 0) {
+            throw new IllegalArgumentException("id must be greater than zero");
+        }
+        String sql = "UPDATE product SET is_available = ? WHERE id = ?";
+        int rowsUpdated = jdbcTemplate.update(sql, newAvailability, id);
+        if(rowsUpdated == 0) {
+            throw new NotFoundException("product not found");
+        }
+    }
+
+    @Override
+    public boolean existByNameVolumeAndYear(String newProductName, Integer volume, Integer year){
+        String sql = """
+                SELECT EXISTS(
+                    SELECT 1
+                     FROM product
+                     WHERE LOWER(TRIM(name)) = ?
+                        AND volume_ml = ?
+                        AND release_year = ?
+                )
+                """;
+        return jdbcTemplate.queryForObject(sql, Boolean.class, newProductName, volume, year);
     }
 
     @Override

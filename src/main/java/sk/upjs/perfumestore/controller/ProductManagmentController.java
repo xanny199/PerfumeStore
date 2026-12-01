@@ -1,0 +1,199 @@
+package sk.upjs.perfumestore.controller;
+
+import javafx.beans.property.ReadOnlyObjectWrapper;
+import javafx.collections.FXCollections;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.scene.control.*;
+import sk.upjs.perfumestore.config.SceneManager;
+import sk.upjs.perfumestore.config.UIComponentConfigurator;
+import sk.upjs.perfumestore.product.Product;
+import sk.upjs.perfumestore.product.ProductService;
+
+import java.io.IOException;
+import java.math.BigDecimal;
+import java.util.List;
+
+public class ProductManagmentController {
+
+    @FXML
+    private TextField productSearchField;
+
+    @FXML
+    private TableView<Product> productsTable;
+
+    @FXML
+    private TableColumn<Product, String> productNameColumn;
+
+    @FXML
+    private TableColumn<Product,Integer> volumeColumn;
+
+    @FXML
+    private TableColumn<Product,String> brandColumn;
+
+    @FXML
+    private TableColumn<Product, Product.CategoryType> categoryColumn;
+
+    @FXML
+    private TableColumn<Product, BigDecimal> priceColumn;
+
+    @FXML
+    private TableColumn<Product,Integer> stockColumn;
+
+    @FXML
+    private TableColumn<Product,Void> actionColumn;
+
+    private List<Product> allProducts = List.of();
+
+    private final ProductService productService;
+    private final SceneManager sceneManager;
+
+
+    public ProductManagmentController(ProductService productService, SceneManager sceneManager) {
+        this.productService = productService;
+        this.sceneManager = sceneManager;
+    }
+
+    @FXML
+    public void initialize() {
+        loadProducts();
+        productSearchField.textProperty().addListener(
+                (observable, oldValue, newValue) -> applySearch());
+        initializeTable();
+    }
+
+    private void initializeTable(){
+        productNameColumn.setCellValueFactory(data->
+                new ReadOnlyObjectWrapper<>(data.getValue().name()));
+
+        volumeColumn.setCellValueFactory(data->
+                new ReadOnlyObjectWrapper<>(data.getValue().volumeML()));
+
+        brandColumn.setCellValueFactory(data->
+                new ReadOnlyObjectWrapper<>(data.getValue().brand()));
+
+        categoryColumn.setCellValueFactory(data->
+                new ReadOnlyObjectWrapper<>(data.getValue().categoryType()));
+
+        priceColumn.setCellValueFactory(data->
+                new ReadOnlyObjectWrapper<>(data.getValue().price()));
+
+        priceColumn.setCellFactory(column -> new TableCell<>(){
+            private final TextField priceField = new TextField();
+            {
+                priceField.setOnAction(event -> commitPrice());
+                priceField.focusedProperty().addListener((obs, wasFocused, isFocused) -> {
+                    if (!isFocused) {
+                        commitPrice();
+                    }
+                });
+            }
+
+            @Override
+            protected void updateItem(BigDecimal price,boolean empty){
+                super.updateItem(price,empty);
+                if(empty ||  price == null){
+                    setGraphic(null);
+                }else{
+                    priceField.setText(price.toPlainString());
+                    setGraphic(priceField);
+                }
+            }
+
+            private void commitPrice(){
+                Product product = getTableRow().getItem();
+                if(product == null){
+                    return;
+                }
+                try{
+                    BigDecimal newPrice = new BigDecimal(priceField.getText().trim().replace(",", "."));
+                    if(newPrice.compareTo(product.price()) == 0){
+                        return;
+                    }
+                    productService.changePrice(product.id(), newPrice);
+                    loadProducts();
+                }catch(NumberFormatException e){
+                    showAlert(Alert.AlertType.ERROR,"Invalid price format",e.getMessage());
+                    priceField.setText(product.price().toString());
+                }catch (IllegalArgumentException e){
+                    showAlert(Alert.AlertType.ERROR,"Invalid price",e.getMessage());
+                    priceField.setText(product.price().toString());
+                }
+            }
+
+
+        });
+
+        stockColumn.setCellValueFactory(data->
+                new ReadOnlyObjectWrapper<>(data.getValue().currentStock()));
+
+        actionColumn.setCellFactory(column -> new TableCell<>(){
+            private final Button removeButton = new Button();
+
+            {
+                removeButton.setOnAction(event -> {
+                   Product product = getTableRow().getItem();
+                   if(product == null){
+                       return;
+                   }
+                   productService.toggleAvailability(product.id());
+                   loadProducts();
+                });
+            }
+
+            @Override
+            protected void updateItem(Void item,boolean empty){
+                super.updateItem(item,empty);
+
+                Product product =  getTableRow() == null ? null : getTableRow().getItem();
+                if(empty || product == null){
+                    setGraphic(null);
+                    return;
+                }
+                removeButton.getStyleClass().removeAll("danger-button", "primary-button");
+                 if(product.isAvailable()){
+                     removeButton.setText("Desctivate");
+                     removeButton.getStyleClass().add("danger-button");
+                 }else{
+                     removeButton.setText("Activate");
+                     removeButton.getStyleClass().add("primary-button");
+                 }
+                 setGraphic(removeButton);
+            }
+        });
+    }
+
+    private void loadProducts(){
+        allProducts = productService.getAllProducts();
+        applySearch();
+        productsTable.setItems(FXCollections.observableArrayList(allProducts));
+    }
+
+    private  void applySearch(){
+        String search = productSearchField.getText().trim().toLowerCase();
+        List<Product> filtered = allProducts.stream()
+                .filter(product -> search.isEmpty()
+                        || product.name().toLowerCase().contains(search)
+                        || product.brand().toLowerCase().contains(search))
+                .toList();
+        productsTable.setItems(FXCollections.observableArrayList(filtered));
+    }
+
+    @FXML
+    void addProductAction(ActionEvent event) {
+        try{
+            sceneManager.showAddProductDialogs();
+            loadProducts();
+        } catch (IOException e) {
+            throw new IllegalStateException("Failed to open Add Product dialogs",e);
+        }
+    }
+
+    private void showAlert(Alert.AlertType type, String header, String content){
+        Alert alert = new Alert(type);
+        alert.setTitle("PerfumeStore");
+        alert.setHeaderText(header);
+        alert.setContentText(content);
+        alert.showAndWait();
+    }
+}

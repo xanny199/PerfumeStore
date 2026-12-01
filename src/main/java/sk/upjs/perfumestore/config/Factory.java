@@ -9,6 +9,7 @@ import sk.upjs.perfumestore.product.JdbcProductDAO;
 import sk.upjs.perfumestore.product.ProductDAO;
 import sk.upjs.perfumestore.product.productImage.JdbcProductImageDAO;
 import sk.upjs.perfumestore.product.productImage.ProductImageDAO;
+import sk.upjs.perfumestore.supply.JdbcPriceHistoryDAO;
 import sk.upjs.perfumestore.supply.PriceHistoryDAO;
 import sk.upjs.perfumestore.supply.StockSupplyDAO;
 import sk.upjs.perfumestore.transaction.JdbcSaleTransactionDAO;
@@ -108,5 +109,12 @@ public enum Factory {
             cartDao = new JdbcCartDAO(getJdbcTemplate());
         }
         return cartDao;
+    }
+
+    public PriceHistoryDAO getPriceHistoryDao() {
+        if (priceHistoryDao == null) {
+            priceHistoryDao = new JdbcPriceHistoryDAO(getJdbcTemplate());
+        }
+        return new JdbcPriceHistoryDAO(getJdbcTemplate());
     }
 }

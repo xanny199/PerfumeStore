@@ -23,7 +23,7 @@
 
                 <Region HBox.hgrow="ALWAYS" />
 
-                <Button fx:id="backButton" onAction="#backButtonOnAction" styleClass="primary-button" text="Back to Orders" />
+                <Button fx:id="backButton" onAction="#backButtonOnAction" cancelButton="true" styleClass="primary-button" text="Back to Orders" />
             </children>
         </HBox>
 

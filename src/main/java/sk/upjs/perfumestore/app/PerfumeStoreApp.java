@@ -26,7 +26,7 @@ public class PerfumeStoreApp extends Application {
                 new UserAccountService(Factory.INSTANCE.getUserAccountDao());
 
         ProductService productService =
-                new ProductService(Factory.INSTANCE.getProductDao());
+                new ProductService(Factory.INSTANCE.getProductDao(),Factory.INSTANCE.getPriceHistoryDao());
 
         ProductImageService productImageService =
                 new ProductImageService(Factory.INSTANCE.getProductImageDao());
