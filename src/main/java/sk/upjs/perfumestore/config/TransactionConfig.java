@@ -4,6 +4,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.jdbc.support.JdbcTransactionManager;
 import org.springframework.transaction.annotation.EnableTransactionManagement;
+import sk.upjs.perfumestore.supply.StockSupplyService;
 import sk.upjs.perfumestore.transaction.SaleTransactionService;
 
 @Configuration
@@ -24,5 +25,13 @@ public class TransactionConfig {
                 Factory.INSTANCE.getCartDao(),
                 Factory.INSTANCE.getProductDao()
                 );
+    }
+
+    @Bean
+    public StockSupplyService stockSupplyService() {
+        return new StockSupplyService(
+                Factory.INSTANCE.getStockSupplyDao(),
+                Factory.INSTANCE.getProductDao()
+        );
     }
 }

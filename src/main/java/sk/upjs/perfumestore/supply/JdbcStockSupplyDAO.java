@@ -63,7 +63,7 @@ public class JdbcStockSupplyDAO implements StockSupplyDAO {
                 SELECT id,product_id,supplier_name,quantity_added,supply_date,purchase_price
                  FROM stock_supply
                  WHERE product_id = ?
-                 ORDER BY supply_date DESC,purchase_price
+                 ORDER BY supply_date DESC, id DESC
                 """;
         return jdbcTemplate.query(sql, rowMapper, id);
     }

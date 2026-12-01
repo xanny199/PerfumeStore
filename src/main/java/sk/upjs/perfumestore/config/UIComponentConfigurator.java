@@ -2,6 +2,7 @@ package sk.upjs.perfumestore.config;
 
 import javafx.scene.control.*;
 import javafx.scene.text.Text;
+import sk.upjs.perfumestore.product.Product;
 import sk.upjs.perfumestore.user.UserAccount;
 
 import java.math.BigDecimal;
@@ -77,6 +78,33 @@ public class UIComponentConfigurator {
                         status.setText("INACTIVE");
                         status.getStyleClass().add("inactive-status");
                     }
+
+                    setGraphic(status);
+                }
+            }
+        });
+    }
+
+    public static <T> void setupStatusStockColumn(TableColumn<T, String> column) {
+        column.setCellFactory(cl -> new TableCell<>() {
+            private final Text status = new Text();
+
+            @Override
+            protected void updateItem(String value, boolean empty) {
+                super.updateItem(value, empty);
+
+                if (empty) {
+                    setGraphic(null);
+                } else {
+                    status.getStyleClass().removeAll("active-status", "inactive-status", "out-off-stock");
+
+                    switch (value) {
+                        case "Inactive" -> status.getStyleClass().add("inactive-status");
+                        case "Out off stock" -> status.getStyleClass().add("out-off-stock");
+                        case "In stock" -> status.getStyleClass().add("active-status");
+                    }
+
+                    status.setText(value);
 
                     setGraphic(status);
                 }

@@ -12,6 +12,8 @@ public interface ProductDAO {
 
     Product save(Product product);
 
+    int increaseStock (Long productId, Integer quantity);
+
     List<Product> findAllAvailable();
 
     Boolean deleteById(Long id);

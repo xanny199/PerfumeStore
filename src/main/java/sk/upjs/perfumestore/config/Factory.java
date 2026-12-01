@@ -111,6 +111,13 @@ public enum Factory {
         return cartDao;
     }
 
+    public StockSupplyDAO getStockSupplyDao() {
+        if (stockSupplyDao == null) {
+            stockSupplyDao = new JdbcStockSupplyDAO(getJdbcTemplate());
+        }
+        return stockSupplyDao;
+    }
+
     public PriceHistoryDAO getPriceHistoryDao() {
         if (priceHistoryDao == null) {
             priceHistoryDao = new JdbcPriceHistoryDAO(getJdbcTemplate());

@@ -14,8 +14,10 @@ import sk.upjs.perfumestore.controller.MyOrdersControllers.MyOrdersController;
 import sk.upjs.perfumestore.controller.OrdersDetailsContorller;
 import sk.upjs.perfumestore.controller.cartControllers.CartController;
 import sk.upjs.perfumestore.controller.cartControllers.CartItemController;
+import sk.upjs.perfumestore.product.Product;
 import sk.upjs.perfumestore.product.ProductService;
 import sk.upjs.perfumestore.product.productImage.ProductImageService;
+import sk.upjs.perfumestore.supply.StockSupplyService;
 import sk.upjs.perfumestore.transaction.SaleTransaction;
 import sk.upjs.perfumestore.transaction.SaleTransactionService;
 import sk.upjs.perfumestore.user.DeliveryAddressService;
@@ -39,13 +41,16 @@ public class SceneManager {
 
     private final CartService cartService;
 
-    public SceneManager(UserAccountService userAccountService, ProductService productService, ProductImageService productImageService, DeliveryAddressService deliveryAddressService, SaleTransactionService saleTransactionService, CartService cartService) {
+    private final StockSupplyService stockSupplyService;
+
+    public SceneManager(UserAccountService userAccountService, ProductService productService, ProductImageService productImageService, DeliveryAddressService deliveryAddressService, SaleTransactionService saleTransactionService, CartService cartService, StockSupplyService stockSupplyService) {
         this.userAccountService = userAccountService;
         this.productService = productService;
         this.productImageService = productImageService;
         this.deliveryAddressService = deliveryAddressService;
         this.saleTransactionService = saleTransactionService;
         this.cartService = cartService;
+        this.stockSupplyService = stockSupplyService;
     }
 
     public void showLogin(Stage stage) throws IOException {
@@ -72,10 +77,9 @@ public class SceneManager {
         var loaderForMainLayout = new FXMLLoader(getClass().getResource("/sk/upjs/perfumestore/fxml/common/main-layout.fxml"));
 
         loaderForMainLayout.setControllerFactory(controllerClass -> {
-            if (controllerClass.equals(MainLayoutController.class)) {
+            if(controllerClass.equals(MainLayoutController.class)) {
                 return new MainLayoutController(this);
-            }
-            throw new IllegalArgumentException(
+            } throw new IllegalArgumentException(
                     "Unknown controller: " + controllerClass.getName()
             );
         });
@@ -95,10 +99,9 @@ public class SceneManager {
         var loaderForRegister = new FXMLLoader(getClass().getResource("/sk/upjs/perfumestore/fxml/common/register.fxml"));
 
         loaderForRegister.setControllerFactory(controllerClass -> {
-            if (controllerClass.equals(RegisterController.class)) {
+            if(controllerClass.equals(RegisterController.class)) {
                 return new RegisterController(userAccountService, this);
-            }
-            throw new IllegalArgumentException(
+            } throw new IllegalArgumentException(
                     "Unknown controller: " + controllerClass.getName()
             );
         });
@@ -114,10 +117,10 @@ public class SceneManager {
         var loader = new FXMLLoader(getClass().getResource(path));
 
         loader.setControllerFactory(controllerClass -> {
-            if (controllerClass.equals(ProductCatalogController.class)) {
+            if(controllerClass.equals(ProductCatalogController.class)) {
                 return new ProductCatalogController(productService, this, currentUserAccount);
             }
-            if (controllerClass.equals(MyOrdersController.class)) {
+            if(controllerClass.equals(MyOrdersController.class)) {
                 return new MyOrdersController(saleTransactionService, this, mainLayoutController);
             }
             if (controllerClass.equals(CashRegisterController.class)) {
@@ -126,7 +129,7 @@ public class SceneManager {
             if (controllerClass.equals(OrderManagementController.class)) {
                 return new OrderManagementController(saleTransactionService, userAccountService, this, mainLayoutController);
             }
-            if (controllerClass.equals(CartController.class)) {
+            if(controllerClass.equals(CartController.class)) {
                 return new CartController(cartService, productService, deliveryAddressService, saleTransactionService, this, currentUserAccount);
             }
             if (controllerClass.equals(SalesHistoryController.class)) {
@@ -134,6 +137,9 @@ public class SceneManager {
             }
             if (controllerClass.equals(EmployeeManagementController.class)) {
                 return new EmployeeManagementController(userAccountService, this);
+            }
+            if (controllerClass.equals(StockManagementController.class)) {
+                return new StockManagementController(productService, this);
             }
             if (controllerClass.equals(ProductManagmentController.class)) {
                 return new ProductManagmentController(productService, this);
@@ -156,15 +162,13 @@ public class SceneManager {
 
         return root;
     }
-
     public Parent showMyAccountPage(UserAccount user, Consumer<UserAccount> onUserUpdated) throws IOException {
         var loaderForMyAccount = new FXMLLoader(getClass().getResource("/sk/upjs/perfumestore/fxml/client/my-account.fxml"));
 
         loaderForMyAccount.setControllerFactory(controllerClass -> {
             if (controllerClass.equals(MyAccountController.class)) {
-                return new MyAccountController(userAccountService, deliveryAddressService, this);
-            }
-            throw new IllegalArgumentException(
+                return new MyAccountController(userAccountService, deliveryAddressService,this);
+            } throw new IllegalArgumentException(
                     "Unknown controller: " + controllerClass.getName()
             );
         });
@@ -178,14 +182,13 @@ public class SceneManager {
         return root;
     }
 
-    public void showAddAddressDialog(Long userId) throws IOException {
+    public void showAddAddressDialog(Long userId) throws IOException{
         var loaderForDeliveryAddressAdd = new FXMLLoader(getClass().getResource("/sk/upjs/perfumestore/fxml/dialogs/address-edit.fxml"));
 
         loaderForDeliveryAddressAdd.setControllerFactory(controllerClass -> {
-            if (controllerClass.equals(AddressEditController.class)) {
-                return new AddressEditController(deliveryAddressService, userId);
-            }
-            throw new IllegalArgumentException("Unknown controller: " + controllerClass.getName());
+            if(controllerClass.equals(AddressEditController.class)){
+                return new AddressEditController(deliveryAddressService,userId);
+            }throw new IllegalArgumentException("Unknown controller: " + controllerClass.getName());
         });
 
         Parent root = loaderForDeliveryAddressAdd.load();
@@ -202,10 +205,9 @@ public class SceneManager {
         var loader = new FXMLLoader(getClass().getResource(path));
 
         loader.setControllerFactory(controllerClass -> {
-            if (controllerClass.equals(ProductCardController.class)) {
-                return new ProductCardController(productImageService, cartService);
-            }
-            throw new IllegalArgumentException(
+            if(controllerClass.equals(ProductCardController.class)) {
+                return new ProductCardController(productImageService,cartService);
+            } throw new IllegalArgumentException(
                     "Unknown controller: " + controllerClass.getName()
             );
         });
@@ -217,10 +219,9 @@ public class SceneManager {
         var loader = new FXMLLoader(getClass().getResource(path));
 
         loader.setControllerFactory(controllerClass -> {
-            if (controllerClass.equals(CartItemController.class)) {
+            if(controllerClass.equals(CartItemController.class)) {
                 return new CartItemController(cartService);
-            }
-            throw new IllegalArgumentException("Unknown controller: " + controllerClass.getName());
+            }throw new IllegalArgumentException("Unknown controller: " + controllerClass.getName());
         });
         return loader;
     }
@@ -229,10 +230,9 @@ public class SceneManager {
         var loaderForOrderDetails = new FXMLLoader(getClass().getResource("/sk/upjs/perfumestore/fxml/dialogs/order-details.fxml"));
 
         loaderForOrderDetails.setControllerFactory(controllerClass -> {
-            if (controllerClass.equals(OrdersDetailsContorller.class)) {
+            if(controllerClass.equals(OrdersDetailsContorller.class)) {
                 return new OrdersDetailsContorller(productService);
-            }
-            throw new IllegalArgumentException(
+            } throw new IllegalArgumentException(
                     "Unknown controller: " + controllerClass.getName()
             );
         });
@@ -251,10 +251,9 @@ public class SceneManager {
         var loader = new FXMLLoader(getClass().getResource("/sk/upjs/perfumestore/fxml/dialogs/employee-edit.fxml"));
 
         loader.setControllerFactory(controllerClass -> {
-            if (controllerClass.equals(EmployeeEditController.class)) {
+            if(controllerClass.equals(EmployeeEditController.class)) {
                 return new EmployeeEditController(userAccountService);
-            }
-            throw new IllegalArgumentException(
+            } throw new IllegalArgumentException(
                     "Unknown controller: " + controllerClass.getName()
             );
         });
@@ -269,6 +268,34 @@ public class SceneManager {
         dialogStage.showAndWait();
 
         EmployeeEditController controller = loader.getController();
+        return controller.isCreated();
+    }
+
+    public boolean showAddSupplyDialogs(Product selectedProduct) throws IOException {
+        var loader = new FXMLLoader(getClass().getResource("/sk/upjs/perfumestore/fxml/dialogs/supply-edit.fxml"));
+
+        loader.setControllerFactory(controllerClass -> {
+            if(controllerClass.equals(SupplyEditController.class)) {
+                return new SupplyEditController(productService, stockSupplyService);
+            } throw new IllegalArgumentException(
+                    "Unknown controller: " + controllerClass.getName()
+            );
+        });
+
+        Parent root = loader.load();
+
+        SupplyEditController controller = loader.getController();
+        if (selectedProduct != null) {
+            controller.setSelectedProduct(selectedProduct);
+        }
+
+        Stage dialogStage = new Stage();
+        dialogStage.setTitle("Add Supply");
+        dialogStage.initModality(Modality.APPLICATION_MODAL);
+        dialogStage.setScene(new Scene(root));
+        dialogStage.centerOnScreen();
+        dialogStage.showAndWait();
+
         return controller.isCreated();
     }
 
