@@ -10,49 +10,49 @@
 <?import javafx.scene.layout.VBox?>
 
 
-<VBox maxWidth="1.7976931348623157E308" minWidth="0.0" prefWidth="800.0" spacing="20.0" stylesheets="@../../css/style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sk.upjs.perfumestore.controller.cartControllers.CartController">
-   <children>
-       <HBox alignment="CENTER_LEFT">
-           <children>
-               <Label styleClass="page-title" text="Shopping Cart" />
-               <Region HBox.hgrow="ALWAYS" />
-               <Button fx:id="clearCartButton" mnemonicParsing="false"
-                       onAction="#clearCartButtonOnAction"
-                       styleClass="danger-button" text="Clear Cart" />
-           </children>
-       </HBox>
-       <VBox fx:id="cartItemsContainer" spacing="10.0" styleClass="checkout-section">
-           <padding>
-               <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
-           </padding>
-       </VBox>
-      <VBox spacing="12.0" styleClass="checkout-section">
-         <children>
-            <Label styleClass="section-title" text="Delivery Address" />
-            <ComboBox fx:id="deliveryAddressComboBox" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="50.0" promptText="Select address..." styleClass="filter-combo" />
-            <Button mnemonicParsing="false" onAction="#addAddressButtonOnAction"  styleClass="app-link-button" text="+ Add Address" />
-         </children>
-         <padding>
-            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-         </padding>
-      </VBox>
-      <VBox spacing="15.0" styleClass="checkout-section">
-         <children>
-            <HBox alignment="CENTER_LEFT">
-               <children>
-                  <Label styleClass="section-title" text="Total" />
-                  <Region styleClass="section-title" HBox.hgrow="ALWAYS" />
-                  <Label fx:id="totalLabel" styleClass="product-price" text="€89.00" />
-               </children>
-            </HBox>
-            <Button fx:id="placeOrderButton" maxWidth="1.7976931348623157E308" onAction="#placeOrderButtonOnAction" mnemonicParsing="false" prefHeight="45.0" styleClass="primary-button" text="Place Order" />
-         </children>
-         <padding>
-            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-         </padding>
-      </VBox>
-   </children>
-   <padding>
-      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-   </padding>
+<VBox maxWidth="1.7976931348623157E308" minWidth="0.0" prefWidth="800.0" spacing="20.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sk.upjs.perfumestore.controller.cartControllers.CartController">
+    <children>
+        <HBox alignment="CENTER_LEFT">
+            <children>
+                <Label styleClass="page-title" text="Shopping Cart" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Button fx:id="clearCartButton" mnemonicParsing="false"
+                        onAction="#clearCartButtonOnAction"
+                        styleClass="danger-button" text="Clear Cart" />
+            </children>
+        </HBox>
+        <VBox fx:id="cartItemsContainer" spacing="10.0" styleClass="checkout-section">
+            <padding>
+                <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+            </padding>
+        </VBox>
+        <VBox spacing="12.0" styleClass="checkout-section">
+            <children>
+                <Label styleClass="section-title" text="Delivery Address" />
+                <ComboBox fx:id="deliveryAddressComboBox" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="50.0" promptText="Select address..." styleClass="filter-combo" />
+                <Button mnemonicParsing="false" onAction="#addAddressButtonOnAction"  styleClass="app-link-button" text="+ Add Address" />
+            </children>
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+            </padding>
+        </VBox>
+        <VBox spacing="15.0" styleClass="checkout-section">
+            <children>
+                <HBox alignment="CENTER_LEFT">
+                    <children>
+                        <Label styleClass="section-title" text="Total" />
+                        <Region styleClass="section-title" HBox.hgrow="ALWAYS" />
+                        <Label fx:id="totalLabel" styleClass="product-price" text="€89.00" />
+                    </children>
+                </HBox>
+                <Button fx:id="placeOrderButton" maxWidth="1.7976931348623157E308" onAction="#placeOrderButtonOnAction" mnemonicParsing="false" prefHeight="45.0" styleClass="primary-button" text="Place Order" />
+            </children>
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+            </padding>
+        </VBox>
+    </children>
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
 </VBox>

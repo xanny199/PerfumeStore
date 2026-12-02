@@ -18,8 +18,7 @@ public record Product(
         BigDecimal price,
         Integer releaseYear,
         Integer currentStock,
-        Boolean isAvailable,
-        List<FragranceNote> notes
+        Boolean isAvailable
 ) {
     public enum CategoryType {
         PARFUM,

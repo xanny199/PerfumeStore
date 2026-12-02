@@ -4,7 +4,6 @@ import com.zaxxer.hikari.HikariDataSource;
 import org.springframework.jdbc.core.JdbcTemplate;
 import sk.upjs.perfumestore.cart.CartDAO;
 import sk.upjs.perfumestore.cart.JdbcCartDAO;
-import sk.upjs.perfumestore.product.FragranceNoteDAO;
 import sk.upjs.perfumestore.product.JdbcProductDAO;
 import sk.upjs.perfumestore.product.ProductDAO;
 import sk.upjs.perfumestore.product.productImage.JdbcProductImageDAO;
@@ -31,8 +30,6 @@ public enum Factory {
     private ProductDAO productDao;
 
     private ProductImageDAO productImageDao;
-
-    private FragranceNoteDAO fragranceNoteDao;
 
     private PriceHistoryDAO priceHistoryDao;
 

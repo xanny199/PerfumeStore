@@ -23,6 +23,4 @@ public interface ProductDAO {
     void changeAvailability(Long id, Boolean newAvailability);
 
     boolean existByNameVolumeAndYear(String name, Integer volume, Integer year);
-
-    List<Product> findByNote(FragranceNote note);
 }

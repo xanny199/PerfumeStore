@@ -6,7 +6,6 @@ import sk.upjs.perfumestore.supply.PriceHistoryDAO;
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 import java.time.Year;
-import java.util.ArrayList;
 import java.util.List;
 
 public class ProductService {
@@ -33,7 +32,6 @@ public class ProductService {
         }
         return productDAO.findById(id).orElseThrow().name();
     }
-
 
     public Product getProductById(Long id) {
         if (id == null || id <= 0) {
@@ -130,8 +128,7 @@ public class ProductService {
                 price,
                 releaseYear,
                 quantity,
-                isAvailable,
-                new ArrayList<>()
+                isAvailable
         );
         return productDAO.save(newProduct);
     }
