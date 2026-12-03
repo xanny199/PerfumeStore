@@ -89,13 +89,14 @@ public class CashRegisterController  {
         UIComponentConfigurator.setupCombox(productComboBox, Product::name);
 
         saleItemsTable.setItems(saleProducts);
+
         saleItemsTable.setFixedCellSize(40);
 
         saleItemsTable.prefHeightProperty().bind(
                 Bindings.createDoubleBinding(
                         () -> Math.min(
-                                350.0,
-                                Math.max(85.0, saleProducts.size() * 40.0 + 55.0)
+                                324.0,
+                                Math.max(86.0, saleProducts.size() * 40.0 + 46.0)
                         ),
                         saleProducts
                 )

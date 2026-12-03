@@ -83,8 +83,8 @@ public class MyOrdersController {
         ordersTable.prefHeightProperty().bind(
                 Bindings.createDoubleBinding(
                         () -> Math.min(
-                                450.0,
-                                Math.max(120.0, userOrders.size() * 55.0 + 65.0)
+                                445.0,
+                                Math.max(115.0, userOrders.size() * 55.0 + 60.0)
                         ),
                         userOrders
                 )

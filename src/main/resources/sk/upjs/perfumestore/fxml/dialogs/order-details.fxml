@@ -9,7 +9,7 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox maxWidth="Infinity" spacing="18" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sk.upjs.perfumestore.controller.OrdersDetailsContorller">
+<VBox maxWidth="Infinity" spacing="18" stylesheets="@../../css/style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sk.upjs.perfumestore.controller.OrdersDetailsContorller">
 
     <padding>
         <Insets bottom="20" left="20" right="20" top="20" />
@@ -23,7 +23,7 @@
 
                 <Region HBox.hgrow="ALWAYS" />
 
-                <Button fx:id="backButton" onAction="#backButtonOnAction" cancelButton="true" styleClass="primary-button" text="Back to Orders" />
+                <Button fx:id="backButton" cancelButton="true" onAction="#backButtonOnAction" styleClass="primary-button" text="Back to Orders" />
             </children>
         </HBox>
 
@@ -37,7 +37,7 @@
 
         <Label styleClass="section-title" text="Ordered Products" />
 
-        <TableView fx:id="orderItemsTable" maxWidth="Infinity" VBox.vgrow="NEVER" styleClass="data-table, left-cells, order-table, table-scroll">
+        <TableView fx:id="orderItemsTable" maxWidth="Infinity" styleClass="data-table, left-cells, order-table, table-scroll" VBox.vgrow="NEVER">
 
             <columns>
                 <TableColumn fx:id="productColumn" prefWidth="220" text="Product" />

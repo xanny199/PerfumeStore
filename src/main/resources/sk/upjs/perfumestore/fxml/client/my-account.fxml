@@ -10,11 +10,10 @@
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-
-<?import javafx.scene.layout.StackPane?>
-<VBox maxWidth="1.7976931348623157E308" minWidth="0.0" prefWidth="750.0" spacing="14.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sk.upjs.perfumestore.controller.MyAccountController">
+<VBox maxWidth="1.7976931348623157E308" minWidth="0.0" prefWidth="750.0" spacing="14.0" stylesheets="@../../css/style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sk.upjs.perfumestore.controller.MyAccountController">
     <children>
         <Label styleClass="page-title" text="My account" />
         <VBox maxWidth="1.7976931348623157E308" minWidth="0.0" spacing="12.0" styleClass="account-section">
@@ -31,7 +30,7 @@
                     </rowConstraints>
                     <children>
                         <TextField fx:id="firstNameField" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="38.0" promptText="First name" styleClass="input-field" />
-                        <TextField fx:id="emailField" editable="false" focusTraversable="false" opacity="0.65" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="38.0" promptText="Email" styleClass="input-field, readonly-field" GridPane.rowIndex="1" />
+                        <TextField fx:id="emailField" editable="false" focusTraversable="false" maxWidth="1.7976931348623157E308" minWidth="0.0" opacity="0.65" prefHeight="38.0" promptText="Email" styleClass="input-field, readonly-field" GridPane.rowIndex="1" />
                         <TextField fx:id="lastNameField" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="38.0" promptText="Last name" styleClass="input-field" GridPane.columnIndex="1" />
                         <TextField fx:id="phoneField" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="38.0" promptText="Phone" styleClass="input-field" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                     </children>
@@ -61,10 +60,10 @@
                         <RowConstraints vgrow="SOMETIMES" />
                     </rowConstraints>
                     <children>
-                        <TextField fx:id="streetField" editable="false" focusTraversable="false" opacity="0.65" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="38.0" promptText="Street" styleClass="input-field, readonly-field" />
-                        <TextField fx:id="postalCodeField" editable="false" focusTraversable="false" opacity="0.65" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="38.0" promptText="Postal code" styleClass="input-field, readonly-field" GridPane.rowIndex="1" />
-                        <TextField fx:id="cityField" editable="false" focusTraversable="false" opacity="0.65" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="38.0" promptText="City" styleClass="input-field, readonly-field" GridPane.columnIndex="1" />
-                        <TextField fx:id="countryField" editable="false" focusTraversable="false" opacity="0.65" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="38.0" promptText="Country" styleClass="input-field, readonly-field" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <TextField fx:id="streetField" editable="false" focusTraversable="false" maxWidth="1.7976931348623157E308" minWidth="0.0" opacity="0.65" prefHeight="38.0" promptText="Street" styleClass="input-field, readonly-field" />
+                        <TextField fx:id="postalCodeField" editable="false" focusTraversable="false" maxWidth="1.7976931348623157E308" minWidth="0.0" opacity="0.65" prefHeight="38.0" promptText="Postal code" styleClass="input-field, readonly-field" GridPane.rowIndex="1" />
+                        <TextField fx:id="cityField" editable="false" focusTraversable="false" maxWidth="1.7976931348623157E308" minWidth="0.0" opacity="0.65" prefHeight="38.0" promptText="City" styleClass="input-field, readonly-field" GridPane.columnIndex="1" />
+                        <TextField fx:id="countryField" editable="false" focusTraversable="false" maxWidth="1.7976931348623157E308" minWidth="0.0" opacity="0.65" prefHeight="38.0" promptText="Country" styleClass="input-field, readonly-field" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                     </children>
                 </GridPane>
             </children>

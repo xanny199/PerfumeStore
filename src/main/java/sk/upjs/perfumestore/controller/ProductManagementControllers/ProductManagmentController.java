@@ -1,7 +1,9 @@
 package sk.upjs.perfumestore.controller.ProductManagementControllers;
 
+import javafx.beans.binding.Bindings;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
@@ -42,7 +44,10 @@ public class ProductManagmentController {
     @FXML
     private TableColumn<Product,Void> actionColumn;
 
-    private List<Product> allProducts = List.of();
+    private final ObservableList<Product> allProducts =
+            FXCollections.observableArrayList();
+    private final ObservableList<Product> filteredProducts =
+            FXCollections.observableArrayList();
 
     private final ProductService productService;
     private final SceneManager sceneManager;
@@ -58,6 +63,20 @@ public class ProductManagmentController {
         loadProducts();
         productSearchField.textProperty().addListener(
                 (observable, oldValue, newValue) -> applySearch());
+
+
+        productsTable.setItems(filteredProducts);
+
+        productsTable.setFixedCellSize(40);
+        productsTable.prefHeightProperty().bind(
+                Bindings.createDoubleBinding(
+                        () -> Math.min(
+                                352.0,
+                                Math.max(88.0, allProducts.size() * 40.0 + 44.0)
+                        ),
+                        allProducts
+                )
+        );
         initializeTable();
     }
 
@@ -163,19 +182,18 @@ public class ProductManagmentController {
     }
 
     private void loadProducts(){
-        allProducts = productService.getAllProducts();
+        allProducts.setAll(productService.getAllProducts());
         applySearch();
-        productsTable.setItems(FXCollections.observableArrayList(allProducts));
     }
 
-    private  void applySearch(){
+    private void applySearch(){
         String search = productSearchField.getText().trim().toLowerCase();
         List<Product> filtered = allProducts.stream()
                 .filter(product -> search.isEmpty()
                         || product.name().toLowerCase().contains(search)
                         || product.brand().toLowerCase().contains(search))
                 .toList();
-        productsTable.setItems(FXCollections.observableArrayList(filtered));
+        filteredProducts.setAll(filtered);
     }
 
     @FXML
