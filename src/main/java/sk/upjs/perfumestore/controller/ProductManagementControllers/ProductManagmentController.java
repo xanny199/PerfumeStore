@@ -1,4 +1,4 @@
-package sk.upjs.perfumestore.controller;
+package sk.upjs.perfumestore.controller.ProductManagementControllers;
 
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.collections.FXCollections;
@@ -6,7 +6,6 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import sk.upjs.perfumestore.config.SceneManager;
-import sk.upjs.perfumestore.config.UIComponentConfigurator;
 import sk.upjs.perfumestore.product.Product;
 import sk.upjs.perfumestore.product.ProductService;
 

@@ -1,11 +1,10 @@
-package sk.upjs.perfumestore.controller;
+package sk.upjs.perfumestore.controller.EmployeeManagementControllers;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
 import lombok.Getter;
-import sk.upjs.perfumestore.user.UserAccount;
 import sk.upjs.perfumestore.user.UserAccountService;
 
 public class EmployeeEditController {

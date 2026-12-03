@@ -1,4 +1,4 @@
-package sk.upjs.perfumestore.controller;
+package sk.upjs.perfumestore.controller.StockManagementControllers;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -10,7 +10,6 @@ import sk.upjs.perfumestore.config.UIComponentConfigurator;
 import sk.upjs.perfumestore.exception.BadRequestException;
 import sk.upjs.perfumestore.product.Product;
 import sk.upjs.perfumestore.product.ProductService;
-import sk.upjs.perfumestore.supply.StockSupply;
 import sk.upjs.perfumestore.supply.StockSupplyService;
 
 import java.math.BigDecimal;

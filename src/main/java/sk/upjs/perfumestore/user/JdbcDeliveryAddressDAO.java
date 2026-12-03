@@ -3,6 +3,7 @@ package sk.upjs.perfumestore.user;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
+import sk.upjs.perfumestore.exception.NotFoundException;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -18,8 +19,8 @@ public class JdbcDeliveryAddressDAO implements DeliveryAddressDAO {
         @Override
         public DeliveryAddress mapRow(ResultSet rs, int rowNum) throws SQLException {
             return new DeliveryAddress(
-                    rs.getLong("id"),
-                    rs.getLong("user_id"),
+                    rs.getObject("id", Long.class),
+                    rs.getObject("user_id", Long.class),
                     rs.getString("street"),
                     rs.getString("city"),
                     rs.getString("postal_code"),
@@ -150,7 +151,7 @@ public class JdbcDeliveryAddressDAO implements DeliveryAddressDAO {
                 deliveryAddress.id()
         );
 
-        if (affectedRows == 0) throw new IllegalArgumentException("Delivery address was not found");
+        if (affectedRows == 0) throw new NotFoundException("Delivery address was not found");
     }
 
     @Override
@@ -165,7 +166,7 @@ public class JdbcDeliveryAddressDAO implements DeliveryAddressDAO {
         String sql = "UPDATE delivery_address SET user_id = NULL WHERE id = ?";
         int rowsAffected = jdbcTemplate.update(sql, id);
         if (rowsAffected == 0) {
-            throw new IllegalArgumentException("Delivery address was not found");
+            throw new NotFoundException("Delivery address was not found");
         }
     }
 
@@ -196,7 +197,7 @@ public class JdbcDeliveryAddressDAO implements DeliveryAddressDAO {
                 """;
 
         var affectedRows = jdbcTemplate.update(sql, deliveryAddress.id());
-        if (affectedRows == 0) throw new IllegalArgumentException("Delivery address was not found");
+        if (affectedRows == 0) throw new NotFoundException("Delivery address was not found");
     }
 
     private void validateDeliveryAddressID(DeliveryAddress deliveryAddress) {
