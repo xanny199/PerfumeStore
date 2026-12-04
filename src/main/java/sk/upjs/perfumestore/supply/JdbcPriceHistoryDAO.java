@@ -88,7 +88,6 @@ public class JdbcPriceHistoryDAO implements PriceHistoryDAO {
 
     @Override
     public List<PriceHistory> findByDateRange(OffsetDateTime start, OffsetDateTime end) {
-
         String sql = """
                 SELECT id,product_id,old_price,new_price,changed_at
                 FROM price_history
