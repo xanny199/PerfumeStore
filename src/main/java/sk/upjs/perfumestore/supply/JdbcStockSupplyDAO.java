@@ -24,7 +24,7 @@ public class JdbcStockSupplyDAO implements StockSupplyDAO {
     @Override
     public StockSupply save(StockSupply stockSupply) {
         if(stockSupply == null){
-            throw new IllegalArgumentException("StockSupply cannot be null");
+            throw new NullPointerException("StockSupply cannot be null");
         }
         if(stockSupply.id() != null){
             throw new IllegalArgumentException("New record cannot already have an ID");
@@ -59,6 +59,9 @@ public class JdbcStockSupplyDAO implements StockSupplyDAO {
 
     @Override
     public List<StockSupply> findByProductId(Long id) {
+        if (id == null || id <= 0) {
+            throw new IllegalArgumentException("Product ID cannot be null or less than 0");
+        }
         String sql = """
                 SELECT id,product_id,supplier_name,quantity_added,supply_date,purchase_price
                  FROM stock_supply
@@ -70,6 +73,9 @@ public class JdbcStockSupplyDAO implements StockSupplyDAO {
 
     @Override
     public List<StockSupply> findByProductIdAndDateRange(Long id, LocalDate start, LocalDate end) {
+        if (id == null || id <= 0) {
+            throw new IllegalArgumentException("Product ID cannot be null or less than 0");
+        }
         String sql = """
                 SELECT id,product_id,supplier_name,quantity_added,supply_date,purchase_price
                  FROM stock_supply
@@ -81,7 +87,6 @@ public class JdbcStockSupplyDAO implements StockSupplyDAO {
 
     @Override
     public List<StockSupply> findByDateRange(LocalDate start, LocalDate end) {
-
         String sql = """
                 SELECT id,product_id,supplier_name,quantity_added,supply_date,purchase_price
                  FROM stock_supply

@@ -72,9 +72,9 @@ public class ProductManagmentController {
                 Bindings.createDoubleBinding(
                         () -> Math.min(
                                 352.0,
-                                Math.max(88.0, allProducts.size() * 40.0 + 44.0)
+                                Math.max(88.0, filteredProducts.size() * 40.0 + 44.0)
                         ),
-                        allProducts
+                        filteredProducts
                 )
         );
         initializeTable();
