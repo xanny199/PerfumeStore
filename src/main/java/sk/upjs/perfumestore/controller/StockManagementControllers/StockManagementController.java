@@ -158,7 +158,7 @@ public class StockManagementController {
     }
 
     private void showError(String message) {
-        Alert alert = new Alert(Alert.AlertType.ERROR);
+        Alert alert = UIComponentConfigurator.createAlert(Alert.AlertType.ERROR);
         alert.setTitle("Perfume Store");
         alert.setHeaderText("Stock management");
         alert.setContentText(message);

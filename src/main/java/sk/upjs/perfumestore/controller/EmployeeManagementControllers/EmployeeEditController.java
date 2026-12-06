@@ -5,6 +5,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
 import lombok.Getter;
+import sk.upjs.perfumestore.config.UIComponentConfigurator;
 import sk.upjs.perfumestore.user.UserAccountService;
 
 public class EmployeeEditController {
@@ -108,7 +109,7 @@ public class EmployeeEditController {
     }
 
     private void showError(String message) {
-        Alert alert = new Alert(Alert.AlertType.ERROR);
+        Alert alert = UIComponentConfigurator.createAlert(Alert.AlertType.ERROR);
         alert.setTitle("PerfumesTore");
         alert.setHeaderText("Cannot create cashier");
         alert.setContentText(message);

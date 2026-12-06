@@ -7,6 +7,7 @@ import javafx.scene.layout.VBox;
 import javafx.util.StringConverter;
 import javafx.fxml.FXML;
 import sk.upjs.perfumestore.config.SceneManager;
+import sk.upjs.perfumestore.config.UIComponentConfigurator;
 import sk.upjs.perfumestore.exception.BadRequestException;
 import sk.upjs.perfumestore.user.DeliveryAddress;
 import sk.upjs.perfumestore.user.DeliveryAddressService;
@@ -215,7 +216,7 @@ public class MyAccountController {
     }
 
     private void showAlert(Alert.AlertType type, String header, String content) {
-        Alert alert = new Alert(type);
+        Alert alert = UIComponentConfigurator.createAlert(type);
         alert.setTitle("PerfumeStore");
         alert.setHeaderText(header);
         alert.setContentText(content);

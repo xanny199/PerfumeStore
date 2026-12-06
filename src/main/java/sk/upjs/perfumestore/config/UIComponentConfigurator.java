@@ -111,4 +111,16 @@ public class UIComponentConfigurator {
             }
         });
     }
+
+    public static Alert createAlert(Alert.AlertType type) {
+        Alert alert = new Alert(type);
+        DialogPane dialogPane = alert.getDialogPane();
+        dialogPane.getStylesheets().add(UIComponentConfigurator.class
+                .getResource("/sk/upjs/perfumestore/css/style.css")
+                .toExternalForm());
+
+        dialogPane.getStyleClass().add("app-alert");
+
+        return alert;
+    }
 }

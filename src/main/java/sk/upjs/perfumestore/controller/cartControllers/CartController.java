@@ -11,6 +11,7 @@ import sk.upjs.perfumestore.cart.Cart;
 import sk.upjs.perfumestore.cart.CartItem;
 import sk.upjs.perfumestore.cart.CartService;
 import sk.upjs.perfumestore.config.SceneManager;
+import sk.upjs.perfumestore.config.UIComponentConfigurator;
 import sk.upjs.perfumestore.exception.NotFoundException;
 import sk.upjs.perfumestore.product.Product;
 import sk.upjs.perfumestore.product.ProductService;
@@ -166,7 +167,7 @@ public class CartController {
     }
 
     private void showAlert(Alert.AlertType type, String header, String content) {
-        Alert alert = new Alert(type);
+        Alert alert = UIComponentConfigurator.createAlert(type);
         alert.setTitle("PerfumeStore");
         alert.setHeaderText(header);
         alert.setContentText(content);

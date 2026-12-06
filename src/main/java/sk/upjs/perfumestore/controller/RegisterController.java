@@ -4,6 +4,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
+import sk.upjs.perfumestore.config.UIComponentConfigurator;
 import sk.upjs.perfumestore.exception.BadRequestException;
 import sk.upjs.perfumestore.config.SceneManager;
 import sk.upjs.perfumestore.user.UserAccount;
@@ -57,7 +58,7 @@ public class RegisterController {
     }
 
     private void showAlert(String header, String message) {
-        Alert alert = new Alert(Alert.AlertType.ERROR);
+        Alert alert = UIComponentConfigurator.createAlert(Alert.AlertType.ERROR);
         alert.setTitle("PerfumeStore");
         alert.setHeaderText(header);
         alert.setContentText(message);

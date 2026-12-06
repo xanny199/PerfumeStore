@@ -762,3 +762,70 @@
 .out-off-stock {
     -fx-fill: #ffff00;
 }
+
+/* Alerts */
+
+.app-alert {
+    -fx-background-color: -store-surface;
+    -fx-border-color: -store-border;
+    -fx-pref-width: 440;
+}
+
+.app-alert .header-panel {
+    -fx-background-color: -store-raised;
+    -fx-background-insets: 0;
+    -fx-border-color: -store-border;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 14 18;
+}
+
+.app-alert .header-panel .label {
+    -fx-text-fill: -store-heading;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.app-alert > .content.label {
+    -fx-text-fill: -store-secondary-text;
+    -fx-font-size: 14px;
+    -fx-wrap-text: true;
+    -fx-padding: 16 18 2;
+}
+
+.app-alert > .button-bar > .container {
+    -fx-padding: 14 18 16;
+}
+
+.app-alert .button-bar .button {
+    -fx-background-color: -store-raised;
+    -fx-text-fill: -store-secondary-text;
+    -fx-background-radius: 8;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent;
+    -fx-border-radius: 8;
+    -fx-min-height: 34;
+    -fx-cursor: hand;
+}
+
+.app-alert .button-bar .button:hover {
+    -fx-background-color: -store-border;
+}
+
+.app-alert .button-bar .button:default {
+    -fx-background-color: -store-accent;
+    -fx-text-fill: -store-white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.app-alert .button-bar .button:default:hover {
+    -fx-background-color: #4296FF;
+}
+
+.app-alert .button-bar .button:default:pressed {
+    -fx-background-color: #155CB5;
+}
+
+.app-alert .button-bar .button:focused {
+    -fx-border-color: -store-heading;
+}
