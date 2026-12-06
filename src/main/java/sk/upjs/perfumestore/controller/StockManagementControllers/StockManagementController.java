@@ -7,6 +7,7 @@ import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.scene.input.MouseEvent;
 import sk.upjs.perfumestore.config.SceneManager;
 import sk.upjs.perfumestore.config.UIComponentConfigurator;
 import sk.upjs.perfumestore.product.Product;
@@ -38,9 +39,6 @@ public class StockManagementController {
     @FXML
     private TableColumn<Product, String> statusColumn;
 
-    @FXML
-    private TableColumn<Product, Void> actionColumn;
-
     private final ObservableList<Product> allProducts =
             FXCollections.observableArrayList();
 
@@ -50,6 +48,8 @@ public class StockManagementController {
     private final ProductService productService;
 
     private final SceneManager sceneManager;
+
+    private Product selectedProduct;
 
     public StockManagementController(ProductService productService, SceneManager sceneManager) {
         this.productService = productService;
@@ -75,6 +75,8 @@ public class StockManagementController {
         );
 
         initializeTable();
+
+        addSupplyButton.setDisable(true);
     }
 
     private void loadProducts() {
@@ -129,51 +131,27 @@ public class StockManagementController {
         });
 
         UIComponentConfigurator.setupStatusStockColumn(statusColumn);
-
-        setupActionColumn();
     }
 
-    private void setupActionColumn() {
-        actionColumn.setCellFactory(column -> new TableCell<>() {
+    @FXML
+    void stockTableOnMouseClicked(MouseEvent event) {
+        if (event.getClickCount() != 2) {return;}
 
-            private final Button actionButton = new Button("Add Supply");
-
-            @Override
-            protected void updateItem(Void item, boolean empty) {
-                super.updateItem(item, empty);
-
-                if (empty) {
-                    setGraphic(null);
-                }
-
-                actionButton.getStyleClass().add("secondary-button");
-                actionButton.setOnAction(event -> {
-                    Product selectedProduct = getTableRow().getItem();
-
-                    if (selectedProduct != null) {
-                        try {
-                            boolean create = sceneManager.showAddSupplyDialogs(selectedProduct);
-                            if (create) {
-                                loadProducts();
-                            }
-                        } catch (IOException e) {
-                            showError("Could not load the supply dialog or refresh the stock table.");
-                        }
-                    }
-                });
-
-                setGraphic(actionButton);
-            }
-        });
+        var selected = stockTable.getSelectionModel().getSelectedItem();
+        if (selected != null) {
+            selectedProduct = selected;
+            addSupplyButton.setDisable(false);
+        } else showError("No product selected");
     }
 
     @FXML
     void addSupplyButtonOnAction(ActionEvent event) {
         try {
-            boolean created = sceneManager.showAddSupplyDialogs(null);
+            boolean created = sceneManager.showAddSupplyDialogs(selectedProduct);
             if (created) {
                 loadProducts();
             }
+            addSupplyButton.setDisable(true);
         } catch (IOException e) {
             throw new IllegalStateException("Failed to open Add Supply dialogs", e);
         }

@@ -21,10 +21,6 @@ public class StockSupplyService {
         this.productDAO = productDAO;
     }
 
-    public Optional<StockSupply> findLatestStockSupply(Long id) {
-        return stockSupplyDAO.findByProductId(id).stream().findFirst();
-    }
-
     @Transactional
     public void receiveSupply(Long productId, String supplierName, int quantity, LocalDate supplyDate, BigDecimal purchasePrice) {
         if (productId == null || productId <= 0) {

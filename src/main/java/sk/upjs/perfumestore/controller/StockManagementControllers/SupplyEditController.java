@@ -18,7 +18,7 @@ import java.time.LocalDate;
 public class SupplyEditController {
 
     @FXML
-    private ComboBox<Product> productComboBox;
+    private Label productLabel;
 
     @FXML
     private TextField supplierNameField;
@@ -41,6 +41,7 @@ public class SupplyEditController {
     private final ProductService productService;
     private final StockSupplyService stockSupplyService;
 
+    private Product selectedProduct;
     @Getter
     private boolean created = false;
 
@@ -50,30 +51,9 @@ public class SupplyEditController {
     }
 
     public void setSelectedProduct(Product selectedProduct) {
-
-        Product product = productComboBox.getItems().stream()
-                .filter(item -> item.id().equals(selectedProduct.id()))
-                .findFirst()
-                .orElseThrow(() -> new BadRequestException("The selected product is no longer available."));
-
-        productComboBox.setValue(product);
-        productComboBox.setDisable(true);
-
+        this.selectedProduct = selectedProduct;
+        productLabel.setText(this.selectedProduct.name() + " (" + this.selectedProduct.brand() + ")");
         supplyDatePicker.setValue(LocalDate.now());
-
-        stockSupplyService.findLatestStockSupply(selectedProduct.id())
-                .ifPresent(latestSupply -> {
-                    supplierNameField.setText(latestSupply.supplierName());
-                    purchasePriceField.setText(
-                            latestSupply.purchasePrice().toString()
-                    );
-                });
-    }
-
-    @FXML
-    void initialize() {
-        productComboBox.getItems().setAll(productService.getAllProducts());
-        UIComponentConfigurator.setupCombox(productComboBox, Product::name);
     }
 
     private void closeWindow() {
@@ -87,12 +67,6 @@ public class SupplyEditController {
 
     @FXML
     void saveSupplyButtonOnAction(ActionEvent event) {
-        Product product = productComboBox.getValue();
-        if (product == null) {
-            showError("Select a product");
-            return;
-        }
-
         int quantity;
         BigDecimal supplyPrice;
         try {
@@ -111,7 +85,7 @@ public class SupplyEditController {
         }
 
         try {
-            stockSupplyService.receiveSupply(product.id(), supplierNameField.getText().trim(), quantity, supplyDatePicker.getValue(), supplyPrice);
+            stockSupplyService.receiveSupply(selectedProduct.id(), supplierNameField.getText().trim(), quantity, supplyDatePicker.getValue(), supplyPrice);
             created = true;
             closeWindow();
         } catch (BadRequestException exception) {
