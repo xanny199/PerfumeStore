@@ -4,6 +4,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
+import sk.upjs.perfumestore.config.UIComponentConfigurator;
 import sk.upjs.perfumestore.exception.BadRequestException;
 import sk.upjs.perfumestore.config.SceneManager;
 import sk.upjs.perfumestore.user.UserAccount;
@@ -57,11 +58,7 @@ public class LoginController {
         var loginPassword = loginPasswordTextField.getText();
 
         if (loginEmail.isBlank() ||  loginPassword.isBlank()) {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setTitle("PerfumeStore");
-            alert.setHeaderText("Error");
-            alert.setContentText("Please fill all the fields");
-            alert.showAndWait();
+            showAlert(Alert.AlertType.ERROR, "Error", "Please fill all the fields");
             return;
         }
 
@@ -72,11 +69,7 @@ public class LoginController {
             sceneManager.showMainLayout(stage, user);
 
         } catch (BadRequestException e) {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setTitle("PerfumeStore");
-            alert.setHeaderText("Error");
-            alert.setContentText("Invaild email or password");
-            alert.showAndWait();
+            showAlert(Alert.AlertType.ERROR, "Error", "Invaild email or password");
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -96,4 +89,11 @@ public class LoginController {
         hidden.setManaged(!show);
     }
 
+    private void showAlert(Alert.AlertType type, String header, String message) {
+        Alert alert = UIComponentConfigurator.createAlert(type);
+        alert.setTitle("PerfumeStore");
+        alert.setHeaderText(header);
+        alert.setContentText(message);
+        alert.showAndWait();
+    }
 }

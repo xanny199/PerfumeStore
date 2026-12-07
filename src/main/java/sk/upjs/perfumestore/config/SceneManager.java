@@ -281,7 +281,7 @@ public class SceneManager {
         return controller.isCreated();
     }
 
-    public boolean showAddSupplyDialogs(Product selectedProduct) throws IOException {
+    public boolean showAddSupplyDialogs(Product product) throws IOException {
         var loader = new FXMLLoader(getClass().getResource("/sk/upjs/perfumestore/fxml/dialogs/supply-edit.fxml"));
 
         loader.setControllerFactory(controllerClass -> {
@@ -295,9 +295,7 @@ public class SceneManager {
         Parent root = loader.load();
 
         SupplyEditController controller = loader.getController();
-        if (selectedProduct != null) {
-            controller.setSelectedProduct(selectedProduct);
-        }
+        controller.setSelectedProduct(product);
 
         Stage dialogStage = new Stage();
         dialogStage.setTitle("Add Supply");

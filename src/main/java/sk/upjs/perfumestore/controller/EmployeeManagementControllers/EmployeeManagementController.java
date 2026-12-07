@@ -168,7 +168,7 @@ public class EmployeeManagementController {
     }
 
     private boolean showAlert(String header, String message) {
-        Alert confirmation = new Alert(Alert.AlertType.CONFIRMATION);
+        Alert confirmation = UIComponentConfigurator.createAlert(Alert.AlertType.CONFIRMATION);
         confirmation.setTitle("Perfume Store");
         confirmation.setHeaderText(header);
         confirmation.setContentText(message);

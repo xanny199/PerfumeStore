@@ -18,7 +18,7 @@
                 <Button fx:id="addSupplyButton" minHeight="-Infinity" mnemonicParsing="false" onAction="#addSupplyButtonOnAction" prefHeight="40.0" styleClass="primary-button" text="+ Add New Supply" />
             </children>
         </HBox>
-        <TableView fx:id="stockTable" maxWidth="1.7976931348623157E308" minWidth="0.0" maxHeight="1.7976931348623157E308" prefHeight="350.0" styleClass="data-table, left-cells, compact-table, table-scroll" VBox.vgrow="ALWAYS">
+        <TableView fx:id="stockTable" maxWidth="1.7976931348623157E308" minWidth="0.0" onMouseClicked="#stockTableOnMouseClicked" styleClass="data-table, left-cells, compact-table, table-scroll" VBox.vgrow="NEVER">
             <columns>
                 <TableColumn fx:id="productColumn" prefWidth="75.0" text="Product" />
                 <TableColumn fx:id="volumeColumn" prefWidth="75.0" text="Volume ml" />

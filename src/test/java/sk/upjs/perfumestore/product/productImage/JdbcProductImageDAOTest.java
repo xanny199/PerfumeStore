@@ -17,7 +17,7 @@ class JdbcProductImageDAOTest {
 
     private static final String IMAGE_PATH = "/sk/upjs/perfumestore/images/test.jpg";
 
-    private JdbcTemplate  jdbcTemplate;
+    private JdbcTemplate jdbcTemplate;
     private ProductImageDAO productImageDAO;
     private JdbcTransactionManager jdbcTransactionManager;
     private TransactionStatus transaction;

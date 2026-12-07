@@ -275,7 +275,7 @@ public class OrderManagementController {
     }
 
     private void showAlert(String header, String message) {
-        Alert alert = new Alert(header.equals("Error") ? Alert.AlertType.ERROR : Alert.AlertType.INFORMATION);
+        Alert alert = UIComponentConfigurator.createAlert(header.equals("Error") ? Alert.AlertType.ERROR : Alert.AlertType.INFORMATION);
         alert.setTitle("PerfumeStore");
         alert.setHeaderText(header);
         alert.setContentText(message);
