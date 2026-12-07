@@ -214,6 +214,18 @@ class UserAccountServiceTest {
     }
 
     @Test
+    void testUpdateAccountWithNewFirstName() {
+        stubPasswordHash();
+        UserAccount expected = CLIENT.withFirstName("New");
+
+        UserAccount result = service.updateAccount(CLIENT, " New ", "Test", null, PASSWORD, null, null);
+
+        assertEquals(expected, result);
+        verify(userAccountDAO).update(expected);
+        verify(userAccountDAO, never()).updatePasswordHash(any(), any());
+    }
+
+    @Test
     void testUpdateAccountWithNewLastName() {
         stubPasswordHash();
         UserAccount expected = CLIENT.withLastName("New");
@@ -235,6 +247,7 @@ class UserAccountServiceTest {
 
         assertEquals(expected, result);
         verify(userAccountDAO).update(expected);
+        verify(userAccountDAO, never()).updatePasswordHash(any(), any());
     }
 
     @Test
@@ -255,6 +268,7 @@ class UserAccountServiceTest {
         when(userAccountDAO.findById(CLIENT.id())).thenReturn(Optional.of(CLIENT));
 
         assertEquals(CLIENT, service.getUserAccount(CLIENT.id()));
+        verify(userAccountDAO).findById(CLIENT.id());
     }
 
     @Test
