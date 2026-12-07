@@ -59,6 +59,9 @@ public class MyOrdersController {
     private final SceneManager sceneManager;
     private final MainLayoutController mainLayoutController;
 
+    private static final double ROW_HEIGHT = 40;
+    private static final double HEADER_HEIGHT = 42;
+
     public MyOrdersController(SaleTransactionService saleTransactionService, SceneManager sceneManager, MainLayoutController mainLayoutController) {
         this.saleTransactionService = saleTransactionService;
         this.sceneManager = sceneManager;
@@ -78,20 +81,17 @@ public class MyOrdersController {
         ordersTable.setItems(userOrders);
         ordersTable.setPlaceholder(new Label("No orders found"));
 
-        ordersTable.setFixedCellSize(55);
+        initializeStatusCombox();
+        setupFilterListeners();
 
-        ordersTable.prefHeightProperty().bind(
+        ordersTable.setFixedCellSize(ROW_HEIGHT);
+        ordersTable.maxHeightProperty().bind(
                 Bindings.createDoubleBinding(
-                        () -> Math.min(
-                                445.0,
-                                Math.max(115.0, userOrders.size() * 55.0 + 60.0)
-                        ),
+                        () -> HEADER_HEIGHT + userOrders.size() * ROW_HEIGHT,
                         userOrders
                 )
         );
 
-        initializeStatusCombox();
-        setupFilterListeners();
 
         initializeTable();
     }

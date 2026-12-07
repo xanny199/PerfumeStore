@@ -1,6 +1,7 @@
 package sk.upjs.perfumestore.transaction;
 
 import java.sql.Timestamp;
+import java.time.OffsetDateTime;
 import java.util.List;
 
 public interface SaleTransactionDAO {
@@ -16,6 +17,10 @@ public interface SaleTransactionDAO {
     List<SaleTransaction> findByEmployeeId(Long id);
 
     List<SaleTransaction> findByStatus(SaleTransaction.OrderStatus status);
+
+    List<SaleTransaction> findSaleTransactionsByDateRange(OffsetDateTime start, OffsetDateTime end);
+
+    List<ProductSalesStat> findProductSalesStatsByDate(OffsetDateTime start, OffsetDateTime end);
 
     List<SaleTransaction> findByDateRange(Timestamp start, Timestamp end);
 

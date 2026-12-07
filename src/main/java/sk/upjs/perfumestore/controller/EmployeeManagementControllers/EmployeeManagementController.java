@@ -52,6 +52,9 @@ public class EmployeeManagementController {
 
     private final SceneManager sceneManager;
 
+    private static final double ROW_HEIGHT = 40;
+    private static final double HEADER_HEIGHT = 42;
+
     public EmployeeManagementController(UserAccountService userAccountService, SceneManager sceneManager) {
         this.userAccountService = userAccountService;
         this.sceneManager = sceneManager;
@@ -59,18 +62,15 @@ public class EmployeeManagementController {
 
     @FXML
     public void initialize() {
-        loadEmloyees();
+        loadEmployees();
         setupFilterListener();
 
         employeesTable.setItems(filteredEmployees);
-        employeesTable.setFixedCellSize(40);
 
-        employeesTable.prefHeightProperty().bind(
+        employeesTable.setFixedCellSize(ROW_HEIGHT);
+        employeesTable.maxHeightProperty().bind(
                 Bindings.createDoubleBinding(
-                        () -> Math.min(
-                                324.0,
-                                Math.max(84.0, filteredEmployees.size() * 40.0 + 44.0)
-                        ),
+                        () -> HEADER_HEIGHT + filteredEmployees.size() * ROW_HEIGHT,
                         filteredEmployees
                 )
         );
@@ -78,7 +78,7 @@ public class EmployeeManagementController {
         initializeTable();
     }
 
-    private void loadEmloyees() {
+    private void loadEmployees() {
         allEmployees.setAll(userAccountService.getAllEmloyees());
         applyFilters();
     }
@@ -158,7 +158,7 @@ public class EmployeeManagementController {
                         boolean confirm = showAlert("Change cashier status?", "Cashier: " + cashier.firstName() + " " + cashier.lastName());
                         if (!confirm) return;
                         userAccountService.changeStatusForEmployer(selectedCashier);
-                        loadEmloyees();
+                        loadEmployees();
                     }
                 });
 
@@ -181,7 +181,7 @@ public class EmployeeManagementController {
         try {
             boolean created = sceneManager.showAddEmployeeDialogs();
             if (created) {
-                loadEmloyees();
+                loadEmployees();
             }
         } catch (IOException e) {
             throw new IllegalStateException("Failed to open Add Cashier dialogs", e);

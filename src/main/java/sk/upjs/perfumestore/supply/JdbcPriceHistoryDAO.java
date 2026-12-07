@@ -58,6 +58,32 @@ public class JdbcPriceHistoryDAO implements PriceHistoryDAO {
     }
 
     @Override
+    public List<ProductPriceChange> findProductPriceChanges(OffsetDateTime start, OffsetDateTime end){
+        String sql = """
+                SELECT
+                    p.name,
+                    p.brand,
+                    p.volume_ml,
+                    ph.old_price,
+                    ph.new_price,
+                    ph.changed_at
+                 FROM price_history ph
+                 JOIN product p ON ph.product_id = p.id
+                 WHERE ph.changed_at >= ? AND ph.changed_at < ?
+                 ORDER BY ph.changed_at DESC
+                """;
+
+        return jdbcTemplate.query(sql,(rs, rowNum) -> new ProductPriceChange(
+                rs.getString("name"),
+                rs.getString("brand"),
+                rs.getInt("volume_ml"),
+                rs.getBigDecimal("old_price"),
+                rs.getBigDecimal("new_price"),
+                rs.getObject("changed_at", OffsetDateTime.class)
+        ),start,end);
+    }
+
+    @Override
     public List<PriceHistory> findByProductId(Long id) {
         if(id == null || id <= 0) {
             throw new IllegalArgumentException("ID must be strictly positive");

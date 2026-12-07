@@ -12,7 +12,7 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox maxWidth="1.7976931348623157E308" minWidth="0.0" prefWidth="750.0" spacing="18.0" styleClass="statistics-page, styled-popup" stylesheets="@../../css/style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+<VBox maxWidth="1.7976931348623157E308" minWidth="0.0" prefWidth="750.0" spacing="18.0" styleClass="statistics-page, styled-popup" stylesheets="@../../css/style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sk.upjs.perfumestore.controller.StatisticsController">
     <children>
         <HBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" minWidth="0.0" spacing="10.0">
             <children>
@@ -33,7 +33,7 @@
                 <VBox fx:id="totalRevenueLabel" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minWidth="0.0" spacing="8.0" styleClass="stat-card">
                     <children>
                         <Label styleClass="text-secondary" text="Total Revenue" />
-                        <Label styleClass="stat-value" text="€0.00" />
+                        <Label fx:id="totalRevenue" styleClass="stat-value" text="€0.00" />
                     </children>
                     <padding>
                         <Insets bottom="18.0" left="18.0" right="18.0" top="18.0" />
@@ -53,7 +53,9 @@
         <Label styleClass="section-title" text="Best Selling Products" />
         <TableView fx:id="topProductsTable" maxWidth="1.7976931348623157E308" minWidth="0.0" styleClass="data-table, left-cells, compact-table, statistics-table, table-scroll" VBox.vgrow="NEVER">
             <columns>
-                <TableColumn fx:id="topProductColumn" prefWidth="75.0" text="Product" />
+                <TableColumn fx:id="topProductNameColumn" prefWidth="75.0" text="Product" />
+                <TableColumn fx:id="topProductVolumeColumn" prefWidth="75.0" text="Volume ml" />
+                <TableColumn fx:id="topProductBrandColumn" prefWidth="75.0" text="Brand" />
                 <TableColumn fx:id="unitsSoldColumn" prefWidth="75.0" text="Units Sold" />
                 <TableColumn fx:id="revenueColumn" prefWidth="75.0" text="Revenue" />
             </columns>
@@ -61,12 +63,15 @@
                 <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
             </columnResizePolicy>
         </TableView>
-        <Label styleClass="section-title" text="Current Stock" />
-        <TableView maxWidth="1.7976931348623157E308" minWidth="0.0" styleClass="data-table, left-cells, compact-table, statistics-table, table-scroll" VBox.vgrow="NEVER">
+        <Label styleClass="section-title" text="Price History" />
+        <TableView fx:id="priceHistoryTable" maxWidth="1.7976931348623157E308" minWidth="0.0" styleClass="data-table, left-cells, compact-table, statistics-table, table-scroll" VBox.vgrow="NEVER">
             <columns>
-                <TableColumn fx:id="stockProductColumn" prefWidth="75.0" text="Product" />
-                <TableColumn fx:id="availableUnitsColumn" prefWidth="75.0" text="Available Units" />
-                <TableColumn fx:id="stockStatusColumn" prefWidth="75.0" text="Status" />
+                <TableColumn fx:id="productNameColumn" prefWidth="75.0" text="Product" />
+                <TableColumn fx:id="productBrandColumn" prefWidth="75.0" text="Brand" />
+                <TableColumn fx:id="productVolumeColumn" prefWidth="75.0" text="Volume ml" />
+                <TableColumn fx:id="oldPriceColumn" prefWidth="75.0" text="Old Price" />
+                <TableColumn fx:id="newPriceColumn" prefWidth="75.0" text="New Price" />
+                <TableColumn fx:id="dateColumn" prefWidth="75.0" text="Date" />
             </columns>
             <columnResizePolicy>
                 <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />

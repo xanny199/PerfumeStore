@@ -7,6 +7,8 @@ import sk.upjs.perfumestore.user.UserAccount;
 
 import java.math.BigDecimal;
 import java.sql.Timestamp;
+import java.time.OffsetDateTime;
+import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.function.Function;
 
@@ -53,6 +55,22 @@ public class UIComponentConfigurator {
                 super.updateItem(date, empty);
 
                 setText(empty || date == null ? null : date.toLocalDateTime().format(formatter));
+            }
+        });
+    }
+
+    public static <T> void setupOffsetDateColumn(TableColumn<T, OffsetDateTime> column) {
+        column.setCellFactory(cl -> new TableCell<>() {
+            private final DateTimeFormatter formatter =
+                    DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm");
+
+            @Override
+            protected void updateItem(OffsetDateTime date, boolean empty) {
+                super.updateItem(date, empty);
+
+                setText(empty || date == null
+                        ? null
+                        : date.atZoneSameInstant(ZoneId.systemDefault()).format(formatter));
             }
         });
     }

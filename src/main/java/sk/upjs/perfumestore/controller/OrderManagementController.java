@@ -1,6 +1,7 @@
 package sk.upjs.perfumestore.controller;
 
 import javafx.beans.binding.Bindings;
+import javafx.beans.binding.DoubleBinding;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -75,6 +76,9 @@ public class OrderManagementController {
 
     private SaleTransaction selectedOrder;
 
+    private static final double ROW_HEIGHT = 40;
+    private static final double HEADER_HEIGHT = 42;
+
     public OrderManagementController(SaleTransactionService saleTransactionService, UserAccountService userAccountService, SceneManager sceneManager, MainLayoutController mainLayoutController) {
         this.saleTransactionService = saleTransactionService;
         this.userAccountService = userAccountService;
@@ -89,17 +93,14 @@ public class OrderManagementController {
 
         initializeStatusesComboxes();
 
-        ordersTable.setFixedCellSize(40);
-
-        ordersTable.prefHeightProperty().bind(
+        ordersTable.setFixedCellSize(ROW_HEIGHT);
+        ordersTable.maxHeightProperty().bind(
                 Bindings.createDoubleBinding(
-                        () -> Math.min(
-                                324.0,
-                                Math.max(84.0, filteredOrders.size() * 40.0 + 44.0)
-                        ),
+                        () -> HEADER_HEIGHT + filteredOrders.size() * ROW_HEIGHT,
                         filteredOrders
                 )
         );
+
         initializeTable();
 
         newStatusComboBox.setDisable(true);

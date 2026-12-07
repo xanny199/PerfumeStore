@@ -2,6 +2,8 @@ package sk.upjs.perfumestore.product;
 
 import sk.upjs.perfumestore.supply.PriceHistory;
 import sk.upjs.perfumestore.supply.PriceHistoryDAO;
+import sk.upjs.perfumestore.supply.ProductPriceChange;
+import sk.upjs.perfumestore.transaction.ProductSalesStat;
 
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
@@ -31,6 +33,13 @@ public class ProductService {
             throw new IllegalArgumentException("Product id must be greater than zero");
         }
         return productDAO.findById(id).orElseThrow().name();
+    }
+
+    public Integer getProductVolume(Long id) {
+        if (id == null || id <= 0) {
+            throw new IllegalArgumentException("Product id must be greater than zero");
+        }
+        return productDAO.findById(id).orElseThrow().volumeML();
     }
 
     public Product getProductById(Long id) {
@@ -80,12 +89,12 @@ public class ProductService {
 
     public Product createProduct(String name, String brand, Product.CategoryType category,
                                  Product.TargetAudience audience, Integer volume, BigDecimal price,
-                                 Integer releaseYear, String description,Integer quantity) {
+                                 Integer releaseYear, String description) {
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Product name must not be null or blank");
         }
         if (brand == null || brand.isBlank()) {
-            throw new IllegalArgumentException("Product name must not be null or blank");
+            throw new IllegalArgumentException("Product brand must not be null or blank");
         }
         if (category == null) {
             throw new IllegalArgumentException("Product category must not be null");
@@ -106,17 +115,14 @@ public class ProductService {
         if (releaseYear == null || releaseYear <= 1980 || releaseYear > currentYear) {
             throw new IllegalArgumentException("Release year must be between 1980 and " + currentYear);
         }
-        if(quantity == null || quantity < 0) {
-            throw new IllegalArgumentException("Product quantity must be greater then zero");
-        }
 
-        String cleanName = name.trim();
+        String cleanName = name.trim().replaceAll("\\s+", " ");
 
-        if (productDAO.existByNameVolumeAndYear(cleanName, volume, currentYear)) {
-            throw new IllegalArgumentException("Product " + name + volume + releaseYear + "already exists");
+        if (productDAO.existByNameVolumeAndYear(cleanName.toLowerCase(), volume, releaseYear)) {
+            throw new IllegalArgumentException("Product " + cleanName + " " + volume + "ml " + releaseYear + " already exists");
         }
         String cleanDescription = (description == null || description.isBlank()) ? "" : description.trim();
-        boolean isAvailable = quantity > 0;
+
         Product newProduct = new Product(
                 null,
                 cleanName,
@@ -127,9 +133,13 @@ public class ProductService {
                 volume,
                 price,
                 releaseYear,
-                quantity,
-                isAvailable
+                0,
+                false
         );
         return productDAO.save(newProduct);
+    }
+
+    public List<ProductPriceChange> findAllProductPriceChanges(OffsetDateTime startDate, OffsetDateTime endDate) {
+        return priceHistoryDAO.findProductPriceChanges(startDate, endDate);
     }
 }
