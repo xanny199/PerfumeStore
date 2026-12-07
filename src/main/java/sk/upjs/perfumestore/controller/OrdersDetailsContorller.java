@@ -44,6 +44,9 @@ public class OrdersDetailsContorller {
     private TableColumn<TransactionItem, String> productColumn;
 
     @FXML
+    private TableColumn<TransactionItem, Integer> volumeColumn;
+
+    @FXML
     private TableColumn<TransactionItem, Integer> quantityColumn;
 
     @FXML
@@ -62,6 +65,10 @@ public class OrdersDetailsContorller {
     private final ObservableList<TransactionItem> orderItems = FXCollections.observableArrayList();
 
     private final Map<Long, String> productNames = new HashMap<>();
+
+
+    private static final double ROW_HEIGHT = 40;
+    private static final double HEADER_HEIGHT = 42;
 
     public enum PreviousPage {
         MY_ORDERS,
@@ -121,14 +128,10 @@ public class OrdersDetailsContorller {
     public void initialize() {
         orderItemsTable.setItems(orderItems);
 
-        orderItemsTable.setFixedCellSize(40);
-
-        orderItemsTable.prefHeightProperty().bind(
+        orderItemsTable.setFixedCellSize(ROW_HEIGHT);
+        orderItemsTable.maxHeightProperty().bind(
                 Bindings.createDoubleBinding(
-                        () -> Math.min(
-                                324.0,
-                                Math.max(84.0, orderItems.size() * 40.0 + 44.0)
-                        ),
+                        () -> HEADER_HEIGHT + orderItems.size() * ROW_HEIGHT,
                         orderItems
                 )
         );
@@ -150,6 +153,11 @@ public class OrdersDetailsContorller {
     private void initializeTableItems() {
         productColumn.setCellValueFactory(data ->
             new ReadOnlyObjectWrapper<>(productNames.get(data.getValue().productId()))
+        );
+
+
+        volumeColumn.setCellValueFactory(data ->
+                new ReadOnlyObjectWrapper<>(productService.getProductVolume(data.getValue().productId()))
         );
 
         quantityColumn.setCellValueFactory(data ->

@@ -8,6 +8,7 @@ import javafx.stage.Stage;
 import sk.upjs.perfumestore.config.UIComponentConfigurator;
 import sk.upjs.perfumestore.product.Product;
 import sk.upjs.perfumestore.product.ProductService;
+import sk.upjs.perfumestore.product.productImage.ProductImageService;
 
 import java.math.BigDecimal;
 
@@ -29,7 +30,7 @@ public class AddProductController {
     private TextField releaseYearField;
 
     @FXML
-    private TextField quantityField;
+    private TextField pathField;
 
     @FXML
     private ComboBox<Product.CategoryType> categoryTypeComboBox;
@@ -41,9 +42,11 @@ public class AddProductController {
     private TextArea descriptionArea;
 
     private final ProductService productService;
+    private final ProductImageService productImageService;
 
-    public AddProductController(ProductService productService) {
+    public AddProductController(ProductService productService, ProductImageService productImageService) {
         this.productService = productService;
+        this.productImageService = productImageService;
     }
 
     @FXML
@@ -58,8 +61,7 @@ public class AddProductController {
             Integer volume = Integer.parseInt(volumeField.getText().trim());
             BigDecimal price = new BigDecimal(priceField.getText().trim().replace(",", "."));
             Integer releaseYear = Integer.parseInt(releaseYearField.getText().trim());
-            Integer quantity = Integer.parseInt(quantityField.getText().trim());
-            productService.createProduct(
+            Product createdProduct = productService.createProduct(
                     nameField.getText(),
                     brandField.getText(),
                     categoryTypeComboBox.getValue(),
@@ -67,9 +69,9 @@ public class AddProductController {
                     volume,
                     price,
                     releaseYear,
-                    descriptionArea.getText(),
-                    quantity
+                    descriptionArea.getText()
             );
+            productImageService.save(createdProduct.id(), pathField.getText());
             cancelOnAction(event);
         }catch(NumberFormatException e){
             showAlert(Alert.AlertType.ERROR,"Invalid price format",e.getMessage());

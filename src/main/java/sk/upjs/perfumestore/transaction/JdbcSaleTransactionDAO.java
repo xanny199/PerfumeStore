@@ -9,6 +9,7 @@ import java.sql.PreparedStatement;
 import java.sql.Statement;
 import java.sql.Timestamp;
 import java.sql.Types;
+import java.time.OffsetDateTime;
 import java.util.*;
 
 public class JdbcSaleTransactionDAO implements SaleTransactionDAO {
@@ -95,12 +96,12 @@ public class JdbcSaleTransactionDAO implements SaleTransactionDAO {
         }
 
         String stockSql = """
-        UPDATE product
-        SET current_stock = current_stock - ?
-        WHERE id = ?
-          AND current_stock >= ?
-          AND is_available = TRUE
-        """;
+                UPDATE product
+                SET current_stock = current_stock - ?
+                WHERE id = ?
+                  AND current_stock >= ?
+                  AND is_available = TRUE
+                """;
 
         for (TransactionItem item : saleTransaction.items()) {
             int updated = jdbcTemplate.update(
@@ -123,50 +124,50 @@ public class JdbcSaleTransactionDAO implements SaleTransactionDAO {
     @Override
     public List<SaleTransaction> findAll() {
         String sql = """
-                SELECT\s
-                 t.id AS t_id,
-                 t.customer_id AS t_customer_id,
-                 t.employee_id AS t_employee_id,
-                 t.transaction_type AS t_transaction_type,
-                 t.delivery_address_id AS t_delivery_address_id,
-                 t.created_at AS t_created_at,
-                 t.status AS t_status,
-                 t.total_price AS t_total_price,
-                 i.id AS i_id,
-                 i.product_id AS i_product_id,
-                 i.quantity AS i_quantity,
-                 i.unit_price AS i_unit_price
-                 FROM sale_transaction t
-                 LEFT JOIN transaction_item i ON t.id = i.transaction_id
-                 ORDER BY t.created_at DESC, t.id
-               \s""";
+                 SELECT\s
+                  t.id AS t_id,
+                  t.customer_id AS t_customer_id,
+                  t.employee_id AS t_employee_id,
+                  t.transaction_type AS t_transaction_type,
+                  t.delivery_address_id AS t_delivery_address_id,
+                  t.created_at AS t_created_at,
+                  t.status AS t_status,
+                  t.total_price AS t_total_price,
+                  i.id AS i_id,
+                  i.product_id AS i_product_id,
+                  i.quantity AS i_quantity,
+                  i.unit_price AS i_unit_price
+                  FROM sale_transaction t
+                  LEFT JOIN transaction_item i ON t.id = i.transaction_id
+                  ORDER BY t.created_at DESC, t.id
+                \s""";
         return jdbcTemplate.query(sql, extractor);
     }
 
     @Override
     public SaleTransaction findById(Long id) {
-        if(id == null || id <= 0) {
+        if (id == null || id <= 0) {
             throw new IllegalArgumentException("ID must be strictly positive");
         }
         String sql = """
-                SELECT\s
-                 t.id AS t_id,
-                 t.customer_id AS t_customer_id,
-                 t.employee_id AS t_employee_id,
-                 t.transaction_type AS t_transaction_type,
-                 t.delivery_address_id AS t_delivery_address_id,
-                 t.created_at AS t_created_at,
-                 t.status AS t_status,
-                 t.total_price AS t_total_price,
-                 i.id AS i_id,
-                 i.product_id AS i_product_id,
-                 i.quantity AS i_quantity,
-                 i.unit_price AS i_unit_price
-                 FROM sale_transaction t
-                 LEFT JOIN transaction_item i ON t.id = i.transaction_id
-                 WHERE t.id = ?
-                 ORDER BY t.created_at DESC, t.id
-               \s""";
+                 SELECT\s
+                  t.id AS t_id,
+                  t.customer_id AS t_customer_id,
+                  t.employee_id AS t_employee_id,
+                  t.transaction_type AS t_transaction_type,
+                  t.delivery_address_id AS t_delivery_address_id,
+                  t.created_at AS t_created_at,
+                  t.status AS t_status,
+                  t.total_price AS t_total_price,
+                  i.id AS i_id,
+                  i.product_id AS i_product_id,
+                  i.quantity AS i_quantity,
+                  i.unit_price AS i_unit_price
+                  FROM sale_transaction t
+                  LEFT JOIN transaction_item i ON t.id = i.transaction_id
+                  WHERE t.id = ?
+                  ORDER BY t.created_at DESC, t.id
+                \s""";
         List<SaleTransaction> saleTransactions = jdbcTemplate.query(sql, extractor, id);
         if (saleTransactions.isEmpty()) return null;
         return saleTransactions.getFirst();
@@ -174,159 +175,214 @@ public class JdbcSaleTransactionDAO implements SaleTransactionDAO {
 
     @Override
     public List<SaleTransaction> findByCustomerId(Long id) {
-        if(id == null || id <= 0) {
+        if (id == null || id <= 0) {
             throw new IllegalArgumentException("ID must be strictly positive");
         }
         String sql = """
-                SELECT\s
-                 t.id AS t_id,
-                 t.customer_id AS t_customer_id,
-                 t.employee_id AS t_employee_id,
-                 t.transaction_type AS t_transaction_type,
-                 t.delivery_address_id AS t_delivery_address_id,
-                 t.created_at AS t_created_at,
-                 t.status AS t_status,
-                 t.total_price AS t_total_price,
-                 i.id AS i_id,
-                 i.product_id AS i_product_id,
-                 i.quantity AS i_quantity,
-                 i.unit_price AS i_unit_price
-                 FROM sale_transaction t
-                 LEFT JOIN transaction_item i ON t.id = i.transaction_id
-                 WHERE t.customer_id = ?
-                 ORDER BY t.created_at DESC, t.id
-               \s""";
+                 SELECT\s
+                  t.id AS t_id,
+                  t.customer_id AS t_customer_id,
+                  t.employee_id AS t_employee_id,
+                  t.transaction_type AS t_transaction_type,
+                  t.delivery_address_id AS t_delivery_address_id,
+                  t.created_at AS t_created_at,
+                  t.status AS t_status,
+                  t.total_price AS t_total_price,
+                  i.id AS i_id,
+                  i.product_id AS i_product_id,
+                  i.quantity AS i_quantity,
+                  i.unit_price AS i_unit_price
+                  FROM sale_transaction t
+                  LEFT JOIN transaction_item i ON t.id = i.transaction_id
+                  WHERE t.customer_id = ?
+                  ORDER BY t.created_at DESC, t.id
+                \s""";
         return jdbcTemplate.query(sql, extractor, id);
     }
 
     @Override
     public List<SaleTransaction> findByEmployeeId(Long id) {
-        if(id == null || id <= 0) {
+        if (id == null || id <= 0) {
             throw new IllegalArgumentException("ID must be strictly positive");
         }
         String sql = """
-                SELECT\s
-                 t.id AS t_id,
-                 t.customer_id AS t_customer_id,
-                 t.employee_id AS t_employee_id,
-                 t.transaction_type AS t_transaction_type,
-                 t.delivery_address_id AS t_delivery_address_id,
-                 t.created_at AS t_created_at,
-                 t.status AS t_status,
-                 t.total_price AS t_total_price,
-                 i.id AS i_id,
-                 i.product_id AS i_product_id,
-                 i.quantity AS i_quantity,
-                 i.unit_price AS i_unit_price
-                 FROM sale_transaction t
-                 LEFT JOIN transaction_item i ON t.id = i.transaction_id
-                 WHERE t.employee_id = ?
-                 ORDER BY t.created_at DESC, t.id
-               \s""";
+                 SELECT\s
+                  t.id AS t_id,
+                  t.customer_id AS t_customer_id,
+                  t.employee_id AS t_employee_id,
+                  t.transaction_type AS t_transaction_type,
+                  t.delivery_address_id AS t_delivery_address_id,
+                  t.created_at AS t_created_at,
+                  t.status AS t_status,
+                  t.total_price AS t_total_price,
+                  i.id AS i_id,
+                  i.product_id AS i_product_id,
+                  i.quantity AS i_quantity,
+                  i.unit_price AS i_unit_price
+                  FROM sale_transaction t
+                  LEFT JOIN transaction_item i ON t.id = i.transaction_id
+                  WHERE t.employee_id = ?
+                  ORDER BY t.created_at DESC, t.id
+                \s""";
         return jdbcTemplate.query(sql, extractor, id);
     }
 
     @Override
     public List<SaleTransaction> findByStatus(SaleTransaction.OrderStatus status) {
-        if(status==null){
+        if (status == null) {
             throw new IllegalArgumentException("Status cannot be null");
         }
         String sql = """
-                SELECT\s
-                 t.id AS t_id,
-                 t.customer_id AS t_customer_id,
-                 t.employee_id AS t_employee_id,
-                 t.transaction_type AS t_transaction_type,
-                 t.delivery_address_id AS t_delivery_address_id,
-                 t.created_at AS t_created_at,
-                 t.status AS t_status,
-                 t.total_price AS t_total_price,
-                 i.id AS i_id,
-                 i.product_id AS i_product_id,
-                 i.quantity AS i_quantity,
-                 i.unit_price AS i_unit_price
-                 FROM sale_transaction t
-                 LEFT JOIN transaction_item i ON t.id = i.transaction_id
-                 WHERE t.status = ?::order_status
-                 ORDER BY t.created_at DESC, t.id
-               \s""";
+                 SELECT\s
+                  t.id AS t_id,
+                  t.customer_id AS t_customer_id,
+                  t.employee_id AS t_employee_id,
+                  t.transaction_type AS t_transaction_type,
+                  t.delivery_address_id AS t_delivery_address_id,
+                  t.created_at AS t_created_at,
+                  t.status AS t_status,
+                  t.total_price AS t_total_price,
+                  i.id AS i_id,
+                  i.product_id AS i_product_id,
+                  i.quantity AS i_quantity,
+                  i.unit_price AS i_unit_price
+                  FROM sale_transaction t
+                  LEFT JOIN transaction_item i ON t.id = i.transaction_id
+                  WHERE t.status = ?::order_status
+                  ORDER BY t.created_at DESC, t.id
+                \s""";
         return jdbcTemplate.query(sql, extractor, status.name());
+    }
+
+    @Override
+    public List<SaleTransaction> findSaleTransactionsByDateRange(OffsetDateTime start, OffsetDateTime end) {
+
+        String sql = """
+                 SELECT
+                      t.id AS t_id,
+                      t.customer_id AS t_customer_id,
+                      t.employee_id AS t_employee_id,
+                      t.transaction_type AS t_transaction_type,
+                      t.delivery_address_id AS t_delivery_address_id,
+                      t.created_at AS t_created_at,
+                      t.status AS t_status,
+                      t.total_price AS t_total_price,
+                      i.id AS i_id,
+                      i.product_id AS i_product_id,
+                      i.quantity AS i_quantity,
+                      i.unit_price AS i_unit_price
+                      FROM sale_transaction t
+                      LEFT JOIN transaction_item i ON t.id = i.transaction_id
+                      WHERE t.status = ?::order_status AND t.created_at >= ? AND t.created_at < ?
+                      ORDER BY t.created_at DESC, t.id
+                """;
+        return jdbcTemplate.query(sql, extractor, SaleTransaction.OrderStatus.COMPLETED.name(),start, end);
+    }
+
+    @Override
+    public List<ProductSalesStat> findProductSalesStatsByDate(OffsetDateTime start, OffsetDateTime end) {
+        String sql = """
+                SELECT
+                 p.id,
+                 p.name,
+                 p.brand,
+                 p.volume_ml,
+                 SUM(ti.quantity) AS sold_quantity,
+                 SUM(ti.quantity * ti.unit_price) AS revenue
+                 FROM transaction_item ti
+                 JOIN product p ON p.id  = ti.product_id
+                 JOIN sale_transaction st ON st.id = ti.transaction_id
+                 WHERE st.status = 'COMPLETED' 
+                    AND st.created_at >= ?
+                    AND st.created_at < ?
+                 GROUP BY p.id, p.name, p.brand
+                 ORDER BY sold_quantity DESC
+                """;
+
+        return jdbcTemplate.query(sql, (rs, rowNum) -> new ProductSalesStat(
+                rs.getLong("id"),
+                rs.getString("name"),
+                rs.getString("brand"),
+                rs.getInt("volume_ml"),
+                (int) rs.getLong("sold_quantity"),
+                rs.getBigDecimal("revenue")
+        ), start, end);
     }
 
     @Override
     public List<SaleTransaction> findByDateRange(Timestamp start, Timestamp end) {
         String sql = """
-                SELECT\s
-                 t.id AS t_id,
-                 t.customer_id AS t_customer_id,
-                 t.employee_id AS t_employee_id,
-                 t.transaction_type AS t_transaction_type,
-                 t.delivery_address_id AS t_delivery_address_id,
-                 t.created_at AS t_created_at,
-                 t.status AS t_status,
-                 t.total_price AS t_total_price,
-                 i.id AS i_id,
-                 i.product_id AS i_product_id,
-                 i.quantity AS i_quantity,
-                 i.unit_price AS i_unit_price
-                 FROM sale_transaction t
-                 LEFT JOIN transaction_item i ON t.id = i.transaction_id
-                 WHERE t.created_at BETWEEN ? AND ?
-                 ORDER BY t.created_at DESC, t.id
-               \s""";
+                 SELECT\s
+                  t.id AS t_id,
+                  t.customer_id AS t_customer_id,
+                  t.employee_id AS t_employee_id,
+                  t.transaction_type AS t_transaction_type,
+                  t.delivery_address_id AS t_delivery_address_id,
+                  t.created_at AS t_created_at,
+                  t.status AS t_status,
+                  t.total_price AS t_total_price,
+                  i.id AS i_id,
+                  i.product_id AS i_product_id,
+                  i.quantity AS i_quantity,
+                  i.unit_price AS i_unit_price
+                  FROM sale_transaction t
+                  LEFT JOIN transaction_item i ON t.id = i.transaction_id
+                  WHERE t.created_at BETWEEN ? AND ?
+                  ORDER BY t.created_at DESC, t.id
+                \s""";
         return jdbcTemplate.query(sql, extractor, start, end);
     }
 
     @Override
     public List<SaleTransaction> findByEmployeeIdAndDates(Long employeeId, Timestamp start, Timestamp end) {
-        if(employeeId == null || employeeId <= 0) {
+        if (employeeId == null || employeeId <= 0) {
             throw new IllegalArgumentException("ID must be strictly positive");
         }
         String sql = """
-                SELECT\s
-                 t.id AS t_id,
-                 t.customer_id AS t_customer_id,
-                 t.employee_id AS t_employee_id,
-                 t.transaction_type AS t_transaction_type,
-                 t.delivery_address_id AS t_delivery_address_id,
-                 t.created_at AS t_created_at,
-                 t.status AS t_status,
-                 t.total_price AS t_total_price,
-                 i.id AS i_id,
-                 i.product_id AS i_product_id,
-                 i.quantity AS i_quantity,
-                 i.unit_price AS i_unit_price
-                 FROM sale_transaction t
-                 LEFT JOIN transaction_item i ON t.id = i.transaction_id
-                 WHERE t.employee_id = ? AND t.created_at BETWEEN ? AND ?
-                 ORDER BY t.created_at DESC, t.id
-               \s""";
+                 SELECT\s
+                  t.id AS t_id,
+                  t.customer_id AS t_customer_id,
+                  t.employee_id AS t_employee_id,
+                  t.transaction_type AS t_transaction_type,
+                  t.delivery_address_id AS t_delivery_address_id,
+                  t.created_at AS t_created_at,
+                  t.status AS t_status,
+                  t.total_price AS t_total_price,
+                  i.id AS i_id,
+                  i.product_id AS i_product_id,
+                  i.quantity AS i_quantity,
+                  i.unit_price AS i_unit_price
+                  FROM sale_transaction t
+                  LEFT JOIN transaction_item i ON t.id = i.transaction_id
+                  WHERE t.employee_id = ? AND t.created_at BETWEEN ? AND ?
+                  ORDER BY t.created_at DESC, t.id
+                \s""";
         return jdbcTemplate.query(sql, extractor, employeeId, start, end);
     }
 
     @Override
     public boolean changeStatus(Long id, SaleTransaction.OrderStatus status) {
-        if(id==null || id <= 0){
+        if (id == null || id <= 0) {
             throw new IllegalArgumentException("ID must be strictly positive");
         }
-        if(status==null){
+        if (status == null) {
             throw new IllegalArgumentException("Status cannot be null");
         }
 
         if (status == SaleTransaction.OrderStatus.PENDING) return false;
 
         String sql = """
-                UPDATE sale_transaction
-                SET status = ?::order_status\s
-                WHERE id = ?
-                    AND transaction_type = 'ONLINE_ORDER'
-                    AND status = 'PENDING'
-               \s""";
+                 UPDATE sale_transaction
+                 SET status = ?::order_status\s
+                 WHERE id = ?
+                     AND transaction_type = 'ONLINE_ORDER'
+                     AND status = 'PENDING'
+                \s""";
         int rowsAffected = jdbcTemplate.update(sql, status.name(), id);
 
-        if(rowsAffected != 1) return false;
+        if (rowsAffected != 1) return false;
 
-        if(status == SaleTransaction.OrderStatus.CANCELLED) {
+        if (status == SaleTransaction.OrderStatus.CANCELLED) {
             SaleTransaction order = findById(id);
 
             String stockSql = """

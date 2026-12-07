@@ -54,7 +54,7 @@ public class CartItemController {
         this.userId = userId;
         this.onCartChanged = onCartChanged;
 
-        productNameLabel.setText(product.name());
+        productNameLabel.setText(product.name() + " (" + product.volumeML() + "ml)");
         priceLabel.setText(product.price() + "€×" + cartItem.quantity());
 
         quantitySpinner.setValueFactory(

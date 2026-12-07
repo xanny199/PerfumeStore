@@ -9,6 +9,8 @@ public interface PriceHistoryDAO {
 
     List<PriceHistory> findAll();
 
+    List<ProductPriceChange> findProductPriceChanges(OffsetDateTime start, OffsetDateTime end);
+
     List<PriceHistory> findByProductId(Long id);
 
     boolean deleteById(Long id);

@@ -149,7 +149,11 @@ public class SceneManager {
             }
             if (controllerClass.equals(ProductManagmentController.class)) {
                 return new ProductManagmentController(productService, this);
-            }throw new IllegalArgumentException(
+            }
+            if (controllerClass.equals(StatisticsController.class)) {
+                return new StatisticsController(saleTransactionService,productService);
+            }
+            throw new IllegalArgumentException(
                     "Unknown controller: " + controllerClass.getName()
             );
         });
@@ -308,7 +312,7 @@ public class SceneManager {
 
         loader.setControllerFactory(controllerClass -> {
             if (controllerClass.equals(AddProductController.class)) {
-                return new AddProductController(productService);
+                return new AddProductController(productService,productImageService);
             }
             throw new IllegalArgumentException("Unknown controller: " + controllerClass.getName());
         });

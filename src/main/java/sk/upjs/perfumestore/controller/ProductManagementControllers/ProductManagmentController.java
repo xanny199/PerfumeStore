@@ -52,6 +52,9 @@ public class ProductManagmentController {
     private final ProductService productService;
     private final SceneManager sceneManager;
 
+    private static final double ROW_HEIGHT = 40;
+    private static final double HEADER_HEIGHT = 42;
+
 
     public ProductManagmentController(ProductService productService, SceneManager sceneManager) {
         this.productService = productService;
@@ -67,13 +70,10 @@ public class ProductManagmentController {
 
         productsTable.setItems(filteredProducts);
 
-        productsTable.setFixedCellSize(40);
-        productsTable.prefHeightProperty().bind(
+        productsTable.setFixedCellSize(ROW_HEIGHT);
+        productsTable.maxHeightProperty().bind(
                 Bindings.createDoubleBinding(
-                        () -> Math.min(
-                                352.0,
-                                Math.max(88.0, filteredProducts.size() * 40.0 + 44.0)
-                        ),
+                        () -> HEADER_HEIGHT + filteredProducts.size() * ROW_HEIGHT,
                         filteredProducts
                 )
         );
@@ -81,6 +81,8 @@ public class ProductManagmentController {
     }
 
     private void initializeTable(){
+        productsTable.setFixedCellSize(ROW_HEIGHT);
+
         productNameColumn.setCellValueFactory(data->
                 new ReadOnlyObjectWrapper<>(data.getValue().name()));
 
@@ -194,6 +196,7 @@ public class ProductManagmentController {
                         || product.brand().toLowerCase().contains(search))
                 .toList();
         filteredProducts.setAll(filtered);
+
     }
 
     @FXML

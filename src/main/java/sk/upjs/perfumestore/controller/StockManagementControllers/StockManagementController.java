@@ -31,6 +31,9 @@ public class StockManagementController {
     private TableColumn<Product, String> productColumn;
 
     @FXML
+    private TableColumn<Product, Integer> volumeColumn;
+
+    @FXML
     private TableColumn<Product, String> brandColumn;
 
     @FXML
@@ -49,6 +52,11 @@ public class StockManagementController {
 
     private final SceneManager sceneManager;
 
+
+    private static final double ROW_HEIGHT = 40;
+    private static final double HEADER_HEIGHT = 42;
+
+
     private Product selectedProduct;
 
     public StockManagementController(ProductService productService, SceneManager sceneManager) {
@@ -62,14 +70,11 @@ public class StockManagementController {
         setupFiltersListeners();
 
         stockTable.setItems(filteredProducts);
-        stockTable.setFixedCellSize(40);
 
-        stockTable.prefHeightProperty().bind(
+        stockTable.setFixedCellSize(ROW_HEIGHT);
+        stockTable.maxHeightProperty().bind(
                 Bindings.createDoubleBinding(
-                        () -> Math.min(
-                                324.0,
-                                Math.max(84.0, filteredProducts.size() * 40.0 + 44.0)
-                        ),
+                        () -> HEADER_HEIGHT + filteredProducts.size() * ROW_HEIGHT,
                         filteredProducts
                 )
         );
@@ -115,7 +120,11 @@ public class StockManagementController {
         );
 
         currentStockColumn.setCellValueFactory(data ->
-                new  ReadOnlyObjectWrapper<>(data.getValue().currentStock())
+                new ReadOnlyObjectWrapper<>(data.getValue().currentStock())
+        );
+
+        volumeColumn.setCellValueFactory(data ->
+                new ReadOnlyObjectWrapper<>(data.getValue().volumeML())
         );
 
         statusColumn.setCellValueFactory(cell -> {

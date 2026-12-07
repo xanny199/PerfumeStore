@@ -9,7 +9,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox maxWidth="1.7976931348623157E308" minWidth="0.0" prefWidth="750.0" spacing="18.0" styleClass="management-page, management-actions" stylesheets="@../../css/style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sk.upjs.perfumestore.controller.StockManagementControllers.StockManagementController">
+<VBox maxWidth="1.7976931348623157E308" minWidth="0.0" prefWidth="750.0" spacing="18.0" styleClass="management-page, management-actions" stylesheets="@../../css/style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sk.upjs.perfumestore.controller.StockManagementControllers.StockManagementController">
     <children>
         <Label styleClass="page-title" text="Stock Management" />
         <HBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" minWidth="0.0" spacing="10.0">
@@ -21,9 +21,11 @@
         <TableView fx:id="stockTable" maxWidth="1.7976931348623157E308" minWidth="0.0" onMouseClicked="#stockTableOnMouseClicked" styleClass="data-table, left-cells, compact-table, table-scroll" VBox.vgrow="NEVER">
             <columns>
                 <TableColumn fx:id="productColumn" prefWidth="75.0" text="Product" />
+                <TableColumn fx:id="volumeColumn" prefWidth="75.0" text="Volume ml" />
                 <TableColumn fx:id="brandColumn" prefWidth="75.0" text="Brand" />
                 <TableColumn fx:id="currentStockColumn" prefWidth="75.0" text="Current Stock" />
                 <TableColumn fx:id="statusColumn" prefWidth="75.0" text="Status" />
+                <TableColumn fx:id="actionColumn" prefWidth="75.0" text="Action" />
             </columns>
             <columnResizePolicy>
                 <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
