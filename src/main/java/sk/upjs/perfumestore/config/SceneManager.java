@@ -286,7 +286,7 @@ public class SceneManager {
 
         loader.setControllerFactory(controllerClass -> {
             if(controllerClass.equals(SupplyEditController.class)) {
-                return new SupplyEditController(productService, stockSupplyService);
+                return new SupplyEditController(stockSupplyService);
             } throw new IllegalArgumentException(
                     "Unknown controller: " + controllerClass.getName()
             );

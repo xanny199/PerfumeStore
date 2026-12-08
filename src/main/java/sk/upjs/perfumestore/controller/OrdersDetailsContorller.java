@@ -155,10 +155,10 @@ public class OrdersDetailsContorller {
             new ReadOnlyObjectWrapper<>(productNames.get(data.getValue().productId()))
         );
 
-
         volumeColumn.setCellValueFactory(data ->
                 new ReadOnlyObjectWrapper<>(productService.getProductVolume(data.getValue().productId()))
         );
+        UIComponentConfigurator.setupVolumeColumn(volumeColumn);
 
         quantityColumn.setCellValueFactory(data ->
             new ReadOnlyObjectWrapper<>(data.getValue().quantity())

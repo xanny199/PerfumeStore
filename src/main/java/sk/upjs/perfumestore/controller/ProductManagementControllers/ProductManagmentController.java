@@ -8,6 +8,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import sk.upjs.perfumestore.config.SceneManager;
+import sk.upjs.perfumestore.config.UIComponentConfigurator;
 import sk.upjs.perfumestore.product.Product;
 import sk.upjs.perfumestore.product.ProductService;
 
@@ -88,6 +89,7 @@ public class ProductManagmentController {
 
         volumeColumn.setCellValueFactory(data->
                 new ReadOnlyObjectWrapper<>(data.getValue().volumeML()));
+        UIComponentConfigurator.setupVolumeColumn(volumeColumn);
 
         brandColumn.setCellValueFactory(data->
                 new ReadOnlyObjectWrapper<>(data.getValue().brand()));

@@ -22,29 +22,44 @@ public class StockSupplyService {
     }
 
     @Transactional
-    public void receiveSupply(Long productId, String supplierName, int quantity, LocalDate supplyDate, BigDecimal purchasePrice) {
+    public void receiveSupply(Long productId, String supplierName, String quantity, LocalDate supplyDate, String purchasePrice) {
         if (productId == null || productId <= 0) {
             throw new BadRequestException("Select a product");
         }
+
         String supplier = supplierName == null ? "" : supplierName.strip();
         if (supplier.isEmpty() || supplier.length() > 255) {
-            throw new BadRequestException("Enter a supplier name of up to 255 characters");
+            throw new BadRequestException("Enter a supplier name");
         }
-        if (quantity <= 0) {
+
+        if (quantity == null || quantity.isBlank()) {
+            throw new BadRequestException("Enter the quantity");
+        }
+
+        int quantityToInt = Integer.parseInt(quantity);
+        if (quantityToInt <= 0) {
             throw new BadRequestException("Quantity must be greater than zero");
         }
+
         if (supplyDate == null) {
             throw new BadRequestException("Select the supply date");
         }
-        if (purchasePrice == null || purchasePrice.signum() < 0
-                || purchasePrice.compareTo(MAX_PURCHASE_PRICE) > 0
-                || purchasePrice.stripTrailingZeros().scale() > 2) {
+
+        if (purchasePrice == null || purchasePrice.isBlank()) {
+            throw new BadRequestException("Enter the purchase price");
+        }
+
+        var purchasePriceToBigDecimal = new BigDecimal(purchasePrice);
+        if (purchasePriceToBigDecimal.signum() <= 0
+                || purchasePriceToBigDecimal.compareTo(MAX_PURCHASE_PRICE) > 0
+                || purchasePriceToBigDecimal.stripTrailingZeros().scale() > 2) {
             throw new BadRequestException("Enter a purchase price between 0 and 99999999.99 with up to two decimals");
         }
-        if (productDAO.increaseStock(productId, quantity) != 1) {
+
+        if (productDAO.increaseStock(productId, quantityToInt) != 1) {
             throw new BadRequestException("The selected product is no longer available");
         }
 
-        stockSupplyDAO.save(new StockSupply(null, productId, supplierName, quantity, supplyDate, purchasePrice));
+        stockSupplyDAO.save(new StockSupply(null, productId, supplierName, quantityToInt, supplyDate, purchasePriceToBigDecimal));
     }
 }

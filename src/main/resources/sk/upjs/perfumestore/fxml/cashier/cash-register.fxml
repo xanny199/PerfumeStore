@@ -10,7 +10,7 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox maxWidth="1.7976931348623157E308" minWidth="0.0" prefWidth="750.0" spacing="18.0" styleClass="cash-page, styled-popup" stylesheets="@../../css/style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sk.upjs.perfumestore.controller.CashierControllers.CashRegisterController">
+<VBox maxWidth="1.7976931348623157E308" minWidth="0.0" prefWidth="750.0" spacing="18.0" styleClass="cash-page, styled-popup" stylesheets="@../../css/style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sk.upjs.perfumestore.controller.CashierControllers.CashRegisterController">
    <children>
       <Label styleClass="page-title" text="Cash Register" />
       <Label styleClass="section-title" text="Find Product" />
@@ -25,6 +25,7 @@
       <TableView fx:id="saleItemsTable" styleClass="data-table, left-cells, cash-table">
          <columns>
             <TableColumn fx:id="productColumn" prefWidth="75.0" text="Product" />
+            <TableColumn fx:id="volumeColumn" prefWidth="75.0" text="Volume" />
             <TableColumn fx:id="quantityColumn" prefWidth="75.0" text="Qty" />
             <TableColumn fx:id="priceColumn" prefWidth="75.0" text="Price" />
             <TableColumn fx:id="itemTotalColumn" prefWidth="75.0" text="Total" />

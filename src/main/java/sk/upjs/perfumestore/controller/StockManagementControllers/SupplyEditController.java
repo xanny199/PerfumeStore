@@ -9,11 +9,11 @@ import org.springframework.dao.DataAccessException;
 import sk.upjs.perfumestore.config.UIComponentConfigurator;
 import sk.upjs.perfumestore.exception.BadRequestException;
 import sk.upjs.perfumestore.product.Product;
-import sk.upjs.perfumestore.product.ProductService;
 import sk.upjs.perfumestore.supply.StockSupplyService;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 
 public class SupplyEditController {
 
@@ -32,27 +32,19 @@ public class SupplyEditController {
     @FXML
     private TextField purchasePriceField;
 
-    @FXML
-    private Button cancelButton;
-
-    @FXML
-    private Button saveSupplyButton;
-
-    private final ProductService productService;
     private final StockSupplyService stockSupplyService;
 
     private Product selectedProduct;
     @Getter
     private boolean created = false;
 
-    public SupplyEditController(ProductService productService, StockSupplyService stockSupplyService) {
-        this.productService = productService;
+    public SupplyEditController(StockSupplyService stockSupplyService) {
         this.stockSupplyService = stockSupplyService;
     }
 
     public void setSelectedProduct(Product selectedProduct) {
         this.selectedProduct = selectedProduct;
-        productLabel.setText(this.selectedProduct.name() + " (" + this.selectedProduct.brand() + ")");
+        productLabel.setText(this.selectedProduct.name() + " (" + this.selectedProduct.brand() + " - " + this.selectedProduct.volumeML() + "ML)");
         supplyDatePicker.setValue(LocalDate.now());
     }
 
@@ -67,32 +59,26 @@ public class SupplyEditController {
 
     @FXML
     void saveSupplyButtonOnAction(ActionEvent event) {
-        int quantity;
-        BigDecimal supplyPrice;
-        try {
-            quantity = Integer.parseInt(quantityField.getText().trim());
-            supplyPrice = new BigDecimal(purchasePriceField.getText().trim());
-        } catch (NumberFormatException e) {
-            showError("Enter a whole quantity and a valid purchase price");
-            return;
-        }
+        Long productId = selectedProduct == null ? null : selectedProduct.id();
 
         try {
-            supplyDatePicker.commitValue();
-        } catch (RuntimeException exception) {
-            showError("Enter a valid supply date.");
-            return;
-        }
-
-        try {
-            stockSupplyService.receiveSupply(selectedProduct.id(), supplierNameField.getText().trim(), quantity, supplyDatePicker.getValue(), supplyPrice);
-            created = true;
-            closeWindow();
+            stockSupplyService.receiveSupply(
+                    productId,
+                    supplierNameField.getText().strip(),
+                    quantityField.getText().strip(),
+                    supplyDatePicker.getValue(),
+                    purchasePriceField.getText().strip()
+            );
         } catch (BadRequestException exception) {
             showError(exception.getMessage());
+            return;
         } catch (DataAccessException exception) {
-            showError("Could not save the supply. Check the stock and try again.");
+            showError("Could not save the supply. Please try again.");
+            return;
         }
+
+        created = true;
+        closeWindow();
     }
 
     private void showError(String message) {
