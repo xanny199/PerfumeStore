@@ -6,6 +6,7 @@ import javafx.scene.control.*;
 import javafx.stage.Stage;
 import lombok.Getter;
 import sk.upjs.perfumestore.config.UIComponentConfigurator;
+import sk.upjs.perfumestore.exception.BadRequestException;
 import sk.upjs.perfumestore.user.UserAccountService;
 
 public class EmployeeEditController {
@@ -91,7 +92,7 @@ public class EmployeeEditController {
 
             closeWindow();
 
-        } catch (IllegalArgumentException e) {
+        } catch (BadRequestException | IllegalArgumentException e) {
             showError(e.getMessage());
         }
     }

@@ -44,6 +44,17 @@ public class UIComponentConfigurator {
         });
     }
 
+    public static <T> void setupVolumeColumn(TableColumn<T, Integer> column) {
+        column.setCellFactory(cl -> new TableCell<>() {
+            @Override
+            protected void updateItem(Integer value, boolean empty) {
+                super.updateItem(value, empty);
+
+                setText(empty || value == null ? null : value + " ML");
+            }
+        });
+    }
+
     public static <T> void setupDateColumn(TableColumn<T, Timestamp> column) {
         column.setCellFactory(cl -> new TableCell<>() {
 

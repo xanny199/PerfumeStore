@@ -2,15 +2,13 @@ package sk.upjs.perfumestore.controller.ProductCatalogControllers;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.Spinner;
-import javafx.scene.control.SpinnerValueFactory;
-import javafx.scene.control.TextFormatter;
+import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
+import org.springframework.dao.DataAccessException;
 import sk.upjs.perfumestore.cart.CartService;
+import sk.upjs.perfumestore.config.UIComponentConfigurator;
 import sk.upjs.perfumestore.product.Product;
 import sk.upjs.perfumestore.product.productImage.ProductImageService;
 import sk.upjs.perfumestore.user.UserAccount;
@@ -132,7 +130,24 @@ public class ProductCardController {
         if (quantity == null) {
             quantity = 1;
         }
-        cartService.addToCart(currentUserAccount.id(),product.id(),quantity);
+        try {
+            cartService.addToCart(currentUserAccount.id(), product.id(), quantity);
+        } catch (IllegalArgumentException e) {
+            showAlert(Alert.AlertType.ERROR, "Could not add to cart", e.getMessage());
+            return;
+        } catch (DataAccessException e) {
+            showAlert(Alert.AlertType.ERROR, "Could not add to cart", "The cart could not be saved. Please try again.");
+            return;
+        }
         quantitySpinner.getValueFactory().setValue(1);
+        showAlert(Alert.AlertType.INFORMATION, "Added to cart", "Added " + quantity + " " + product.name() + " to your cart");
+    }
+
+    private void showAlert(Alert.AlertType type, String header, String message) {
+        var Alert = UIComponentConfigurator.createAlert(type);
+        Alert.setTitle("PerfumeStore");
+        Alert.setHeaderText(header);
+        Alert.setContentText(message);
+        Alert.showAndWait();
     }
 }

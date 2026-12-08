@@ -148,6 +148,7 @@ public class JdbcUserAccountDAO implements UserAccountDAO {
                     is_active
                 FROM user_account
                 WHERE role = CAST(? AS user_role)
+                ORDER BY first_name, last_name
                \s""";
 
         var resultSQL = jdbcTemplate.query(sql, rowMapper, role.name());

@@ -162,6 +162,7 @@ public class StatisticsController {
 
         topProductVolumeColumn.setCellValueFactory(data ->
                 new ReadOnlyObjectWrapper<>(data.getValue().volume()));
+        UIComponentConfigurator.setupVolumeColumn(topProductVolumeColumn);
 
         topProductBrandColumn.setCellValueFactory(data ->
                 new ReadOnlyObjectWrapper<>(data.getValue().brand()));
@@ -171,6 +172,7 @@ public class StatisticsController {
 
         revenueColumn.setCellValueFactory(data ->
                 new ReadOnlyObjectWrapper<>(data.getValue().revenue()));
+        UIComponentConfigurator.setupMoneyColumn(revenueColumn);
     }
 
     private void initializePriceHistoryTable(){
@@ -179,15 +181,18 @@ public class StatisticsController {
 
         productVolumeColumn.setCellValueFactory(data ->
                 new ReadOnlyObjectWrapper<>(data.getValue().volume()));
+        UIComponentConfigurator.setupVolumeColumn(productVolumeColumn);
 
         productBrandColumn.setCellValueFactory(data ->
                 new ReadOnlyObjectWrapper<>(data.getValue().brand()));
 
         oldPriceColumn.setCellValueFactory(data ->
                 new ReadOnlyObjectWrapper<>(data.getValue().oldPrice()));
+        UIComponentConfigurator.setupMoneyColumn(oldPriceColumn);
 
         newPriceColumn.setCellValueFactory(data ->
                 new ReadOnlyObjectWrapper<>(data.getValue().newPrice()));
+        UIComponentConfigurator.setupMoneyColumn(newPriceColumn);
 
         dateColumn.setCellValueFactory(data ->
                 new ReadOnlyObjectWrapper<>(data.getValue().changedAt()));

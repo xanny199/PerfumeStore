@@ -88,6 +88,9 @@ public class MyAccountController {
                 return null;
             }
         });
+
+        UIComponentConfigurator.setupCombox(addressComboBox, address -> address.street() + ", " + address.city() + " (" + address.country() + ")");
+
         addressComboBox.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
             if (newVal != null) {
                 streetField.setText(newVal.street());

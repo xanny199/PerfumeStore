@@ -30,6 +30,9 @@ public class CashRegisterController  {
     private TableColumn<Product, String> productColumn;
 
     @FXML
+    private TableColumn<Product, Integer> volumeColumn;
+
+    @FXML
     private TableColumn<Product, Integer> quantityColumn;
 
     @FXML
@@ -73,7 +76,7 @@ public class CashRegisterController  {
         availableProducts.setAll(productService.getAllAvailableProducts());
 
         productComboBox.setItems(availableProducts);
-        UIComponentConfigurator.setupCombox(productComboBox, Product::name);
+        UIComponentConfigurator.setupCombox(productComboBox, product -> product.name() + " (" + product.volumeML() + ")");
 
         saleItemsTable.setItems(saleProducts);
 
@@ -97,6 +100,11 @@ public class CashRegisterController  {
         productColumn.setCellValueFactory(data ->
             new ReadOnlyObjectWrapper<>(data.getValue().name())
         );
+
+        volumeColumn.setCellValueFactory(data ->
+            new ReadOnlyObjectWrapper<>(data.getValue().volumeML())
+        );
+        UIComponentConfigurator.setupVolumeColumn(volumeColumn);
 
         quantityColumn.setCellValueFactory(data ->
             new ReadOnlyObjectWrapper<>(quantities.getOrDefault(data.getValue().id(), 0))

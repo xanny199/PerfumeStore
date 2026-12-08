@@ -108,7 +108,7 @@ public class CartController {
 
     @FXML
     void clearCartButtonOnAction(){
-        Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
+        Alert confirm = UIComponentConfigurator.createAlert(Alert.AlertType.CONFIRMATION);
         confirm.setTitle("PerfumeStore");
         confirm.setHeaderText("Clear cart");
         confirm.setContentText("Remove all products from your cart?");

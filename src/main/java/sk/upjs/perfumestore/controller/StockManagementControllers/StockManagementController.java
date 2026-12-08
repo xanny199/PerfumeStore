@@ -126,6 +126,7 @@ public class StockManagementController {
         volumeColumn.setCellValueFactory(data ->
                 new ReadOnlyObjectWrapper<>(data.getValue().volumeML())
         );
+        UIComponentConfigurator.setupVolumeColumn(volumeColumn);
 
         statusColumn.setCellValueFactory(cell -> {
             Product product = cell.getValue();
