@@ -1,9 +1,11 @@
 package sk.upjs.perfumestore.product;
 
+import org.springframework.transaction.annotation.Transactional;
+import sk.upjs.perfumestore.exception.BadRequestException;
+import sk.upjs.perfumestore.product.productImage.ProductImageDAO;
 import sk.upjs.perfumestore.supply.PriceHistory;
 import sk.upjs.perfumestore.supply.PriceHistoryDAO;
 import sk.upjs.perfumestore.supply.ProductPriceChange;
-import sk.upjs.perfumestore.transaction.ProductSalesStat;
 
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
@@ -14,10 +16,12 @@ public class ProductService {
 
     private final ProductDAO productDAO;
     private final PriceHistoryDAO priceHistoryDAO;
+    private final ProductImageDAO productImageDAO;
 
-    public ProductService(ProductDAO productDAO, PriceHistoryDAO priceHistoryDAO) {
+    public ProductService(ProductDAO productDAO, PriceHistoryDAO priceHistoryDAO, ProductImageDAO productImageDAO) {
         this.productDAO = productDAO;
         this.priceHistoryDAO = priceHistoryDAO;
+        this.productImageDAO = productImageDAO;
     }
 
     public List<Product> getAllAvailableProducts() {
@@ -60,6 +64,7 @@ public class ProductService {
         return (product.currentStock() - count) >= 0;
     }
 
+    @Transactional
     public void changePrice(Long productId, BigDecimal newPrice) {
         if (productId == null || productId <= 0) {
             throw new IllegalArgumentException("Product id must be greater than zero");
@@ -87,9 +92,10 @@ public class ProductService {
         productDAO.changeAvailability(productId, !product.isAvailable());
     }
 
+    @Transactional
     public Product createProduct(String name, String brand, Product.CategoryType category,
                                  Product.TargetAudience audience, Integer volume, BigDecimal price,
-                                 Integer releaseYear, String description) {
+                                 Integer releaseYear, String description, String imageName) {
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Product name must not be null or blank");
         }
@@ -106,10 +112,10 @@ public class ProductService {
             throw new IllegalArgumentException("Product volume must be greater then zero");
         }
         if (price == null || price.compareTo(BigDecimal.ZERO) <= 0) {
-            throw new IllegalArgumentException("Product price must be greater then zero");
+            throw new NumberFormatException("Product price must be greater then zero");
         }
         if (price.scale() > 2) {
-            throw new IllegalArgumentException("Price can have at most 2 decimal places");
+            throw new NumberFormatException("Price can have at most 2 decimal places");
         }
         int currentYear = Year.now().getValue();
         if (releaseYear == null || releaseYear <= 1980 || releaseYear > currentYear) {
@@ -136,7 +142,18 @@ public class ProductService {
                 0,
                 false
         );
-        return productDAO.save(newProduct);
+
+        if (imageName == null || imageName.isBlank()) {
+            throw new IllegalArgumentException("Image name cannot be empty");
+        }
+        String imagePath = "/sk/upjs/perfumestore/images/" + imageName.trim() + ".png";
+        if (ProductService.class.getResource(imagePath) == null) {
+            throw new BadRequestException("Image does not exist in resources");
+        }
+
+        Product savedProduct = productDAO.save(newProduct);
+        productImageDAO.save(savedProduct.id(), imageName);
+        return savedProduct;
     }
 
     public List<ProductPriceChange> findAllProductPriceChanges(OffsetDateTime startDate, OffsetDateTime endDate) {

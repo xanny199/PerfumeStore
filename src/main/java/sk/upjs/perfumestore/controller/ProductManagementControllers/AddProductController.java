@@ -6,9 +6,9 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
 import sk.upjs.perfumestore.config.UIComponentConfigurator;
+import sk.upjs.perfumestore.exception.BadRequestException;
 import sk.upjs.perfumestore.product.Product;
 import sk.upjs.perfumestore.product.ProductService;
-import sk.upjs.perfumestore.product.productImage.ProductImageService;
 
 import java.math.BigDecimal;
 
@@ -42,11 +42,9 @@ public class AddProductController {
     private TextArea descriptionArea;
 
     private final ProductService productService;
-    private final ProductImageService productImageService;
 
-    public AddProductController(ProductService productService, ProductImageService productImageService) {
+    public AddProductController(ProductService productService) {
         this.productService = productService;
-        this.productImageService = productImageService;
     }
 
     @FXML
@@ -58,10 +56,20 @@ public class AddProductController {
     @FXML
     void saveOnAction(ActionEvent event) {
         try{
+            if (nameField.getText().isEmpty()
+                    || brandField.getText().isEmpty()
+                    || categoryTypeComboBox.getValue() == null
+                    || targetAudienceComboBox.getValue() == null
+                    || volumeField.getText().isBlank()
+                    || priceField.getText().isBlank()
+                    || releaseYearField.getText().isBlank()){
+                throw new IllegalArgumentException("Fields cannot be empty");
+            }
+
             Integer volume = Integer.parseInt(volumeField.getText().trim());
             BigDecimal price = new BigDecimal(priceField.getText().trim().replace(",", "."));
             Integer releaseYear = Integer.parseInt(releaseYearField.getText().trim());
-            Product createdProduct = productService.createProduct(
+            productService.createProduct(
                     nameField.getText(),
                     brandField.getText(),
                     categoryTypeComboBox.getValue(),
@@ -69,14 +77,16 @@ public class AddProductController {
                     volume,
                     price,
                     releaseYear,
-                    descriptionArea.getText()
+                    descriptionArea.getText(),
+                    pathField.getText()
             );
-            productImageService.save(createdProduct.id(), pathField.getText());
             cancelOnAction(event);
-        }catch(NumberFormatException e){
-            showAlert(Alert.AlertType.ERROR,"Invalid price format",e.getMessage());
-        }catch(IllegalArgumentException e){
-            showAlert(Alert.AlertType.ERROR,"Invalid price",e.getMessage());
+        } catch (NumberFormatException e) {
+            showAlert(Alert.AlertType.ERROR, "Invalid number format", "Volume, price and release year must be valid numbers");
+        } catch (IllegalArgumentException e) {
+            showAlert(Alert.AlertType.ERROR, "Fields are filled out incorrectly", e.getMessage());
+        } catch (BadRequestException e) {
+            showAlert(Alert.AlertType.ERROR, "Image didn't found", "Image with this path does not exist");
         }
     }
 

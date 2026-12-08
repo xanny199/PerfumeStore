@@ -312,7 +312,7 @@ public class SceneManager {
 
         loader.setControllerFactory(controllerClass -> {
             if (controllerClass.equals(AddProductController.class)) {
-                return new AddProductController(productService,productImageService);
+                return new AddProductController(productService);
             }
             throw new IllegalArgumentException("Unknown controller: " + controllerClass.getName());
         });

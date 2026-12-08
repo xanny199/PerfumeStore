@@ -20,9 +20,6 @@ import java.net.URL;
 public class ProductCardController {
 
     @FXML
-    private Button addToCartButton;
-
-    @FXML
     private Spinner<Integer> quantitySpinner;
 
     @FXML

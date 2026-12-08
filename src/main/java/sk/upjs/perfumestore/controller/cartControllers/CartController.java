@@ -1,7 +1,6 @@
 package sk.upjs.perfumestore.controller.cartControllers;
 
 import javafx.collections.FXCollections;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Parent;
 import javafx.scene.control.*;
@@ -19,9 +18,7 @@ import sk.upjs.perfumestore.transaction.SaleTransactionService;
 import sk.upjs.perfumestore.user.DeliveryAddress;
 import sk.upjs.perfumestore.user.DeliveryAddressService;
 import sk.upjs.perfumestore.user.UserAccount;
-
 import java.io.IOException;
-import java.io.NotActiveException;
 import java.math.BigDecimal;
 import java.util.List;
 

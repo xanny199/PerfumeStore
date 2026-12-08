@@ -2,7 +2,6 @@ package sk.upjs.perfumestore.controller;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.layout.StackPane;
@@ -44,9 +43,6 @@ public class MainLayoutController {
 
     @FXML
     private Button stockButton;
-
-    @FXML
-    private Button profileButton;
 
     @FXML
     private Button logoutButton;

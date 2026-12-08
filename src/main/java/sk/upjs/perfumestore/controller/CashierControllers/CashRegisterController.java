@@ -10,7 +10,6 @@ import javafx.scene.control.*;
 import sk.upjs.perfumestore.config.UIComponentConfigurator;
 import sk.upjs.perfumestore.product.Product;
 import sk.upjs.perfumestore.product.ProductService;
-import sk.upjs.perfumestore.transaction.SaleTransaction;
 import sk.upjs.perfumestore.transaction.SaleTransactionService;
 import sk.upjs.perfumestore.user.UserAccount;
 
@@ -20,15 +19,6 @@ import java.util.IllegalFormatException;
 import java.util.Map;
 
 public class CashRegisterController  {
-
-    @FXML
-    private Button addButton;
-
-    @FXML
-    private Button clearSaleButton;
-
-    @FXML
-    private Button completeSaleButton;
 
     @FXML
     private TableColumn<Product, BigDecimal> itemTotalColumn;
@@ -50,9 +40,6 @@ public class CashRegisterController  {
 
     @FXML
     private ComboBox<Product> productComboBox;
-
-    @FXML
-    private Button resetComboxButton;
 
     @FXML
     private Label totalAmountLabel;

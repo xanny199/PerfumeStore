@@ -88,7 +88,6 @@ public class MyAccountController {
                 return null;
             }
         });
-
         addressComboBox.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
             if (newVal != null) {
                 streetField.setText(newVal.street());

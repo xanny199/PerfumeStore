@@ -29,9 +29,6 @@ public class SalesHistoryController {
     private ComboBox<String> dateFilterComboBox;
 
     @FXML
-    private Button resetButton;
-
-    @FXML
     private TableView<SaleTransaction> salesTable;
 
     @FXML

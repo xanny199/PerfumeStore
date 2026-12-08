@@ -28,7 +28,7 @@ public class MyOrdersController {
     private TableColumn<SaleTransaction, Void> actionColumn;
 
     @FXML
-    private ComboBox<String> allStatusesCombox;
+    private ComboBox<String> allStatusesComboBox;
 
     @FXML
     private TableColumn<SaleTransaction, Timestamp> dateColumn;
@@ -45,8 +45,6 @@ public class MyOrdersController {
     @FXML
     private TableColumn<SaleTransaction, BigDecimal> totalColumn;
 
-    @FXML
-    private Button resetStatusCombox;
 
     private UserAccount currentUserAccount;
 
@@ -87,7 +85,7 @@ public class MyOrdersController {
         ordersTable.setFixedCellSize(ROW_HEIGHT);
         ordersTable.maxHeightProperty().bind(
                 Bindings.createDoubleBinding(
-                        () -> HEADER_HEIGHT + userOrders.size() * ROW_HEIGHT,
+                        () -> HEADER_HEIGHT + Math.max(1,userOrders.size()) * ROW_HEIGHT,
                         userOrders
                 )
         );
@@ -120,14 +118,14 @@ public class MyOrdersController {
 
     private void initializeStatusCombox() {
         for (SaleTransaction.OrderStatus orderStatus : SaleTransaction.OrderStatus.values()) {
-            allStatusesCombox.getItems().add(orderStatus.name());
+            allStatusesComboBox.getItems().add(orderStatus.name());
         }
 
-        UIComponentConfigurator.setupCombox(allStatusesCombox, status -> status);
+        UIComponentConfigurator.setupCombox(allStatusesComboBox, status -> status);
     }
 
     private void applyFilter() {
-        String selectedStatus = allStatusesCombox.getValue();
+        String selectedStatus = allStatusesComboBox.getValue();
 
         List<SaleTransaction> filteredOrders = allOrders.stream()
                         .filter(order ->
@@ -140,11 +138,11 @@ public class MyOrdersController {
 
     @FXML
     void resetStatusComboxOnAction(ActionEvent event) {
-        allStatusesCombox.setValue(null);
+        allStatusesComboBox.setValue(null);
     }
 
     private void setupFilterListeners() {
-        allStatusesCombox.valueProperty().addListener(
+        allStatusesComboBox.valueProperty().addListener(
                 (observable, oldValue, newValue) -> applyFilter()
         );
     }

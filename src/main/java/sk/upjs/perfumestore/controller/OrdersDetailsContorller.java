@@ -11,7 +11,6 @@ import sk.upjs.perfumestore.config.UIComponentConfigurator;
 import sk.upjs.perfumestore.product.ProductService;
 import sk.upjs.perfumestore.transaction.SaleTransaction;
 import sk.upjs.perfumestore.transaction.TransactionItem;
-import sk.upjs.perfumestore.user.UserAccount;
 
 import java.math.BigDecimal;
 import java.time.format.DateTimeFormatter;

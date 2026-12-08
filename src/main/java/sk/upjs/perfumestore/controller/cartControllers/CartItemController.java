@@ -18,9 +18,6 @@ public class CartItemController {
     @FXML
     private Spinner<Integer> quantitySpinner;
 
-    @FXML
-    private Button removeButton;
-
     private final CartService cartService;
 
     private Product product;

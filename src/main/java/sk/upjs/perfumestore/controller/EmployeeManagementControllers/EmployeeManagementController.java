@@ -21,9 +21,6 @@ public class EmployeeManagementController {
     private TextField employeeSearchField;
 
     @FXML
-    private Button addCashierButton;
-
-    @FXML
     private TableView<UserAccount> employeesTable;
 
     @FXML
@@ -70,7 +67,7 @@ public class EmployeeManagementController {
         employeesTable.setFixedCellSize(ROW_HEIGHT);
         employeesTable.maxHeightProperty().bind(
                 Bindings.createDoubleBinding(
-                        () -> HEADER_HEIGHT + filteredEmployees.size() * ROW_HEIGHT,
+                        () -> HEADER_HEIGHT + Math.max(1,filteredEmployees.size()) * ROW_HEIGHT,
                         filteredEmployees
                 )
         );

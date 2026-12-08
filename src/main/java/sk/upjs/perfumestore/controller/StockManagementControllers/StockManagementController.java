@@ -74,7 +74,7 @@ public class StockManagementController {
         stockTable.setFixedCellSize(ROW_HEIGHT);
         stockTable.maxHeightProperty().bind(
                 Bindings.createDoubleBinding(
-                        () -> HEADER_HEIGHT + filteredProducts.size() * ROW_HEIGHT,
+                        () -> HEADER_HEIGHT + Math.max(1,filteredProducts.size()) * ROW_HEIGHT,
                         filteredProducts
                 )
         );

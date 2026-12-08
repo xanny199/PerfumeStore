@@ -106,7 +106,7 @@ public class StatisticsController {
 
     private static final double ROW_HEIGHT = 40;
     private static final double HEADER_HEIGHT = 42;
-    private static final int MAX_VISIBLE_ROWS = 9;
+    private static final int MAX_VISIBLE_ROWS = 9   ;
 
     public StatisticsController(SaleTransactionService saleTransactionService, ProductService productService) {
         this.saleTransactionService = saleTransactionService;

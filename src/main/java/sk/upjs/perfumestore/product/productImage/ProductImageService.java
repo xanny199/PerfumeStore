@@ -1,5 +1,6 @@
 package sk.upjs.perfumestore.product.productImage;
 
+import sk.upjs.perfumestore.exception.BadRequestException;
 import java.util.Optional;
 
 public class ProductImageService {
@@ -26,14 +27,10 @@ public class ProductImageService {
             throw new IllegalArgumentException("Image path cannot be empty");
         }
 
-        String cleanPath = imagePath.trim();
-
-        if (!cleanPath.startsWith("/sk/upjs/perfumestore/images/")) {
-            throw new IllegalArgumentException("Invalid image path");
-        }
+        String cleanPath = "/sk/upjs/perfumestore/images/" + imagePath.trim()+".png";
 
         if (ProductImageService.class.getResource(cleanPath) == null) {
-            throw new IllegalArgumentException("Image does not exist in resources");
+            throw new BadRequestException("Image does not exist in resources");
         }
 
         return productImageDAO.save(productId, cleanPath);

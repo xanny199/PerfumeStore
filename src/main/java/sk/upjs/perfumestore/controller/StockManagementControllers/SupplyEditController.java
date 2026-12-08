@@ -32,12 +32,6 @@ public class SupplyEditController {
     @FXML
     private TextField purchasePriceField;
 
-    @FXML
-    private Button cancelButton;
-
-    @FXML
-    private Button saveSupplyButton;
-
     private final ProductService productService;
     private final StockSupplyService stockSupplyService;
 

@@ -10,7 +10,6 @@ import sk.upjs.perfumestore.config.SceneManager;
 import sk.upjs.perfumestore.config.UIComponentConfigurator;
 import sk.upjs.perfumestore.product.Product;
 import sk.upjs.perfumestore.product.ProductService;
-import sk.upjs.perfumestore.product.productImage.ProductImageService;
 import sk.upjs.perfumestore.user.UserAccount;
 
 import java.io.IOException;
@@ -41,9 +40,6 @@ public class ProductCatalogController {
 
     @FXML
     private ComboBox<String> sortComboBox;
-
-    @FXML
-    private Button resetFiltersButton;
 
     private final ProductService productService;
 
