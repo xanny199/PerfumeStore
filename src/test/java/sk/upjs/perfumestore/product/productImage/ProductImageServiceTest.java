@@ -2,6 +2,7 @@ package sk.upjs.perfumestore.product.productImage;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import sk.upjs.perfumestore.exception.BadRequestException;
 
 import java.util.Optional;
 
@@ -11,7 +12,7 @@ import static org.mockito.Mockito.*;
 class ProductImageServiceTest {
 
     private static final long PRODUCT_ID = 10L;
-    private static final String IMAGE_PATH = "/sk/upjs/perfumestore/images/sauvage.jpg";
+    private static final String IMAGE_PATH = "/sk/upjs/perfumestore/images/test-product.png";
     private static final ProductImage IMAGE = new ProductImage(1L, PRODUCT_ID, IMAGE_PATH);
 
     private ProductImageDAO productImageDAO;
@@ -50,7 +51,7 @@ class ProductImageServiceTest {
     void testSave() {
         when(productImageDAO.save(PRODUCT_ID, IMAGE_PATH)).thenReturn(IMAGE);
 
-        ProductImage saved = service.save(PRODUCT_ID, "  " + IMAGE_PATH + "  ");
+        ProductImage saved = service.save(PRODUCT_ID, "  test-product  ");
 
         assertEquals(IMAGE, saved);
         verify(productImageDAO).save(PRODUCT_ID, IMAGE_PATH);
@@ -73,14 +74,14 @@ class ProductImageServiceTest {
 
     @Test
     void testSaveWithInvalidPath() {
-        assertThrows(IllegalArgumentException.class, () -> service.save(PRODUCT_ID, "/images/sauvage.jpg"));
+        assertThrows(BadRequestException.class, () -> service.save(PRODUCT_ID, "/images/sauvage.jpg"));
         verifyNoInteractions(productImageDAO);
     }
 
     @Test
     void testSaveWithMissingResource() {
-        assertThrows(IllegalArgumentException.class,
-                () -> service.save(PRODUCT_ID, "/sk/upjs/perfumestore/images/missing-test-image.jpg"));
+        assertThrows(BadRequestException.class,
+                () -> service.save(PRODUCT_ID, "missing-test-image"));
         verifyNoInteractions(productImageDAO);
     }
 

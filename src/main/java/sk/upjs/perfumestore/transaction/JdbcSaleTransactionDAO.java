@@ -310,57 +310,6 @@ public class JdbcSaleTransactionDAO implements SaleTransactionDAO {
     }
 
     @Override
-    public List<SaleTransaction> findByDateRange(Timestamp start, Timestamp end) {
-        String sql = """
-                 SELECT\s
-                  t.id AS t_id,
-                  t.customer_id AS t_customer_id,
-                  t.employee_id AS t_employee_id,
-                  t.transaction_type AS t_transaction_type,
-                  t.delivery_address_id AS t_delivery_address_id,
-                  t.created_at AS t_created_at,
-                  t.status AS t_status,
-                  t.total_price AS t_total_price,
-                  i.id AS i_id,
-                  i.product_id AS i_product_id,
-                  i.quantity AS i_quantity,
-                  i.unit_price AS i_unit_price
-                  FROM sale_transaction t
-                  LEFT JOIN transaction_item i ON t.id = i.transaction_id
-                  WHERE t.created_at BETWEEN ? AND ?
-                  ORDER BY t.created_at DESC, t.id
-                \s""";
-        return jdbcTemplate.query(sql, extractor, start, end);
-    }
-
-    @Override
-    public List<SaleTransaction> findByEmployeeIdAndDates(Long employeeId, Timestamp start, Timestamp end) {
-        if (employeeId == null || employeeId <= 0) {
-            throw new IllegalArgumentException("ID must be strictly positive");
-        }
-        String sql = """
-                 SELECT\s
-                  t.id AS t_id,
-                  t.customer_id AS t_customer_id,
-                  t.employee_id AS t_employee_id,
-                  t.transaction_type AS t_transaction_type,
-                  t.delivery_address_id AS t_delivery_address_id,
-                  t.created_at AS t_created_at,
-                  t.status AS t_status,
-                  t.total_price AS t_total_price,
-                  i.id AS i_id,
-                  i.product_id AS i_product_id,
-                  i.quantity AS i_quantity,
-                  i.unit_price AS i_unit_price
-                  FROM sale_transaction t
-                  LEFT JOIN transaction_item i ON t.id = i.transaction_id
-                  WHERE t.employee_id = ? AND t.created_at BETWEEN ? AND ?
-                  ORDER BY t.created_at DESC, t.id
-                \s""";
-        return jdbcTemplate.query(sql, extractor, employeeId, start, end);
-    }
-
-    @Override
     public boolean changeStatus(Long id, SaleTransaction.OrderStatus status) {
         if (id == null || id <= 0) {
             throw new IllegalArgumentException("ID must be strictly positive");
