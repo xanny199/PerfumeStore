@@ -2,7 +2,9 @@ package sk.upjs.perfumestore.config;
 
 import javafx.scene.control.*;
 import javafx.scene.text.Text;
+import javafx.util.StringConverter;
 import sk.upjs.perfumestore.product.Product;
+import sk.upjs.perfumestore.user.DeliveryAddress;
 import sk.upjs.perfumestore.user.UserAccount;
 
 import java.math.BigDecimal;
@@ -29,6 +31,20 @@ public class UIComponentConfigurator {
                 super.updateItem(item, empty);
 
                 setText(item == null ? comboBox.getPromptText() : nameProvider.apply(item));
+            }
+        });
+    }
+
+    public static void setupComboBoxConvert(ComboBox<DeliveryAddress> comboBox) {
+        comboBox.setConverter(new StringConverter<>() {
+            @Override
+            public String toString(DeliveryAddress address) {
+                return address.street() + ", " + address.city() + " (" + address.country() + ")";
+            }
+
+            @Override
+            public DeliveryAddress fromString(String s) {
+                return null;
             }
         });
     }

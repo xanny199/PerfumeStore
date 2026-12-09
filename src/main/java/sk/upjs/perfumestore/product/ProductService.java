@@ -152,7 +152,7 @@ public class ProductService {
         }
 
         Product savedProduct = productDAO.save(newProduct);
-        productImageDAO.save(savedProduct.id(), imageName);
+        productImageDAO.save(savedProduct.id(), imagePath);
         return savedProduct;
     }
 

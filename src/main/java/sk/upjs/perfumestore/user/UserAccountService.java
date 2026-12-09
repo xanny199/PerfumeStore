@@ -65,7 +65,7 @@ public class UserAccountService {
             throw new IllegalArgumentException("Email cannot be empty");
         }
         String cleanEmail = email.trim().toLowerCase();
-        String cleanPhone = (phone == null || phone.isBlank()) ? null : phone.trim();
+        String cleanPhone = normalizePhone(phone);
 
         if (password == null || password.length() < 8) {
             throw new BadRequestException("Password must be at least 8 characters long");
@@ -91,7 +91,7 @@ public class UserAccountService {
         }
         String cleanFirstName = firstName.trim();
         String cleanLastName = lastName.trim();
-        String cleanPhone = (phone == null || phone.isBlank()) ? null : phone.trim();
+        String cleanPhone = normalizePhone(phone);
 
         boolean isProfileChanged = !cleanFirstName.equals(currentUser.firstName())
                 || !cleanLastName.equals(currentUser.lastName())
@@ -182,7 +182,7 @@ public class UserAccountService {
         }
 
         String cleanEmail = email.trim().toLowerCase();
-        String cleanPhone = (phone == null || phone.isBlank()) ? null : phone.trim();
+        String cleanPhone = normalizePhone(phone);
 
         if (password == null || password.isBlank() || password.length() < 8) {
             throw new BadRequestException("Password must be at least 8 characters long");
@@ -205,5 +205,18 @@ public class UserAccountService {
         );
 
         return userAccountDao.create(newCashier, passwordHash);
+    }
+    private String normalizePhone(String phone) {
+        if (phone == null || phone.isBlank()) {
+            return null;
+        }
+
+        String cleanPhone = phone.trim();
+
+        if (!cleanPhone.matches("\\+?[0-9]+")) {
+            throw new BadRequestException("Enter a valid phone number, for example +421900123456.");
+        }
+
+        return cleanPhone;
     }
 }

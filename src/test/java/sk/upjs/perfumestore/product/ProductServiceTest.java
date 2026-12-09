@@ -231,7 +231,7 @@ class ProductServiceTest {
         assertEquals(PRODUCT, createProduct(input));
         verify(productDAO).existByNameVolumeAndYear(DRAFT.name(), DRAFT.volumeML(), CURRENT_YEAR);
         verify(productDAO).save(DRAFT);
-        verify(imageDAO).save(PRODUCT_ID, "test-product");
+        verify(imageDAO).save(PRODUCT_ID, "/sk/upjs/perfumestore/images/test-product.png");
     }
 
     @Test

@@ -22,6 +22,7 @@ public class DeliveryAddressService {
         if(userId == null){
             throw new IllegalArgumentException("User ID cannot be null");
         }
+
         if(street == null || street.isBlank() || city == null || city.isBlank() || postalCode == null || postalCode.isBlank() || country == null || country.isBlank()){
             throw new BadRequestException("All address fields must be filled");
         }
@@ -30,6 +31,10 @@ public class DeliveryAddressService {
         String cleanCity = city.trim();
         String cleanPostalCode = postalCode.trim();
         String cleanCountry = country.trim();
+
+        if (!cleanPostalCode.matches("[0-9]+")) {
+            throw new BadRequestException("Postal code must be a number");
+        }
 
         List<DeliveryAddress> deliveryAddresses = deliveryAddressDAO.findByUserId(userId);
 

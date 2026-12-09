@@ -135,11 +135,11 @@ public class ProductManagmentController {
                     productService.changePrice(product.id(), newPrice);
                     loadProducts();
                 }catch(NumberFormatException e){
+                    priceField.setText(product.price().toString());
                     showAlert(Alert.AlertType.ERROR,"Invalid price format",e.getMessage());
-                    priceField.setText(product.price().toString());
                 }catch (IllegalArgumentException e){
-                    showAlert(Alert.AlertType.ERROR,"Invalid price",e.getMessage());
                     priceField.setText(product.price().toString());
+                    showAlert(Alert.AlertType.ERROR,"Invalid price",e.getMessage());
                 }
             }
 
@@ -212,7 +212,7 @@ public class ProductManagmentController {
     }
 
     private void showAlert(Alert.AlertType type, String header, String content){
-        Alert alert = new Alert(type);
+        Alert alert = UIComponentConfigurator.createAlert(type);
         alert.setTitle("PerfumeStore");
         alert.setHeaderText(header);
         alert.setContentText(content);

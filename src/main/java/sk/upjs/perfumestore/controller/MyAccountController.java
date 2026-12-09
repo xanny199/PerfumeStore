@@ -76,19 +76,7 @@ public class MyAccountController {
         newPasswordVisibleField.textProperty().bindBidirectional(newPasswordField.textProperty());
         confirmNewPasswordVisibleField.textProperty().bindBidirectional(confirmNewPasswordField.textProperty());
 
-        addressComboBox.setConverter(new StringConverter<DeliveryAddress>() {
-            @Override
-            public String toString(DeliveryAddress address) {
-                if (address == null) return "";
-                return address.street() + ", " + address.city() + " (" + address.country() + ")";
-            }
-
-            @Override
-            public DeliveryAddress fromString(String string) {
-                return null;
-            }
-        });
-
+        UIComponentConfigurator.setupComboBoxConvert(addressComboBox);
         UIComponentConfigurator.setupCombox(addressComboBox, address -> address.street() + ", " + address.city() + " (" + address.country() + ")");
 
         addressComboBox.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {

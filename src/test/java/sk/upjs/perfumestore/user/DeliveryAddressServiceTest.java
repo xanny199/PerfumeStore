@@ -89,6 +89,7 @@ class DeliveryAddressServiceTest {
         assertThrows(BadRequestException.class, () -> service.create(USER_ID, "Hlavna 10", null, "04001", "Slovakia"));
         assertThrows(BadRequestException.class, () -> service.create(USER_ID, "Hlavna 10", " ", "04001", "Slovakia"));
         assertThrows(BadRequestException.class, () -> service.create(USER_ID, "Hlavna 10", "Kosice", null, "Slovakia"));
+        assertThrows(BadRequestException.class, () -> service.create(USER_ID, "Hlavna 10", "Kosice", "NO_NUMBER", "Slovakia"));
         assertThrows(BadRequestException.class, () -> service.create(USER_ID, "Hlavna 10", "Kosice", " ", "Slovakia"));
         assertThrows(BadRequestException.class, () -> service.create(USER_ID, "Hlavna 10", "Kosice", "04001", null));
         assertThrows(BadRequestException.class, () -> service.create(USER_ID, "Hlavna 10", "Kosice", "04001", " "));
