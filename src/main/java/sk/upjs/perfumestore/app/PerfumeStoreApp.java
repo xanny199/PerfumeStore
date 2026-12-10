@@ -1,6 +1,7 @@
 package sk.upjs.perfumestore.app;
 
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.stage.Stage;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 import sk.upjs.perfumestore.cart.CartService;
@@ -55,6 +56,7 @@ public class PerfumeStoreApp extends Application {
 
         sceneManager.showLogin(stage);
         stage.show();
+        Platform.runLater(stage::centerOnScreen);
     }
 
     public static void main(String[] args) {

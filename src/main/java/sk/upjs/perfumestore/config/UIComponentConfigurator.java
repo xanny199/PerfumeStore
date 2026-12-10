@@ -39,6 +39,7 @@ public class UIComponentConfigurator {
         comboBox.setConverter(new StringConverter<>() {
             @Override
             public String toString(DeliveryAddress address) {
+                if (address == null) return "";
                 return address.street() + ", " + address.city() + " (" + address.country() + ")";
             }
 

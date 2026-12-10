@@ -169,6 +169,7 @@ public class CashRegisterController  {
             saleProducts.clear();
             quantities.clear();
             productComboBox.setValue(null);
+            availableProducts.setAll(productService.getAllAvailableProducts());
             updateTotalAmount();
 
             showAlert(Alert.AlertType.INFORMATION, "Success",  "Sale completed successfully!");
