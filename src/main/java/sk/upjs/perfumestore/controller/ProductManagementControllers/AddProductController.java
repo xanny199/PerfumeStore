@@ -82,11 +82,11 @@ public class AddProductController {
             );
             cancelOnAction(event);
         } catch (NumberFormatException e) {
-            showAlert(Alert.AlertType.ERROR, "Invalid number format", e.getMessage());
+            showAlert(Alert.AlertType.ERROR, "Invalid number format", "Volume, price and release year must be valid numbers");
         } catch (IllegalArgumentException e) {
             showAlert(Alert.AlertType.ERROR, "Fields are filled out incorrectly", e.getMessage());
         } catch (BadRequestException e) {
-            showAlert(Alert.AlertType.ERROR, "Image didn't found", "Image with this name does not exist");
+            showAlert(Alert.AlertType.ERROR, "Image didn't found", "Image with this path does not exist");
         }
     }
 

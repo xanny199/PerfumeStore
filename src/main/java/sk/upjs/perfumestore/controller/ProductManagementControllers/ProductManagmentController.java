@@ -135,11 +135,11 @@ public class ProductManagmentController {
                     productService.changePrice(product.id(), newPrice);
                     loadProducts();
                 }catch(NumberFormatException e){
-                    priceField.setText(product.price().toString());
                     showAlert(Alert.AlertType.ERROR,"Invalid price format",e.getMessage());
-                }catch (IllegalArgumentException e){
                     priceField.setText(product.price().toString());
+                }catch (IllegalArgumentException e){
                     showAlert(Alert.AlertType.ERROR,"Invalid price",e.getMessage());
+                    priceField.setText(product.price().toString());
                 }
             }
 

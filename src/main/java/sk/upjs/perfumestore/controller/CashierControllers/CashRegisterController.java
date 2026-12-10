@@ -132,14 +132,11 @@ public class CashRegisterController  {
     void addButtonOnAction(ActionEvent event) {
         Product selectedProduct = productComboBox.getValue();
         if (selectedProduct == null) {
-            showAlert(Alert.AlertType.ERROR, "Empty Choice", "Please select a product to be added");
             return;
         }
 
         int count = quantities.getOrDefault(selectedProduct.id(), 0);
         if (!productService.isAvaliableCountForCurrentStock(selectedProduct, count + 1)) {
-            showAlert(Alert.AlertType.ERROR, "Insufficient stock",
-                    "Only " + selectedProduct.currentStock() + " units are available.");
             return;
         }
 
@@ -160,7 +157,7 @@ public class CashRegisterController  {
     @FXML
     void completeSaleButtonOnAction(ActionEvent event) {
         if (saleProducts.isEmpty()) {
-            showAlert(Alert.AlertType.ERROR, "The cash register is empty", "No products selected");
+            showAlert("Error", "No products selected");
             return;
         }
 
@@ -172,9 +169,9 @@ public class CashRegisterController  {
             availableProducts.setAll(productService.getAllAvailableProducts());
             updateTotalAmount();
 
-            showAlert(Alert.AlertType.INFORMATION, "Success",  "Sale completed successfully!");
+            showAlert("Success", "Sale completed successfully!");
         } catch (Exception e) {
-            showAlert(Alert.AlertType.ERROR, "Error", e.getMessage());
+            showAlert("Error", e.getMessage());
         }
     }
 
@@ -236,36 +233,29 @@ public class CashRegisterController  {
 
     private void saveQuantity(TableCell<Product, Integer> cell, TextField quantityField) {
         Product product = cell.getTableRow().getItem();
-        if (product == null) {
-            return;
-        }
-
-        String previousQuantity = String.valueOf(quantities.get(product.id()));
+        if (product == null) return;
 
         try {
             int quantity = Integer.parseInt(quantityField.getText().trim());
-
-            if (!productService.isAvaliableCountForCurrentStock(product, quantity)) {
-                quantityField.setText(previousQuantity);
-                showAlert(Alert.AlertType.ERROR, "Insufficient stock",
-                        "Only " + product.currentStock() + " units are available.");
+            if (quantity <= 0) {
+                showAlert("Error", "Please enter a quantity greater than 0");
+                quantityField.setText(String.valueOf(quantities.get(product.id())));
                 return;
             }
-
+            if (!productService.isAvaliableCountForCurrentStock(product, quantity)) {
+                quantityField.setText(String.valueOf(quantities.get(product.id())));
+                return;
+            }
             quantities.put(product.id(), quantity);
             saleItemsTable.refresh();
             updateTotalAmount();
-        } catch (NumberFormatException e) {
-            quantityField.setText(previousQuantity);
-        } catch (IllegalArgumentException e) {
-            quantityField.setText(previousQuantity);
-            showAlert(Alert.AlertType.ERROR, "Incorrect quantity",
-                    "Quantity must be greater than 0.");
+        } catch (NumberFormatException | IllegalFormatException e) {
+            showAlert("Error", "Please enter the product quantity");
         }
     }
 
-    private void showAlert(Alert.AlertType type, String header, String message) {
-        Alert alert = UIComponentConfigurator.createAlert(type);
+    private void showAlert(String header, String message) {
+        Alert alert = UIComponentConfigurator.createAlert(header.equals("Error") ? Alert.AlertType.ERROR : Alert.AlertType.INFORMATION);
         alert.setTitle("PerfumeStore");
         alert.setHeaderText(header);
         alert.setContentText(message);
