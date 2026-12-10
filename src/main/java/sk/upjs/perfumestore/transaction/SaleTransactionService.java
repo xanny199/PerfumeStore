@@ -217,9 +217,3 @@ public class SaleTransactionService {
         return saleTransactionDao.findProductSalesStatsByDate(start, end);
     }
 }
-
-
-
-
-
-

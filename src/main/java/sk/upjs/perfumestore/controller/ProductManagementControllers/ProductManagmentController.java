@@ -220,7 +220,7 @@ public class ProductManagmentController {
     }
 
     private void showAlert(Alert.AlertType type, String header, String content){
-        Alert alert = new Alert(type);
+        Alert alert = UIComponentConfigurator.createAlert(type);
         alert.setTitle("PerfumeStore");
         alert.setHeaderText(header);
         alert.setContentText(content);

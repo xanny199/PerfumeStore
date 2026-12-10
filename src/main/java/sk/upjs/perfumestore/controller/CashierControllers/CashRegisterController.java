@@ -136,11 +136,14 @@ public class CashRegisterController  {
     void addButtonOnAction(ActionEvent event) {
         Product selectedProduct = productComboBox.getValue();
         if (selectedProduct == null) {
+            showAlert(Alert.AlertType.ERROR, "Empty Choice", "Please select a product to be added");
             return;
         }
 
         int count = quantities.getOrDefault(selectedProduct.id(), 0);
         if (!productService.isAvaliableCountForCurrentStock(selectedProduct, count + 1)) {
+            showAlert(Alert.AlertType.ERROR, "Insufficient stock",
+                    "Only " + selectedProduct.currentStock() + " units are available.");
             return;
         }
 
@@ -161,7 +164,7 @@ public class CashRegisterController  {
     @FXML
     void completeSaleButtonOnAction(ActionEvent event) {
         if (saleProducts.isEmpty()) {
-            showAlert(resources.getString("common.error"), resources.getString("cashRegister.noProducts"));
+            showAlert(Alert.AlertType.ERROR, resources.getString("common.error"), resources.getString("cashRegister.noProducts"));
             return;
         }
 
@@ -172,9 +175,9 @@ public class CashRegisterController  {
             productComboBox.setValue(null);
             updateTotalAmount();
 
-            showAlert(resources.getString("common.success"), resources.getString("cashRegister.saleCompleted"));
+            showAlert(Alert.AlertType.INFORMATION, resources.getString("common.success"), resources.getString("cashRegister.saleCompleted"));
         } catch (Exception e) {
-            showAlert(resources.getString("common.error"), UIComponentConfigurator.errorText(e, resources));
+            showAlert(Alert.AlertType.ERROR, resources.getString("common.error"), UIComponentConfigurator.errorText(e, resources));
         }
     }
 
@@ -236,30 +239,38 @@ public class CashRegisterController  {
 
     private void saveQuantity(TableCell<Product, Integer> cell, TextField quantityField) {
         Product product = cell.getTableRow().getItem();
-        if (product == null) return;
+        if (product == null) {
+            return;
+        }
+
+        String previousQuantity = String.valueOf(quantities.get(product.id()));
 
         try {
             int quantity = Integer.parseInt(quantityField.getText().trim());
             if (quantity <= 0) {
-                showAlert(resources.getString("common.error"), resources.getString("cashRegister.quantityPositive"));
+                showAlert(Alert.AlertType.ERROR,resources.getString("common.error"), resources.getString("cashRegister.quantityPositive"));
                 quantityField.setText(String.valueOf(quantities.get(product.id())));
                 return;
             }
             if (!productService.isAvaliableCountForCurrentStock(product, quantity)) {
-                quantityField.setText(String.valueOf(quantities.get(product.id())));
+                quantityField.setText(previousQuantity);
+                showAlert(Alert.AlertType.ERROR, "Insufficient stock",
+                        "Only " + product.currentStock() + " units are available.");
                 return;
             }
             quantities.put(product.id(), quantity);
-
             saleItemsTable.refresh();
             updateTotalAmount();
-        } catch (NumberFormatException | IllegalFormatException e) {
-            showAlert(resources.getString("common.error"), resources.getString("cashRegister.enterQuantity"));
+        } catch (NumberFormatException e) {
+            quantityField.setText(previousQuantity);
+        } catch (IllegalArgumentException e) {
+            quantityField.setText(previousQuantity);
+            showAlert(Alert.AlertType.ERROR, resources.getString("common.error"), resources.getString("cashRegister.enterQuantity"));
         }
     }
 
-    private void showAlert(String header, String message) {
-        Alert alert = UIComponentConfigurator.createAlert(header.equals("Error") ? Alert.AlertType.ERROR : Alert.AlertType.INFORMATION);
+    private void showAlert(Alert.AlertType type, String header, String message) {
+        Alert alert = UIComponentConfigurator.createAlert(type);
         alert.setTitle("PerfumeStore");
         alert.setHeaderText(header);
         alert.setContentText(message);

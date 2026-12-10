@@ -9,6 +9,7 @@
 
 # Photo
 *.png
+!/src/test/resources/sk/upjs/perfumestore/images/test-product.png
 *.jpg
 *.jpeg
 

@@ -9,6 +9,7 @@ import org.springframework.transaction.TransactionStatus;
 import org.springframework.transaction.support.DefaultTransactionDefinition;
 import sk.upjs.perfumestore.TestFactory;
 
+import java.math.BigDecimal;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -61,7 +62,7 @@ class JdbcProductImageDAOTest {
     @Test
     void testDeleteByProductId() {
         Long productId = addProduct();
-        addImage(addProduct());
+        addImage(productId);
         ProductImage other = addImage(addProduct());
 
         productImageDAO.deleteByProductId(productId);
@@ -70,12 +71,43 @@ class JdbcProductImageDAOTest {
         assertEquals(Optional.of(other), productImageDAO.findByProductId(other.productId()));
     }
 
+    @Test
+    void testSaveWithExistingImage() {
+        Long productId = addProduct();
+        ProductImage original = addImage(productId);
+        String newPath = "/sk/upjs/perfumestore/images/new.png";
+
+        ProductImage saved = productImageDAO.save(productId, " " + newPath + " ");
+
+        assertEquals(new ProductImage(original.id(), productId, newPath), saved);
+    }
+
+    @Test
+    void testFindByProductIdWithInvalidId() {
+        assertThrows(IllegalArgumentException.class, () -> productImageDAO.findByProductId(null));
+        assertThrows(IllegalArgumentException.class, () -> productImageDAO.findByProductId(0L));
+    }
+
+    @Test
+    void testSaveWithInvalidInput() {
+        assertThrows(IllegalArgumentException.class, () -> productImageDAO.save(null, IMAGE_PATH));
+        assertThrows(IllegalArgumentException.class, () -> productImageDAO.save(0L, IMAGE_PATH));
+        assertThrows(IllegalArgumentException.class, () -> productImageDAO.save(1L, null));
+        assertThrows(IllegalArgumentException.class, () -> productImageDAO.save(1L, " "));
+    }
+
+    @Test
+    void testDeleteByProductIdWithInvalidId() {
+        assertThrows(IllegalArgumentException.class, () -> productImageDAO.deleteByProductId(null));
+        assertThrows(IllegalArgumentException.class, () -> productImageDAO.deleteByProductId(0L));
+    }
+
     private Long addProduct() {
         return jdbcTemplate.queryForObject("""
                 INSERT INTO product (name, brand, category_type, volume_ml, price, release_year)
-                VALUES ('Test Product', 'Test Brand', 'PARFUM', 50, 25.00, 2025)
+                VALUES (?, ?, CAST(? AS category_type), ?, ?, ?)
                 RETURNING id
-                """, Long.class);
+                """, Long.class, "Test Product", "Test Brand", "PARFUM", 50, new BigDecimal("25.00"), 2025);
     }
 
     private ProductImage addImage(Long productId) {

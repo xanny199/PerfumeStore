@@ -70,18 +70,7 @@ public class CartController {
 
         loadAddresses();
 
-        deliveryAddressComboBox.setConverter(new StringConverter<DeliveryAddress>() {
-            @Override
-            public String toString(DeliveryAddress address) {
-                if (address == null) return "";
-                return address.street() + ", " + address.city() + " (" + address.country() + ")";
-            }
-
-            @Override
-            public DeliveryAddress fromString(String string) {
-                return null;
-            }
-        });
+        UIComponentConfigurator.setupComboBoxConvert(deliveryAddressComboBox);
     }
 
     @FXML
@@ -102,7 +91,7 @@ public class CartController {
             return;
         }
         try{
-            saleTransactionService.placeOnlineOrder(currentUser.id(),deliveryAddress.id());
+            var order = saleTransactionService.placeOnlineOrder(currentUser.id(),deliveryAddress.id());
             loadCartItems();
             showAlert(Alert.AlertType.INFORMATION, resources.getString("common.success"), resources.getString("cart.orderPlaced"));
         }catch (IllegalArgumentException | IllegalStateException | NotFoundException e){

@@ -137,6 +137,13 @@ class UserAccountServiceTest {
     }
 
     @Test
+    void testRegisterWithInvalidPhone() {
+        assertThrows(BadRequestException.class,
+                () -> service.register("Anna", "Test", EMAIL, "NO_PHONE_NUMBER", PASSWORD));
+        verifyNoInteractions(userAccountDAO);
+    }
+
+    @Test
     void testRegisterWithExistingEmail() {
         when(userAccountDAO.existsByEmail(EMAIL)).thenReturn(true);
 
@@ -192,6 +199,14 @@ class UserAccountServiceTest {
                 () -> service.updateAccount(CLIENT, "Eva", "Test", null, null, null, null));
         assertThrows(BadRequestException.class,
                 () -> service.updateAccount(CLIENT, "Eva", "Test", null, " ", null, null));
+        verifyNoInteractions(userAccountDAO);
+    }
+
+    @Test
+    void testUpdateAccountWithInvalidPhone() {
+        assertThrows(BadRequestException.class,
+                () -> service.updateAccount(CLIENT, "Anna", "Test", "NO_PHONE_NUMBER", PASSWORD,  NEW_PASSWORD, NEW_PASSWORD));
+        verifyNoInteractions(userAccountDAO);
         verifyNoInteractions(userAccountDAO);
     }
 
@@ -375,6 +390,13 @@ class UserAccountServiceTest {
                 () -> service.createEmployeeAccount("Anna", "Test", EMAIL, null, " "));
         assertThrows(BadRequestException.class,
                 () -> service.createEmployeeAccount("Anna", "Test", EMAIL, null, "short"));
+        verifyNoInteractions(userAccountDAO);
+    }
+
+    @Test
+    void testCreateEmployeeAccountWithInvalidPhone() {
+        assertThrows(BadRequestException.class,
+                () -> service.createEmployeeAccount("Anna", "Test", EMAIL, "NO_PHONE_NUMBER", PASSWORD));
         verifyNoInteractions(userAccountDAO);
     }
 

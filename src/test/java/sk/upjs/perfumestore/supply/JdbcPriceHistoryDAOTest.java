@@ -93,6 +93,23 @@ class JdbcPriceHistoryDAOTest {
     }
 
     @Test
+    void testFindProductPriceChanges() {
+        Long productId = addProduct();
+        var later = START.plusDays(1);
+        addHistory(productId, START.minusSeconds(1));
+        addHistory(productId, START);
+        addHistory(productId, later);
+        addHistory(productId, END);
+
+        var changes = priceHistoryDAO.findProductPriceChanges(START, END);
+
+        assertEquals(List.of(
+                new ProductPriceChange("Test Product", "Test Brand", 50, OLD_PRICE, NEW_PRICE, later),
+                new ProductPriceChange("Test Product", "Test Brand", 50, OLD_PRICE, NEW_PRICE, START)
+        ), changes);
+    }
+
+    @Test
     void testFindByProductId() {
         Long productId = addProduct();
         PriceHistory older = addHistory(productId, START);

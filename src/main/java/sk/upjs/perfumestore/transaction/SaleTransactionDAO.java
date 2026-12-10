@@ -22,9 +22,5 @@ public interface SaleTransactionDAO {
 
     List<ProductSalesStat> findProductSalesStatsByDate(OffsetDateTime start, OffsetDateTime end);
 
-    List<SaleTransaction> findByDateRange(Timestamp start, Timestamp end);
-
-    List<SaleTransaction> findByEmployeeIdAndDates(Long employeeId, Timestamp start, Timestamp end);
-
     boolean changeStatus(Long id, SaleTransaction.OrderStatus status);
 }
