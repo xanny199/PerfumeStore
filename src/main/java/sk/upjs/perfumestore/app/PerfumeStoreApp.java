@@ -38,7 +38,7 @@ public class PerfumeStoreApp extends Application {
                 new DeliveryAddressService(Factory.INSTANCE.getDeliveryAddressDao());
 
         CartService cartService =
-                new CartService(Factory.INSTANCE.getCartDao());
+                new CartService(Factory.INSTANCE.getCartDao(),Factory.INSTANCE.getProductDao());
 
         StockSupplyService stockSupplyService =
                 springContext.getBean(StockSupplyService.class);

@@ -17,7 +17,7 @@
             <children>
                 <Label styleClass="section-title" text="Your order history" />
                 <Region HBox.hgrow="ALWAYS" />
-                <ComboBox fx:id="allStatusesCombox" prefHeight="38.0" prefWidth="155.0" promptText="All statuses" styleClass="filter-combo, compact-combo, accent-focus" />
+                <ComboBox fx:id="allStatusesComboBox" prefHeight="38.0" prefWidth="155.0" promptText="All statuses" styleClass="filter-combo, compact-combo, accent-focus" />
                 <Button fx:id="resetStatusCombox" mnemonicParsing="false" onAction="#resetStatusComboxOnAction" prefHeight="38.0" styleClass="primary-button" text="Reset" />
             </children>
         </HBox>
