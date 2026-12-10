@@ -12,22 +12,22 @@
 
 <VBox maxWidth="1.7976931348623157E308" minWidth="0.0" prefWidth="750.0" spacing="16.0" styleClass="management-page, management-actions" stylesheets="@../../css/style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sk.upjs.perfumestore.controller.OrderManagementController">
     <children>
-        <Label styleClass="page-title" text="%orderManagement.title" />
+        <Label styleClass="page-title" text="Order Management" />
         <HBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" minWidth="0.0" spacing="10.0">
             <children>
-                <TextField fx:id="orderSearchField" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="40.0" promptText="%orderManagement.search" styleClass="input-field" HBox.hgrow="ALWAYS" />
-                <ComboBox fx:id="statusFilterComboBox" prefHeight="40.0" prefWidth="150.0" promptText="%common.allStatuses" styleClass="filter-combo, compact-combo, accent-focus" />
-                <Button fx:id="resetStatusesComboBox" mnemonicParsing="false" onAction="#resetStatusesComboBoxOnAction" prefHeight="40.0" styleClass="primary-button" text="%common.reset" />
+                <TextField fx:id="orderSearchField" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="40.0" promptText="Search order ID..." styleClass="input-field" HBox.hgrow="ALWAYS" />
+                <ComboBox fx:id="statusFilterComboBox" prefHeight="40.0" prefWidth="150.0" promptText="All statuses" styleClass="filter-combo, compact-combo, accent-focus" />
+                <Button fx:id="resetStatusesComboBox" mnemonicParsing="false" onAction="#resetStatusesComboBoxOnAction" prefHeight="40.0" styleClass="primary-button" text="Reset" />
             </children>
         </HBox>
         <TableView fx:id="ordersTable" maxWidth="1.7976931348623157E308" minWidth="0.0" onMouseClicked="#selectedOrderOnMouseClicked" styleClass="data-table" VBox.vgrow="NEVER">
             <columns>
-                <TableColumn fx:id="orderIdColumn" prefWidth="75.0" text="%common.orderId" />
-                <TableColumn fx:id="customerColumn" prefWidth="75.0" text="%orderManagement.customer" />
-                <TableColumn fx:id="dateColumn" prefWidth="75.0" text="%common.date" />
-                <TableColumn fx:id="statusColumn" prefWidth="75.0" text="%common.status" />
-                <TableColumn fx:id="actionColumn" prefWidth="75.0" text="%common.action" />
-                <TableColumn fx:id="totalColumn" prefWidth="75.0" text="%common.total" />
+                <TableColumn fx:id="orderIdColumn" prefWidth="75.0" text="Order ID" />
+                <TableColumn fx:id="customerColumn" prefWidth="75.0" text="Customer" />
+                <TableColumn fx:id="dateColumn" prefWidth="75.0" text="Date" />
+                <TableColumn fx:id="statusColumn" prefWidth="75.0" text="Status" />
+                <TableColumn fx:id="actionColumn" prefWidth="75.0" text="Action" />
+                <TableColumn fx:id="totalColumn" prefWidth="75.0" text="Total" />
             </columns>
             <columnResizePolicy>
                 <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
@@ -35,12 +35,12 @@
         </TableView>
         <VBox maxWidth="1.7976931348623157E308" minWidth="0.0" spacing="12.0" styleClass="order-section">
             <children>
-                <Label styleClass="section-title" text="%orderManagement.selectedOrder" />
-                <Label fx:id="selectedOrderLabel" styleClass="text-secondary" text="%orderManagement.selectOrder" />
+                <Label styleClass="section-title" text="Selected Order" />
+                <Label fx:id="selectedOrderLabel" styleClass="text-secondary" text="Select an order to manage" />
                 <HBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" minWidth="0.0" spacing="10.0">
                     <children>
-                        <ComboBox fx:id="newStatusComboBox" maxWidth="1.7976931348623157E308" minWidth="0.0" onAction="#newStatusComboBoxOnAction" prefHeight="40.0" promptText="%orderManagement.newStatus" styleClass="filter-combo, compact-combo, accent-focus" HBox.hgrow="ALWAYS" />
-                        <Button fx:id="updateStatusButton" minWidth="-Infinity" mnemonicParsing="false" onAction="#updateStatusButtonOnAction" prefHeight="40.0" styleClass="primary-button" text="%orderManagement.updateStatus" />
+                        <ComboBox fx:id="newStatusComboBox" maxWidth="1.7976931348623157E308" minWidth="0.0" onAction="#newStatusComboBoxOnAction" prefHeight="40.0" promptText="New Status" styleClass="filter-combo, compact-combo, accent-focus" HBox.hgrow="ALWAYS" />
+                        <Button fx:id="updateStatusButton" minWidth="-Infinity" mnemonicParsing="false" onAction="#updateStatusButtonOnAction" prefHeight="40.0" styleClass="primary-button" text="Update Status" />
                     </children>
                 </HBox>
             </children>

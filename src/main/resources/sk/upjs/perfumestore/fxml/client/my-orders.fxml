@@ -12,22 +12,22 @@
 
 <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minWidth="0.0" prefWidth="750.0" spacing="18.0" styleClass="styled-popup" stylesheets="@../../css/style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sk.upjs.perfumestore.controller.MyOrdersControllers.MyOrdersController">
     <children>
-        <Label styleClass="page-title" text="%myOrders.title" />
+        <Label styleClass="page-title" text="My Orders" />
         <HBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" minWidth="0.0" spacing="10.0">
             <children>
-                <Label styleClass="section-title" text="%myOrders.subtitle" />
+                <Label styleClass="section-title" text="Your order history" />
                 <Region HBox.hgrow="ALWAYS" />
-                <ComboBox fx:id="allStatusesComboBox" prefHeight="38.0" prefWidth="155.0" promptText="%common.allStatuses" styleClass="filter-combo, compact-combo, accent-focus" />
-                <Button fx:id="resetStatusCombox" mnemonicParsing="false" onAction="#resetStatusComboxOnAction" prefHeight="38.0" styleClass="primary-button" text="%common.reset" />
+                <ComboBox fx:id="allStatusesCombox" prefHeight="38.0" prefWidth="155.0" promptText="All statuses" styleClass="filter-combo, compact-combo, accent-focus" />
+                <Button fx:id="resetStatusCombox" mnemonicParsing="false" onAction="#resetStatusComboxOnAction" prefHeight="38.0" styleClass="primary-button" text="Reset" />
             </children>
         </HBox>
         <TableView fx:id="ordersTable" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="350.0" styleClass="data-table, left-cells, order-table, table-scroll" VBox.vgrow="ALWAYS">
             <columns>
-                <TableColumn fx:id="orderIdColumn" prefWidth="75.0" text="%common.orderId" />
-                <TableColumn fx:id="dateColumn" prefWidth="75.0" text="%common.date" />
-                <TableColumn fx:id="statusColumn" prefWidth="75.0" text="%common.status" />
-                <TableColumn fx:id="actionColumn" prefWidth="75.0" text="%common.action" />
-                <TableColumn fx:id="totalColumn" prefWidth="75.0" text="%common.total" />
+                <TableColumn fx:id="orderIdColumn" prefWidth="75.0" text="Order ID" />
+                <TableColumn fx:id="dateColumn" prefWidth="75.0" text="Date" />
+                <TableColumn fx:id="statusColumn" prefWidth="75.0" text="Status" />
+                <TableColumn fx:id="actionColumn" prefWidth="75.0" text="Action" />
+                <TableColumn fx:id="totalColumn" prefWidth="75.0" text="Total" />
             </columns>
             <columnResizePolicy>
                 <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />

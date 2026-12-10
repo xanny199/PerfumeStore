@@ -8,14 +8,10 @@ import javafx.stage.Stage;
 import sk.upjs.perfumestore.config.UIComponentConfigurator;
 import sk.upjs.perfumestore.exception.BadRequestException;
 import sk.upjs.perfumestore.user.DeliveryAddressService;
-import java.util.ResourceBundle;
 
 
 
 public class AddressEditController {
-
-    @FXML
-    private ResourceBundle resources;
 
     @FXML
     private TextField streetField;
@@ -44,7 +40,7 @@ public class AddressEditController {
             deliveryAddressService.create(userId, street, city, postalCode, country);
             cancelOnAction(event);
         }catch (BadRequestException | IllegalArgumentException e){
-            showAlert(Alert.AlertType.ERROR, resources.getString("common.saveFailed"), UIComponentConfigurator.errorText(e, resources));
+            showAlert(Alert.AlertType.ERROR, "Save Failed", e.getMessage());
         }
     }
     

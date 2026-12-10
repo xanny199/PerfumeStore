@@ -24,7 +24,7 @@ public class DeliveryAddressService {
         }
 
         if(street == null || street.isBlank() || city == null || city.isBlank() || postalCode == null || postalCode.isBlank() || country == null || country.isBlank()){
-            throw new BadRequestException("error.addressFields");
+            throw new BadRequestException("All address fields must be filled");
         }
 
         String cleanStreet = street.trim();
@@ -43,7 +43,7 @@ public class DeliveryAddressService {
             && address.city().equalsIgnoreCase(cleanCity)
             && address.country().equalsIgnoreCase(cleanCountry)
             && address.postalCode().equalsIgnoreCase(cleanPostalCode)){
-                throw new IllegalArgumentException("error.addressExists");
+                throw new IllegalArgumentException("Address already exists");
             }
         }
 

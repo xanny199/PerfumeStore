@@ -13,9 +13,6 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<?import javafx.scene.layout.Region?>
-<?import javafx.scene.control.ComboBox?>
-<?import javafx.scene.layout.HBox?>
 <ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER" pannable="true" stylesheets="@../../css/style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sk.upjs.perfumestore.controller.RegisterController">
    <content>
       <GridPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minWidth="0.0" prefWidth="800.0">
@@ -31,11 +28,7 @@
          <children>
             <VBox GridPane.valignment="BOTTOM">
                <children>
-                   <HBox alignment="CENTER_LEFT">
-                       <Label styleClass="page-title" text="%register.title" />
-                       <Region HBox.hgrow="ALWAYS" />
-                       <ComboBox fx:id="languageComboBox" prefWidth="70.0" styleClass="filter-combo" />
-                   </HBox>
+                  <Label styleClass="page-title" text="Registration" />
                </children>
                <GridPane.margin>
                   <Insets bottom="10.0" />
@@ -43,22 +36,22 @@
             </VBox>
             <VBox spacing="15.0" GridPane.rowIndex="1">
                <children>
-                  <TextField fx:id="firstNameField" promptText="%register.firstName" styleClass="input-field">
+                  <TextField fx:id="firstNameField" promptText="First name" styleClass="input-field">
                      <VBox.margin>
                         <Insets />
                      </VBox.margin>
                   </TextField>
-                  <TextField fx:id="lastNameField" promptText="%register.lastName" styleClass="input-field">
+                  <TextField fx:id="lastNameField" promptText="Last name" styleClass="input-field">
                      <VBox.margin>
                         <Insets />
                      </VBox.margin>
                   </TextField>
-                  <TextField fx:id="emailField" promptText="%register.email" styleClass="input-field">
+                  <TextField fx:id="emailField" promptText="Email" styleClass="input-field">
                      <VBox.margin>
                         <Insets />
                      </VBox.margin>
                   </TextField>
-                  <TextField fx:id="phoneField" promptText="%register.phone" styleClass="input-field">
+                  <TextField fx:id="phoneField" promptText="Phone" styleClass="input-field">
                      <VBox.margin>
                         <Insets />
                      </VBox.margin>
@@ -75,15 +68,15 @@
                      <children>
                         <StackPane maxWidth="1.7976931348623157E308" minWidth="0.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
                            <children>
-                              <TextField fx:id="passwordVisibleField" managed="false" maxWidth="1.7976931348623157E308" minWidth="0.0" promptText="%register.enterPassword" styleClass="input-field" visible="false" />
-                              <PasswordField fx:id="passwordField" maxWidth="1.7976931348623157E308" minWidth="0.0" promptText="%register.enterPassword" styleClass="input-field" />
+                              <TextField fx:id="passwordVisibleField" managed="false" maxWidth="1.7976931348623157E308" minWidth="0.0" promptText="Password" styleClass="input-field" visible="false" />
+                              <PasswordField fx:id="passwordField" maxWidth="1.7976931348623157E308" minWidth="0.0" promptText="Password" styleClass="input-field" />
                            </children>
                         </StackPane>
-                        <Button fx:id="togglePasswordsButton" minWidth="-Infinity" mnemonicParsing="false" onAction="#togglePasswordsAction" prefHeight="40.0" styleClass="primary-button" text="%register.showPassButton" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                        <Button fx:id="togglePasswordsButton" minWidth="-Infinity" mnemonicParsing="false" onAction="#togglePasswordsAction" prefHeight="40.0" styleClass="primary-button" text="Show pass" GridPane.columnIndex="1" GridPane.rowIndex="0" />
                         <StackPane maxWidth="1.7976931348623157E308" minWidth="0.0" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="1">
                            <children>
-                              <TextField fx:id="confirmPasswordVisibleField" managed="false" maxWidth="1.7976931348623157E308" minWidth="0.0" promptText="%register.confirmPassword" styleClass="input-field" visible="false" />
-                              <PasswordField fx:id="confirmPasswordField" maxWidth="1.7976931348623157E308" minWidth="0.0" promptText="%register.confirmPassword" styleClass="input-field" />
+                              <TextField fx:id="confirmPasswordVisibleField" managed="false" maxWidth="1.7976931348623157E308" minWidth="0.0" promptText="Confirm password" styleClass="input-field" visible="false" />
+                              <PasswordField fx:id="confirmPasswordField" maxWidth="1.7976931348623157E308" minWidth="0.0" promptText="Confirm password" styleClass="input-field" />
                            </children>
                         </StackPane>
                      </children>
@@ -95,12 +88,12 @@
             </VBox>
             <VBox alignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="TOP">
                <children>
-                  <Button mnemonicParsing="false" onAction="#createAccountAction" styleClass="primary-button" text="%register.createAccountButton">
+                  <Button mnemonicParsing="false" onAction="#createAccountAction" styleClass="primary-button" text="Create account">
                      <VBox.margin>
                         <Insets bottom="10.0" />
                      </VBox.margin>
                   </Button>
-                  <Hyperlink onAction="#backToLoginAction" styleClass="app-link" text="%register.backToLogin" />
+                  <Hyperlink onAction="#backToLoginAction" styleClass="app-link" text="Back to login" />
                </children>
                <GridPane.margin>
                   <Insets top="10.0" />

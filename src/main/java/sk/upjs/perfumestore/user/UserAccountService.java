@@ -35,20 +35,20 @@ public class UserAccountService {
         Optional<UserAccount> userAccountOptional = userAccountDao.findByEmail(cleanUserAccountEmail);
 
         if (userAccountOptional.isEmpty()) {
-            throw new BadRequestException("login.invalid");
+            throw new BadRequestException("Invalid email or password");
         }
 
         UserAccount user = userAccountOptional.orElseThrow();
 
         if (!user.isActive()) {
-            throw new BadRequestException("login.invalid");
+            throw new BadRequestException("Invalid email or password");
         }
 
         String passwordHash = userAccountDao.findHashByEmail(cleanUserAccountEmail)
-                .orElseThrow(() -> new BadRequestException("login.invalid"));
+                .orElseThrow(() -> new BadRequestException("Invalid email or password"));
 
         if (!argon2.verify(passwordHash, userAccountPassword)) {
-            throw new BadRequestException("login.invalid");
+            throw new BadRequestException("Invalid email or password");
         }
 
         return user;
@@ -56,22 +56,22 @@ public class UserAccountService {
 
     public UserAccount register(String firstName, String lastName, String email, String phone, String password) {
         if (firstName == null || firstName.isBlank()) {
-            throw new IllegalArgumentException("error.firstNameEmpty");
+            throw new IllegalArgumentException("First name cannot be empty");
         }
         if (lastName == null || lastName.isBlank()) {
-            throw new IllegalArgumentException("error.lastNameEmpty");
+            throw new IllegalArgumentException("Last name cannot be empty");
         }
         if (email == null || email.isBlank()) {
-            throw new IllegalArgumentException("error.emailEmpty");
+            throw new IllegalArgumentException("Email cannot be empty");
         }
         String cleanEmail = email.trim().toLowerCase();
         String cleanPhone = normalizePhone(phone);
 
         if (password == null || password.length() < 8) {
-            throw new BadRequestException("error.passwordTooShort");
+            throw new BadRequestException("Password must be at least 8 characters long");
         }
         if (userAccountDao.existsByEmail(cleanEmail)) {
-            throw new BadRequestException("error.emailExists");
+            throw new BadRequestException("User with this email already exists");
         }
         String passwordHash = argon2.hash(10, 65536, 1, password.toCharArray());
 
@@ -87,7 +87,7 @@ public class UserAccountService {
 
         if (firstName == null || firstName.isBlank()
                 || lastName == null || lastName.isBlank()) {
-            throw new BadRequestException("error.namesEmpty");
+            throw new BadRequestException("First name and last name cannot be empty");
         }
         String cleanFirstName = firstName.trim();
         String cleanLastName = lastName.trim();
@@ -106,21 +106,21 @@ public class UserAccountService {
 
         if (isPasswordChangeRequested) {
             if (newPassword == null || !newPassword.equals(confirmPassword)) {
-                throw new BadRequestException("error.newPasswordsMismatch");
+                throw new BadRequestException("New passwords do not match");
             }
             if (newPassword.length() < 8) {
-                throw new BadRequestException("error.newPasswordTooShort");
+                throw new BadRequestException("New password must be at least 8 characters long");
             }
         }
 
         if (currentPassword == null || currentPassword.isBlank()) {
-            throw new BadRequestException("error.currentPasswordRequired");
+            throw new BadRequestException("Current password is required to save changes");
         }
         String currentPasswordHash = userAccountDao.findHashByEmail(currentUser.email())
                 .orElseThrow(() -> new NotFoundException("User account not found"));
 
         if (!argon2.verify(currentPasswordHash, currentPassword)) {
-            throw new BadRequestException("error.currentPasswordIncorrect");
+            throw new BadRequestException("Current password is incorrect");
         }
 
         UserAccount updated = new UserAccount(
@@ -178,18 +178,18 @@ public class UserAccountService {
         if (firstName == null || firstName.isBlank()
                 || lastName == null || lastName.isBlank()
                 || email == null || email.isBlank()) {
-            throw new BadRequestException("register.fillAll");
+            throw new BadRequestException("Please fill all required fields");
         }
 
         String cleanEmail = email.trim().toLowerCase();
         String cleanPhone = normalizePhone(phone);
 
         if (password == null || password.isBlank() || password.length() < 8) {
-            throw new BadRequestException("error.passwordTooShort");
+            throw new BadRequestException("Password must be at least 8 characters long");
         }
 
         if (userAccountDao.existsByEmail(cleanEmail)) {
-            throw new BadRequestException("error.emailExists");
+            throw new BadRequestException("User with this email already exists");
         }
 
         String passwordHash = argon2.hash(10, 65536, 1, password.toCharArray());

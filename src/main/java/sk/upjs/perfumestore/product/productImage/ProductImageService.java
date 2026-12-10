@@ -30,7 +30,7 @@ public class ProductImageService {
         String cleanPath = "/sk/upjs/perfumestore/images/" + imagePath.trim()+".png";
 
         if (ProductImageService.class.getResource(cleanPath) == null) {
-            throw new BadRequestException("error.imageNotFound");
+            throw new BadRequestException("Image does not exist in resources");
         }
 
         return productImageDAO.save(productId, cleanPath);

@@ -11,7 +11,6 @@ import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 import java.time.Year;
 import java.util.List;
-import sk.upjs.perfumestore.exception.LocalizedException;
 
 public class ProductService {
 
@@ -71,10 +70,10 @@ public class ProductService {
             throw new IllegalArgumentException("Product id must be greater than zero");
         }
         if (newPrice == null || newPrice.compareTo(BigDecimal.ZERO) <= 0) {
-            throw new IllegalArgumentException("error.pricePositive");
+            throw new IllegalArgumentException("New price must be greater than zero");
         }
         if (newPrice.scale() > 2) {
-            throw new IllegalArgumentException("error.priceDecimals");
+            throw new IllegalArgumentException("Price can have at most 2 decimal places");
         }
         Product product = productDAO.findById(productId).orElseThrow(() -> new IllegalArgumentException("Product not found"));
         BigDecimal oldPrice = product.price();
@@ -98,35 +97,35 @@ public class ProductService {
                                  Product.TargetAudience audience, Integer volume, BigDecimal price,
                                  Integer releaseYear, String description, String imageName) {
         if (name == null || name.isBlank()) {
-            throw new IllegalArgumentException("error.productName");
+            throw new IllegalArgumentException("Product name must not be null or blank");
         }
         if (brand == null || brand.isBlank()) {
-            throw new IllegalArgumentException("error.productBrand");
+            throw new IllegalArgumentException("Product brand must not be null or blank");
         }
         if (category == null) {
-            throw new IllegalArgumentException("error.productCategory");
+            throw new IllegalArgumentException("Product category must not be null");
         }
         if (audience == null) {
-            throw new IllegalArgumentException("error.productAudience");
+            throw new IllegalArgumentException("Product audience must not be null");
         }
         if (volume == null || volume <= 0) {
-            throw new IllegalArgumentException("error.productVolume");
+            throw new IllegalArgumentException("Product volume must be greater then zero");
         }
         if (price == null || price.compareTo(BigDecimal.ZERO) <= 0) {
-            throw new IllegalArgumentException("error.pricePositive");
+            throw new NumberFormatException("Product price must be greater then zero");
         }
         if (price.scale() > 2) {
-            throw new IllegalArgumentException("error.priceDecimals");
+            throw new NumberFormatException("Price can have at most 2 decimal places");
         }
         int currentYear = Year.now().getValue();
         if (releaseYear == null || releaseYear <= 1980 || releaseYear > currentYear) {
-            throw new LocalizedException("error.releaseYear", currentYear);
+            throw new IllegalArgumentException("Release year must be between 1980 and " + currentYear);
         }
 
         String cleanName = name.trim().replaceAll("\\s+", " ");
 
         if (productDAO.existByNameVolumeAndYear(cleanName.toLowerCase(), volume, releaseYear)) {
-            throw new LocalizedException("error.productExists", cleanName, volume, releaseYear);
+            throw new IllegalArgumentException("Product " + cleanName + " " + volume + "ml " + releaseYear + " already exists");
         }
         String cleanDescription = (description == null || description.isBlank()) ? "" : description.trim();
 
@@ -145,11 +144,11 @@ public class ProductService {
         );
 
         if (imageName == null || imageName.isBlank()) {
-            throw new IllegalArgumentException("error.imageNameEmpty");
+            throw new IllegalArgumentException("Image name cannot be empty");
         }
         String imagePath = "/sk/upjs/perfumestore/images/" + imageName.trim() + ".png";
         if (ProductService.class.getResource(imagePath) == null) {
-            throw new BadRequestException("error.imageNotFound");
+            throw new BadRequestException("Image does not exist in resources");
         }
 
         Product savedProduct = productDAO.save(newProduct);

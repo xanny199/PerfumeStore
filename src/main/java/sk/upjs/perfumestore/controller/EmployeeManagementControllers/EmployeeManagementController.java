@@ -14,13 +14,8 @@ import sk.upjs.perfumestore.user.UserAccountService;
 
 import java.io.IOException;
 import java.util.stream.Stream;
-import java.util.ResourceBundle;
-import java.text.MessageFormat;
 
 public class EmployeeManagementController {
-
-    @FXML
-    private ResourceBundle resources;
 
     @FXML
     private TextField employeeSearchField;
@@ -99,7 +94,7 @@ public class EmployeeManagementController {
         statusColumn.setCellValueFactory(data ->
                 new ReadOnlyObjectWrapper<>(data.getValue().isActive().toString())
         );
-        UIComponentConfigurator.setupStatusColumn(statusColumn, resources);
+        UIComponentConfigurator.setupStatusColumn(statusColumn);
 
         setupActionColumn();
     }
@@ -148,16 +143,16 @@ public class EmployeeManagementController {
                 }
 
                 if (!cashier.isActive()) {
-                    button.setText(resources.getString("common.activate"));
+                    button.setText("Activate");
                 } else {
-                    button.setText(resources.getString("common.deactivate"));
+                    button.setText("Deactivate");
                 }
 
                 button.getStyleClass().add("secondary-button");
                 button.setOnAction(event -> {
                     UserAccount selectedCashier = getTableRow().getItem();
                     if (selectedCashier != null) {
-                        boolean confirm = showAlert(resources.getString("employees.changeStatus"), MessageFormat.format(resources.getString("employees.cashier"), cashier.firstName() + " " + cashier.lastName()));
+                        boolean confirm = showAlert("Change cashier status?", "Cashier: " + cashier.firstName() + " " + cashier.lastName());
                         if (!confirm) return;
                         userAccountService.changeStatusForEmployer(selectedCashier);
                         loadEmployees();

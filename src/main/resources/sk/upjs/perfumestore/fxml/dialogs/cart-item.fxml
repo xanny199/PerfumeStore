@@ -22,6 +22,6 @@
         <Spinner fx:id="quantitySpinner" editable="true" prefWidth="96.0" minWidth="96.0"
                  prefHeight="38.0" minHeight="38.0" styleClass="quantity-spinner" />
         <Button fx:id="removeButton" mnemonicParsing="false" onAction="#removeButtonOnAction"
-                styleClass="danger-button" text="%common.remove" />
+                styleClass="danger-button" text="Remove" />
     </children>
 </HBox>

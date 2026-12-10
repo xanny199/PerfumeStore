@@ -8,12 +8,8 @@ import lombok.Getter;
 import sk.upjs.perfumestore.config.UIComponentConfigurator;
 import sk.upjs.perfumestore.exception.BadRequestException;
 import sk.upjs.perfumestore.user.UserAccountService;
-import java.util.ResourceBundle;
 
 public class EmployeeEditController {
-
-    @FXML
-    private ResourceBundle resources;
 
     @FXML
     private TextField firstNameField;
@@ -66,7 +62,7 @@ public class EmployeeEditController {
         paswordsVisible = !paswordsVisible;
         setPasswordFieldVisibility(passwordField, passwordVisibleField, paswordsVisible);
         setPasswordFieldVisibility(confirmPasswordField, confirmPasswordVisibleField, paswordsVisible);
-        showPassButton.setText(resources.getString(paswordsVisible ? "common.hidePass" : "common.showPass"));
+        showPassButton.setText(paswordsVisible ? "Hide pass" : "Show pass");
     }
 
     @FXML
@@ -97,7 +93,7 @@ public class EmployeeEditController {
             closeWindow();
 
         } catch (BadRequestException | IllegalArgumentException e) {
-            showError(UIComponentConfigurator.errorText(e, resources));
+            showError(e.getMessage());
         }
     }
 
@@ -115,8 +111,8 @@ public class EmployeeEditController {
 
     private void showError(String message) {
         Alert alert = UIComponentConfigurator.createAlert(Alert.AlertType.ERROR);
-        alert.setTitle("PerfumeStore");
-        alert.setHeaderText(resources.getString("employeeEdit.cannotCreate"));
+        alert.setTitle("PerfumesTore");
+        alert.setHeaderText("Cannot create cashier");
         alert.setContentText(message);
         alert.showAndWait();
     }

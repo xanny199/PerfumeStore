@@ -1,25 +1,18 @@
 package sk.upjs.perfumestore.controller;
 
-import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import sk.upjs.perfumestore.config.SceneManager;
-import sk.upjs.perfumestore.config.UIComponentConfigurator;
 import sk.upjs.perfumestore.user.UserAccount;
 
 import java.io.IOException;
-import java.util.Locale;
 import java.util.Objects;
 
 public class MainLayoutController {
-
-    @FXML
-    private ComboBox<Locale> languageComboBox;
 
     @FXML
     private Button cartButton;
@@ -56,50 +49,20 @@ public class MainLayoutController {
 
     private final SceneManager sceneManager;
 
-    private UserAccount currentUserAccount;
-
-    private static final String MY_ACCOUNT_PAGE = "/sk/upjs/perfumestore/fxml/client/my-account.fxml";
-
-    private String currentPagePath;
-
     public MainLayoutController(SceneManager sceneManager) {
         this.sceneManager = sceneManager;
     }
 
-    public void setCurrentUserAccount(UserAccount currentUserAccount,String startPage) {
+    private UserAccount currentUserAccount;
+
+    public void setCurrentUserAccount(UserAccount currentUserAccount) {
         this.currentUserAccount = Objects.requireNonNull(
                 currentUserAccount,
                 "Current user account cannot be null"
         );
         configureMenuForRole();
-
-        if(startPage == null) {
-            loadDefaultPage();
-        }else{
-            openPage(startPage);
-        }
+        loadDefaultPage();
     }
-
-    @FXML
-    private void initialize() {
-        languageComboBox.setItems(FXCollections.observableArrayList(Locale.ENGLISH, Locale.of("sk")));
-        UIComponentConfigurator.setupCombox(languageComboBox, locale -> locale.getLanguage().toUpperCase());
-        languageComboBox.setValue(sceneManager.getLocale());
-
-        languageComboBox.valueProperty().addListener((obs, oldValue, newValue) -> {
-            if (newValue == null || newValue.equals(oldValue)) {
-                return;
-            }
-            sceneManager.setLocale(newValue);
-            try {
-                Stage stage = (Stage) languageComboBox.getScene().getWindow();
-                sceneManager.showMainLayout(stage,currentUserAccount,currentPagePath);
-            } catch (IOException e) {
-                throw new IllegalStateException("Failed to reload login screen", e);
-            }
-        });
-    }
-
 
     private void configureMenuForRole() {
         switch (currentUserAccount.role()) {
@@ -179,17 +142,6 @@ public class MainLayoutController {
 
     @FXML
     void profileButtonOnAction(ActionEvent event) {
-        showMyAccount();
-    }
-
-    @FXML
-    void logoutButtonOnAction(ActionEvent event) throws IOException {
-        Stage currentStage = (Stage) logoutButton.getScene().getWindow();
-        sceneManager.showLogin(currentStage);
-    }
-
-    private void showMyAccount() {
-        currentPagePath = MY_ACCOUNT_PAGE;
         try {
             Parent root = sceneManager.showMyAccountPage(
                     currentUserAccount,
@@ -201,12 +153,10 @@ public class MainLayoutController {
         }
     }
 
-    private void openPage(String path) {
-        if (MY_ACCOUNT_PAGE.equals(path)) {
-            showMyAccount();
-        } else {
-            loadContentPage(path);
-        }
+    @FXML
+    void logoutButtonOnAction(ActionEvent event) throws IOException {
+        Stage currentStage = (Stage) logoutButton.getScene().getWindow();
+        sceneManager.showLogin(currentStage);
     }
 
     private void setButtonVisibility(Button button, boolean visible) {
@@ -215,7 +165,6 @@ public class MainLayoutController {
     }
 
     private void loadContentPage(String fxmlPath) {
-        currentPagePath = fxmlPath;
         try {
             Parent root = sceneManager.showLoadContentPageForMainLayout(fxmlPath, currentUserAccount, this);
             showContent(root);

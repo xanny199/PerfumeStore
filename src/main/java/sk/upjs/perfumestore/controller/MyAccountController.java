@@ -17,12 +17,8 @@ import sk.upjs.perfumestore.user.UserAccountService;
 import java.io.IOException;
 import java.util.List;
 import java.util.function.Consumer;
-import java.util.ResourceBundle;
 
 public class MyAccountController {
-
-    @FXML
-    private ResourceBundle resources;
     @FXML
     private TextField firstNameField;
     @FXML
@@ -133,7 +129,7 @@ public class MyAccountController {
             sceneManager.showAddAddressDialog(currentUser.id());
             loadAddresses();
         }catch (IOException e){
-            showAlert(Alert.AlertType.ERROR, resources.getString("common.error"), resources.getString("common.addAddressFailed"));
+            showAlert(Alert.AlertType.ERROR,"Error","Failed to open Add Address dialog.");
         }
     }
 
@@ -144,7 +140,7 @@ public class MyAccountController {
         setPasswordFieldVisibility(currentPasswordField, currentPasswordVisibleField, passwordsVisible);
         setPasswordFieldVisibility(newPasswordField, newPasswordVisibleField, passwordsVisible);
         setPasswordFieldVisibility(confirmNewPasswordField, confirmNewPasswordVisibleField, passwordsVisible);
-        togglePasswordsButton.setText(resources.getString(passwordsVisible ? "common.hidePass" : "common.showPass"));
+        togglePasswordsButton.setText(passwordsVisible ? "Hide pass" : "Show pass");
     }
 
     @FXML
@@ -161,7 +157,7 @@ public class MyAccountController {
             );
 
             if (updatedUser == currentUser) {
-                showAlert(Alert.AlertType.INFORMATION, resources.getString("myAccount.noChangesHeader"), resources.getString("myAccount.noChanges"));
+                showAlert(Alert.AlertType.INFORMATION, "No Changes", "Nothing was changed.");
                 return;
             }
 
@@ -174,9 +170,9 @@ public class MyAccountController {
             newPasswordField.clear();
             confirmNewPasswordField.clear();
 
-            showAlert(Alert.AlertType.INFORMATION, resources.getString("common.success"), resources.getString("myAccount.saved"));
+            showAlert(Alert.AlertType.INFORMATION, "Success", "Changes saved successfully.");
         } catch (BadRequestException | IllegalArgumentException e) {
-            showAlert(Alert.AlertType.ERROR, resources.getString("common.saveFailed"), UIComponentConfigurator.errorText(e, resources));
+            showAlert(Alert.AlertType.ERROR, "Save Failed", e.getMessage());
         }
     }
 
@@ -184,14 +180,14 @@ public class MyAccountController {
     void deleteAddressAction(ActionEvent event) {
         DeliveryAddress selectedAddress = addressComboBox.getValue();
         if (selectedAddress == null) {
-            showAlert(Alert.AlertType.WARNING, resources.getString("myAccount.noAddressHeader"), resources.getString("myAccount.noAddress"));
+            showAlert(Alert.AlertType.WARNING, "No Address Selected", "Please select an address to delete");
             return;
         }
         try{
             deliveryAddressService.deleteAddress(selectedAddress);
             loadAddresses();
         } catch (Exception e) {
-            showAlert(Alert.AlertType.ERROR, resources.getString("myAccount.deleteFailed"), UIComponentConfigurator.errorText(e, resources));
+            showAlert(Alert.AlertType.ERROR, "Delete Failed", e.getMessage());
         }
     }
 

@@ -11,12 +11,8 @@ import sk.upjs.perfumestore.product.Product;
 import sk.upjs.perfumestore.product.ProductService;
 
 import java.math.BigDecimal;
-import java.util.ResourceBundle;
 
 public class AddProductController {
-
-    @FXML
-    private ResourceBundle resources;
 
     @FXML
     private TextField nameField;
@@ -55,8 +51,6 @@ public class AddProductController {
     private void initialize() {
         targetAudienceComboBox.setItems(FXCollections.observableArrayList(Product.TargetAudience.values()));
         categoryTypeComboBox.setItems(FXCollections.observableArrayList(Product.CategoryType.values()));
-        UIComponentConfigurator.setupCombox(categoryTypeComboBox, category -> resources.getString("category." + category.name()));
-        UIComponentConfigurator.setupCombox(targetAudienceComboBox, audience -> resources.getString("audience." + audience.name()));
     }
 
     @FXML
@@ -88,11 +82,11 @@ public class AddProductController {
             );
             cancelOnAction(event);
         } catch (NumberFormatException e) {
-            showAlert(Alert.AlertType.ERROR, resources.getString("productEdit.invalidNumberHeader"), resources.getString("productEdit.invalidNumber"));
+            showAlert(Alert.AlertType.ERROR, "Invalid number format", "Volume, price and release year must be valid numbers");
         } catch (IllegalArgumentException e) {
-            showAlert(Alert.AlertType.ERROR, resources.getString("productEdit.invalidFields"), UIComponentConfigurator.errorText(e, resources));
+            showAlert(Alert.AlertType.ERROR, "Fields are filled out incorrectly", e.getMessage());
         } catch (BadRequestException e) {
-            showAlert(Alert.AlertType.ERROR, resources.getString("productEdit.imageNotFoundHeader"), resources.getString("productEdit.imageNotFound"));
+            showAlert(Alert.AlertType.ERROR, "Image didn't found", "Image with this path does not exist");
         }
     }
 

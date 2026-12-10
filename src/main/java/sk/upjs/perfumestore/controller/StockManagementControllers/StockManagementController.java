@@ -15,12 +15,8 @@ import sk.upjs.perfumestore.product.ProductService;
 
 import java.io.IOException;
 import java.util.stream.Stream;
-import java.util.ResourceBundle;
 
 public class StockManagementController {
-
-    @FXML
-    private ResourceBundle resources;
 
     @FXML
     private TextField productSearchField;
@@ -136,15 +132,15 @@ public class StockManagementController {
             Product product = cell.getValue();
 
             if (!product.isAvailable()) {
-                return new ReadOnlyObjectWrapper<>("stock.inactive");
+                return new ReadOnlyObjectWrapper<>("Inactive");
             }
 
             return new ReadOnlyObjectWrapper<>(
-                    product.currentStock() <= 0 ? "stock.outOfStock" : "stock.inStock"
+                    product.currentStock() <= 0 ? "Out off stock" : "In stock"
             );
         });
 
-        UIComponentConfigurator.setupStatusStockColumn(statusColumn, resources);
+        UIComponentConfigurator.setupStatusStockColumn(statusColumn);
     }
 
     @FXML
@@ -155,7 +151,7 @@ public class StockManagementController {
         if (selected != null) {
             selectedProduct = selected;
             addSupplyButton.setDisable(false);
-        } else showError(resources.getString("stock.noProduct"));
+        } else showError("No product selected");
     }
 
     @FXML
@@ -174,7 +170,7 @@ public class StockManagementController {
     private void showError(String message) {
         Alert alert = UIComponentConfigurator.createAlert(Alert.AlertType.ERROR);
         alert.setTitle("Perfume Store");
-        alert.setHeaderText(resources.getString("stock.title"));
+        alert.setHeaderText("Stock management");
         alert.setContentText(message);
         alert.showAndWait();
     }

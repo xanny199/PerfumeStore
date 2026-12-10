@@ -28,7 +28,7 @@
                   <Insets bottom="5.0" />
                </VBox.margin>
             </Label>
-            <Button fx:id="detailsButton" mnemonicParsing="false" onAction="#detailsButtonOnAction" styleClass="secondary-button" text="%card.showDetails" />
+            <Button fx:id="detailsButton" mnemonicParsing="false" onAction="#detailsButtonOnAction" styleClass="secondary-button" text="Show Details" />
             <VBox fx:id="detailsBox" spacing="5.0" visible="false">
                <children>
                   <Label fx:id="releaseYearLabel" text="Year" textFill="WHITE" wrapText="true">
@@ -51,7 +51,7 @@
                   <Insets top="5.0" />
                </VBox.margin>
                <children>
-                  <Button fx:id="addToCartButton" maxWidth="1.7976931348623157E308" minHeight="38.0" mnemonicParsing="false" onAction="#addToCartAction" prefHeight="38.0" styleClass="primary-button" text="%card.addToCart" HBox.hgrow="ALWAYS" />
+                  <Button fx:id="addToCartButton" maxWidth="1.7976931348623157E308" minHeight="38.0" mnemonicParsing="false" onAction="#addToCartAction" prefHeight="38.0" styleClass="primary-button" text="Add to cart" HBox.hgrow="ALWAYS" />
                   <Spinner fx:id="quantitySpinner" editable="true" minHeight="38.0" minWidth="96.0" prefHeight="38.0" prefWidth="96.0" styleClass="quantity-spinner" />
                </children>
             </HBox>

@@ -21,25 +21,27 @@ import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 import java.time.Period;
 import java.util.List;
-import java.util.ResourceBundle;
 
 public class StatisticsController {
 
-    @FXML
-    private ResourceBundle resources;
-
     private enum StatsPeriod {
-        LAST_7_DAYS(Period.ofDays(7)),
-        LAST_30_DAYS(Period.ofDays(30)),
-        LAST_3_MONTHS(Period.ofMonths(3)),
-        LAST_6_MONTHS(Period.ofMonths(6)),
-        LAST_YEAR(Period.ofYears(1)),
-        ALL_TIME(null);
+        LAST_7_DAYS("Last 7 days", Period.ofDays(7)),
+        LAST_30_DAYS("Last 30 days", Period.ofDays(30)),
+        LAST_3_MONTHS("Last 3 months", Period.ofMonths(3)),
+        LAST_6_MONTHS("Last 6 months", Period.ofMonths(6)),
+        LAST_YEAR("Last year", Period.ofYears(1)),
+        ALL_TIME("All time", null);
 
+        private final String label;
         private final Period period;
 
-        StatsPeriod(Period period) {
+        StatsPeriod(String label, Period period) {
+            this.label = label;
             this.period = period;
+        }
+
+        String label() {
+            return label;
         }
 
         OffsetDateTime startFrom(OffsetDateTime now) {
@@ -115,7 +117,7 @@ public class StatisticsController {
     public void initialize() {
 
         periodComboBox.setItems(FXCollections.observableArrayList(StatsPeriod.values()));
-        UIComponentConfigurator.setupCombox(periodComboBox, period -> resources.getString("period." + period.name()));
+        UIComponentConfigurator.setupCombox(periodComboBox, StatsPeriod::label);
         periodComboBox.setValue(StatsPeriod.LAST_30_DAYS);
 
         periodComboBox.valueProperty().addListener((obs, oldValue, newValue) -> reloadAll());

@@ -21,12 +21,8 @@ import java.io.IOException;
 import java.math.BigDecimal;
 import java.sql.Timestamp;
 import java.util.List;
-import java.util.ResourceBundle;
 
 public class MyOrdersController {
-
-    @FXML
-    private ResourceBundle resources;
 
     @FXML
     private TableColumn<SaleTransaction, Void> actionColumn;
@@ -81,7 +77,7 @@ public class MyOrdersController {
     @FXML
     private void initialize() {
         ordersTable.setItems(userOrders);
-        ordersTable.setPlaceholder(new Label(resources.getString("myOrders.noOrders")));
+        ordersTable.setPlaceholder(new Label("No orders found"));
 
         initializeStatusCombox();
         setupFilterListeners();
@@ -111,7 +107,6 @@ public class MyOrdersController {
         statusColumn.setCellValueFactory(data ->
             new ReadOnlyObjectWrapper<>(data.getValue().status())
         );
-        UIComponentConfigurator.setupEnumColumn(statusColumn, resources, "status.");
 
         totalColumn.setCellValueFactory(data ->
             new ReadOnlyObjectWrapper<>(data.getValue().totalPrice())
@@ -126,7 +121,7 @@ public class MyOrdersController {
             allStatusesComboBox.getItems().add(orderStatus.name());
         }
 
-        UIComponentConfigurator.setupCombox(allStatusesComboBox, status -> resources.getString("status." + status));
+        UIComponentConfigurator.setupCombox(allStatusesComboBox, status -> status);
     }
 
     private void applyFilter() {
@@ -154,7 +149,7 @@ public class MyOrdersController {
 
     private void setupActionColumn() {
         actionColumn.setCellFactory(column -> new TableCell<>() {
-            private final Button detailsButton = new Button(resources.getString("common.details"));
+            private final Button detailsButton = new Button("Details");
 
             @Override
             protected void updateItem(Void item, boolean empty) {

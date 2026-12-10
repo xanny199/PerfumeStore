@@ -2,7 +2,6 @@ package sk.upjs.perfumestore.config;
 
 import javafx.scene.control.*;
 import javafx.scene.text.Text;
-import sk.upjs.perfumestore.exception.LocalizedException;
 import javafx.util.StringConverter;
 import sk.upjs.perfumestore.product.Product;
 import sk.upjs.perfumestore.user.DeliveryAddress;
@@ -12,10 +11,7 @@ import java.math.BigDecimal;
 import java.sql.Timestamp;
 import java.time.OffsetDateTime;
 import java.time.ZoneId;
-import java.text.MessageFormat;
 import java.time.format.DateTimeFormatter;
-import java.util.Arrays;
-import java.util.ResourceBundle;
 import java.util.function.Function;
 
 public class UIComponentConfigurator {
@@ -106,19 +102,7 @@ public class UIComponentConfigurator {
         });
     }
 
-    // Shows a translated enum value in a table cell, e.g. PENDING -> resources "status.PENDING"
-    public static <T, E extends Enum<E>> void setupEnumColumn(TableColumn<T, E> column, ResourceBundle resources, String keyPrefix) {
-        column.setCellFactory(cl -> new TableCell<>() {
-            @Override
-            protected void updateItem(E value, boolean empty) {
-                super.updateItem(value, empty);
-
-                setText(empty || value == null ? null : resources.getString(keyPrefix + value.name()));
-            }
-        });
-    }
-
-    public static <T> void setupStatusColumn(TableColumn<T, String> column, ResourceBundle resources) {
+    public static <T> void setupStatusColumn(TableColumn<T, String> column) {
         column.setCellFactory(cl -> new TableCell<>() {
 
             private final Text status = new Text();
@@ -133,10 +117,10 @@ public class UIComponentConfigurator {
                     status.getStyleClass().removeAll("active-status", "inactive-status");
 
                     if (value.equals("true")) {
-                        status.setText(resources.getString("employee.active"));
+                        status.setText("ACTIVE");
                         status.getStyleClass().add("active-status");
                     } else if (value.equals("false")) {
-                        status.setText(resources.getString("employee.inactive"));
+                        status.setText("INACTIVE");
                         status.getStyleClass().add("inactive-status");
                     }
 
@@ -146,8 +130,7 @@ public class UIComponentConfigurator {
         });
     }
 
-    // value is a translation key: "stock.inactive", "stock.outOfStock" or "stock.inStock"
-    public static <T> void setupStatusStockColumn(TableColumn<T, String> column, ResourceBundle resources) {
+    public static <T> void setupStatusStockColumn(TableColumn<T, String> column) {
         column.setCellFactory(cl -> new TableCell<>() {
             private final Text status = new Text();
 
@@ -161,33 +144,17 @@ public class UIComponentConfigurator {
                     status.getStyleClass().removeAll("active-status", "inactive-status", "out-off-stock");
 
                     switch (value) {
-                        case "stock.inactive" -> status.getStyleClass().add("inactive-status");
-                        case "stock.outOfStock" -> status.getStyleClass().add("out-off-stock");
-                        case "stock.inStock" -> status.getStyleClass().add("active-status");
+                        case "Inactive" -> status.getStyleClass().add("inactive-status");
+                        case "Out off stock" -> status.getStyleClass().add("out-off-stock");
+                        case "In stock" -> status.getStyleClass().add("active-status");
                     }
 
-                    status.setText(resources.getString(value));
+                    status.setText(value);
 
                     setGraphic(status);
                 }
             }
         });
-    }
-
-    // Turns an exception from a service into a text in the current language
-    public static String errorText(Exception e, ResourceBundle resources) {
-        if (e instanceof LocalizedException localized) {
-            Object[] args = Arrays.stream(localized.getArgs())
-                    .map(arg -> arg instanceof Number ? arg.toString() : arg)
-                    .toArray();
-            return MessageFormat.format(resources.getString(localized.getKey()), args);
-        }
-
-        String message = e.getMessage();
-        if (message != null && resources.containsKey(message)) {
-            return resources.getString(message);
-        }
-        return message;
     }
 
     public static Alert createAlert(Alert.AlertType type) {

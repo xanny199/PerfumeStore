@@ -2,10 +2,7 @@ package sk.upjs.perfumestore.cart;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import sk.upjs.perfumestore.product.Product;
-import sk.upjs.perfumestore.product.ProductDAO;
 
-import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 
@@ -18,20 +15,14 @@ class CartServiceTest {
     private static final long CART_ID = 20L;
     private static final long PRODUCT_ID = 30L;
     private static final Cart CART = new Cart(CART_ID, USER_ID, List.of());
-    private static final Product PRODUCT = new Product(
-            PRODUCT_ID, "Test Perfume", "Test Brand", Product.CategoryType.PARFUM, Product.TargetAudience.UNISEX,
-            null, 100, new BigDecimal("100.00"), 2020, 10, true
-    );
 
     private CartDAO cartDAO;
-    private ProductDAO productDAO;
     private CartService service;
 
     @BeforeEach
     void setUp() {
         cartDAO = mock(CartDAO.class);
-        productDAO = mock(ProductDAO.class);
-        service = new CartService(cartDAO, productDAO);
+        service = new CartService(cartDAO);
     }
 
     @Test
@@ -108,7 +99,6 @@ class CartServiceTest {
     @Test
     void testAddToCart() {
         when(cartDAO.findByUserId(USER_ID)).thenReturn(Optional.of(CART));
-        when(productDAO.findById(PRODUCT_ID)).thenReturn(Optional.of(PRODUCT));
 
         service.addToCart(USER_ID, PRODUCT_ID, 2);
 
@@ -119,7 +109,6 @@ class CartServiceTest {
     void testAddToCartWithoutCart() {
         when(cartDAO.findByUserId(USER_ID)).thenReturn(Optional.empty());
         when(cartDAO.create(USER_ID)).thenReturn(CART);
-        when(productDAO.findById(PRODUCT_ID)).thenReturn(Optional.of(PRODUCT));
 
         service.addToCart(USER_ID, PRODUCT_ID, 2);
 

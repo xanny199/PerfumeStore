@@ -12,24 +12,24 @@
 
 <VBox maxWidth="1.7976931348623157E308" minWidth="0.0" prefWidth="750.0" spacing="18.0" styleClass="cash-page, styled-popup" stylesheets="@../../css/style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sk.upjs.perfumestore.controller.CashierControllers.CashRegisterController">
    <children>
-      <Label styleClass="page-title" text="%cashRegister.title" />
-      <Label styleClass="section-title" text="%cashRegister.findProduct" />
+      <Label styleClass="page-title" text="Cash Register" />
+      <Label styleClass="section-title" text="Find Product" />
       <HBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" minWidth="0.0" spacing="10.0">
          <children>
-            <ComboBox fx:id="productComboBox" maxWidth="1.7976931348623157E308" prefHeight="40.0" promptText="%cashRegister.selectProduct" styleClass="compact-combo, accent-focus" HBox.hgrow="ALWAYS" />
-            <Button fx:id="resetComboxButton" maxWidth="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#resetComboxButtonOnAction" prefHeight="40.0" prefWidth="55.0" styleClass="primary-button" text="%common.reset" />
-            <Button fx:id="addButton" maxWidth="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#addButtonOnAction" prefHeight="40.0" prefWidth="50.0" styleClass="primary-button" text="%cashRegister.add" />
+            <ComboBox fx:id="productComboBox" maxWidth="1.7976931348623157E308" prefHeight="40.0" promptText="Select product..." styleClass="compact-combo, accent-focus" HBox.hgrow="ALWAYS" />
+            <Button fx:id="resetComboxButton" maxWidth="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#resetComboxButtonOnAction" prefHeight="40.0" prefWidth="55.0" styleClass="primary-button" text="Reset" />
+            <Button fx:id="addButton" maxWidth="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#addButtonOnAction" prefHeight="40.0" prefWidth="50.0" styleClass="primary-button" text="Add" />
          </children>
       </HBox>
-      <Label styleClass="section-title" text="%cashRegister.currentSale" />
+      <Label styleClass="section-title" text="Current Sale" />
       <TableView fx:id="saleItemsTable" styleClass="data-table, left-cells, cash-table">
          <columns>
-            <TableColumn fx:id="productColumn" prefWidth="75.0" text="%common.product" />
-            <TableColumn fx:id="volumeColumn" prefWidth="75.0" text="%common.volume" />
-            <TableColumn fx:id="quantityColumn" prefWidth="75.0" text="%cashRegister.qty" />
-            <TableColumn fx:id="priceColumn" prefWidth="75.0" text="%common.price" />
-            <TableColumn fx:id="itemTotalColumn" prefWidth="75.0" text="%common.total" />
-            <TableColumn fx:id="actionColumn" prefWidth="75.0" text="%common.action" />
+            <TableColumn fx:id="productColumn" prefWidth="75.0" text="Product" />
+            <TableColumn fx:id="volumeColumn" prefWidth="75.0" text="Volume" />
+            <TableColumn fx:id="quantityColumn" prefWidth="75.0" text="Qty" />
+            <TableColumn fx:id="priceColumn" prefWidth="75.0" text="Price" />
+            <TableColumn fx:id="itemTotalColumn" prefWidth="75.0" text="Total" />
+            <TableColumn fx:id="actionColumn" prefWidth="75.0" text="Action" />
          </columns>
          <columnResizePolicy>
             <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
@@ -37,15 +37,15 @@
       </TableView>
       <HBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" spacing="10.0">
          <children>
-            <Label styleClass="section-title" text="%cashRegister.totalAmount" />
+            <Label styleClass="section-title" text="Total Amount" />
             <Region HBox.hgrow="ALWAYS" />
             <Label fx:id="totalAmountLabel" styleClass="cash-total" text="€0.00" />
          </children>
       </HBox>
       <HBox alignment="CENTER_RIGHT" maxWidth="1.7976931348623157E308" spacing="10.0">
          <children>
-            <Button fx:id="clearSaleButton" mnemonicParsing="false" onAction="#clearSaleButtonOnAction" prefHeight="40.0" styleClass="secondary-button" text="%cashRegister.clearSale" />
-            <Button fx:id="completeSaleButton" mnemonicParsing="false" onAction="#completeSaleButtonOnAction" prefHeight="40.0" styleClass="primary-button" text="%cashRegister.completeSale" />
+            <Button fx:id="clearSaleButton" mnemonicParsing="false" onAction="#clearSaleButtonOnAction" prefHeight="40.0" styleClass="secondary-button" text="Clear Sale" />
+            <Button fx:id="completeSaleButton" mnemonicParsing="false" onAction="#completeSaleButtonOnAction" prefHeight="40.0" styleClass="primary-button" text="Complete Sale" />
          </children>
       </HBox>
    </children>
