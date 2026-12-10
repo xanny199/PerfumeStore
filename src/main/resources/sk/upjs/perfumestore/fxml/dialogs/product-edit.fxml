@@ -14,7 +14,7 @@
 
 <VBox maxWidth="1.7976931348623157E308" minWidth="0.0" prefWidth="650.0" spacing="14.0" styleClass="form-dialog" stylesheets="@../../css/style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sk.upjs.perfumestore.controller.ProductManagementControllers.AddProductController">
     <children>
-        <Label fx:id="formTitleLabel" styleClass="page-title" text="Add Product" />
+        <Label fx:id="formTitleLabel" styleClass="page-title" text="%productEdit.title" />
         <GridPane hgap="15.0" maxWidth="1.7976931348623157E308" minWidth="0.0" vgap="8.0">
             <columnConstraints>
                 <ColumnConstraints hgrow="ALWAYS" percentWidth="50.0" />
@@ -32,30 +32,30 @@
                 <RowConstraints vgrow="SOMETIMES" />
             </rowConstraints>
             <children>
-                <Label text="Product Name" />
-                <Label text="Brand" GridPane.columnIndex="1" />
-                <TextField fx:id="nameField" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="38.0" promptText="Name" styleClass="input-field" GridPane.rowIndex="1" />
-                <TextField fx:id="brandField" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="38.0" promptText="Brand" styleClass="input-field" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                <Label text="Category" GridPane.rowIndex="2" />
-                <Label text="Target Audience" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                <Label text="Volume (ml)" GridPane.rowIndex="5" />
-                <Label text="Price (€)" GridPane.columnIndex="1" GridPane.rowIndex="5" />
-                <TextField fx:id="volumeField" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="38.0" promptText="Volume" styleClass="input-field" GridPane.rowIndex="6" />
-                <TextField fx:id="priceField" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="38.0" promptText="Price" styleClass="input-field" GridPane.columnIndex="1" GridPane.rowIndex="6" />
-                <TextField fx:id="releaseYearField" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="38.0" promptText="Release Year" styleClass="input-field" GridPane.rowIndex="8" />
-                <Label text="Release Year" GridPane.rowIndex="7" />
-                <ComboBox fx:id="categoryTypeComboBox" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="38.0" promptText="Category" styleClass="filter-combo, compact-combo, accent-focus" GridPane.rowIndex="3" />
-                <ComboBox fx:id="targetAudienceComboBox" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="38.0" promptText="Audience" styleClass="filter-combo, compact-combo, accent-focus" GridPane.columnIndex="1" GridPane.rowIndex="3" />
-                <TextField fx:id="pathField" promptText="Path to photo" styleClass="input-field" GridPane.columnIndex="1" GridPane.rowIndex="8" />
-                <Label text="Path to photo" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+                <Label text="%productEdit.name" />
+                <Label text="%common.brand" GridPane.columnIndex="1" />
+                <TextField fx:id="nameField" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="38.0" promptText="%productEdit.namePrompt" styleClass="input-field" GridPane.rowIndex="1" />
+                <TextField fx:id="brandField" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="38.0" promptText="%common.brand" styleClass="input-field" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                <Label text="%productEdit.category" GridPane.rowIndex="2" />
+                <Label text="%productEdit.audience" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                <Label text="%productEdit.volume" GridPane.rowIndex="5" />
+                <Label text="%productEdit.price" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                <TextField fx:id="volumeField" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="38.0" promptText="%common.volume" styleClass="input-field" GridPane.rowIndex="6" />
+                <TextField fx:id="priceField" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="38.0" promptText="%common.price" styleClass="input-field" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                <TextField fx:id="releaseYearField" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="38.0" promptText="%productEdit.releaseYear" styleClass="input-field" GridPane.rowIndex="8" />
+                <Label text="%productEdit.releaseYear" GridPane.rowIndex="7" />
+                <ComboBox fx:id="categoryTypeComboBox" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="38.0" promptText="%productEdit.category" styleClass="filter-combo, compact-combo, accent-focus" GridPane.rowIndex="3" />
+                <ComboBox fx:id="targetAudienceComboBox" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="38.0" promptText="%productEdit.audiencePrompt" styleClass="filter-combo, compact-combo, accent-focus" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                <TextField fx:id="pathField" promptText="%productEdit.photo" styleClass="input-field" GridPane.columnIndex="1" GridPane.rowIndex="8" />
+                <Label text="%productEdit.photo" GridPane.columnIndex="1" GridPane.rowIndex="7" />
             </children>
         </GridPane>
-        <Label styleClass="section-title" text="Description" />
-        <TextArea fx:id="descriptionArea" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="85.0" promptText="Enter product description..." styleClass="product-description" />
+        <Label styleClass="section-title" text="%productEdit.description" />
+        <TextArea fx:id="descriptionArea" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="85.0" promptText="%productEdit.descriptionPrompt" styleClass="product-description" />
         <HBox alignment="CENTER_RIGHT" maxWidth="1.7976931348623157E308" spacing="10.0">
             <children>
-                <Button fx:id="cancelButton" cancelButton="true" mnemonicParsing="false" onAction="#cancelOnAction" prefHeight="40.0" styleClass="secondary-button" text="Cancel" />
-                <Button fx:id="saveProductButton" defaultButton="true" mnemonicParsing="false" onAction="#saveOnAction" prefHeight="40.0" styleClass="primary-button" text="Save Product" />
+                <Button fx:id="cancelButton" cancelButton="true" mnemonicParsing="false" onAction="#cancelOnAction" prefHeight="40.0" styleClass="secondary-button" text="%common.cancel" />
+                <Button fx:id="saveProductButton" defaultButton="true" mnemonicParsing="false" onAction="#saveOnAction" prefHeight="40.0" styleClass="primary-button" text="%productEdit.save" />
             </children>
         </HBox>
     </children>

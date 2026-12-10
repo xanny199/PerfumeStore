@@ -14,11 +14,11 @@
 
 <VBox maxWidth="1.7976931348623157E308" minWidth="0.0" prefWidth="600.0" spacing="14.0" styleClass="form-dialog, dense-fields" stylesheets="@../../css/style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sk.upjs.perfumestore.controller.StockManagementControllers.SupplyEditController">
     <children>
-        <Label styleClass="page-title, large-form-title" text="Add Supply" />
+        <Label styleClass="page-title, large-form-title" text="%supply.title" />
       <HBox maxWidth="1.7976931348623157E308" minWidth="0.0">
          <children>
             <Region HBox.hgrow="ALWAYS" />
-              <Label fx:id="productLabel" styleClass="brand-title" text="Product" />
+              <Label fx:id="productLabel" styleClass="brand-title" text="%common.product" />
             <Region HBox.hgrow="ALWAYS" />
          </children>
       </HBox>
@@ -34,20 +34,20 @@
                 <RowConstraints vgrow="SOMETIMES" />
             </rowConstraints>
             <children>
-                <Label text="Supplier Name" />
-                <Label text="Quantity Added" GridPane.columnIndex="1" />
-                <Label text="Supply Date" GridPane.rowIndex="2" />
-                <Label text="Purchase Price (€)" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                <TextField fx:id="supplierNameField" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="40.0" promptText="Supplier Name" styleClass="input-field" GridPane.rowIndex="1" />
-                <TextField fx:id="quantityField" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="40.0" promptText="Quantity" styleClass="input-field" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                <TextField fx:id="purchasePriceField" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="40.0" promptText="Purchase Price" styleClass="input-field" GridPane.columnIndex="1" GridPane.rowIndex="3" />
-                <DatePicker fx:id="supplyDatePicker" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="40.0" promptText="Supply Date" styleClass="supply-date, date-picker-popup" GridPane.rowIndex="3" />
+                <Label text="%supply.supplier" />
+                <Label text="%supply.quantityAdded" GridPane.columnIndex="1" />
+                <Label text="%supply.date" GridPane.rowIndex="2" />
+                <Label text="%supply.purchasePrice" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                <TextField fx:id="supplierNameField" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="40.0" promptText="%supply.supplier" styleClass="input-field" GridPane.rowIndex="1" />
+                <TextField fx:id="quantityField" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="40.0" promptText="%common.quantity" styleClass="input-field" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                <TextField fx:id="purchasePriceField" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="40.0" promptText="%supply.purchasePricePrompt" styleClass="input-field" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                <DatePicker fx:id="supplyDatePicker" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="40.0" promptText="%supply.date" styleClass="supply-date, date-picker-popup" GridPane.rowIndex="3" />
             </children>
         </GridPane>
         <HBox alignment="CENTER_RIGHT" maxWidth="1.7976931348623157E308" minWidth="0.0" spacing="10.0">
             <children>
-                <Button fx:id="cancelButton" mnemonicParsing="false" onAction="#cancelButtonOnAction" prefHeight="40.0" styleClass="secondary-button" text="Cancel" />
-                <Button fx:id="saveSupplyButton" mnemonicParsing="false" onAction="#saveSupplyButtonOnAction" prefHeight="40.0" styleClass="primary-button" text="Save Supply" />
+                <Button fx:id="cancelButton" mnemonicParsing="false" onAction="#cancelButtonOnAction" prefHeight="40.0" styleClass="secondary-button" text="%common.cancel" />
+                <Button fx:id="saveSupplyButton" mnemonicParsing="false" onAction="#saveSupplyButtonOnAction" prefHeight="40.0" styleClass="primary-button" text="%supply.save" />
             </children>
         </HBox>
     </children>

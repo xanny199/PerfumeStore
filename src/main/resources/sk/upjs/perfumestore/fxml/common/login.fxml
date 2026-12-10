@@ -15,6 +15,8 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.layout.Region?>
 <ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER" pannable="true" stylesheets="@../../css/style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sk.upjs.perfumestore.controller.LoginController">
    <content>
       <GridPane alignment="CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minWidth="0.0" prefWidth="600.0" vgap="20.0">
@@ -28,21 +30,16 @@
             <RowConstraints fillHeight="false" minHeight="10.0" valignment="BOTTOM" vgrow="NEVER" />
          </rowConstraints>
          <children>
-            <VBox spacing="45.0">
-               <children>
-                  <Label alignment="TOP_LEFT" styleClass="brand-title" text="Perfume Store">
-                     <font>
-                        <Font />
-                     </font>
-                     <VBox.margin>
-                        <Insets />
-                     </VBox.margin>
-                  </Label>
-               </children>
-            </VBox>
+             <HBox alignment="CENTER_LEFT">
+                 <children>
+                     <Label styleClass="brand-title" text="Perfume Store" />
+                     <Region HBox.hgrow="ALWAYS" />
+                     <ComboBox fx:id="languageComboBox" prefWidth="70.0" styleClass="filter-combo" />
+                 </children>
+             </HBox>
             <VBox alignment="CENTER" spacing="18.0" GridPane.rowIndex="1">
                <children>
-                  <Label alignment="CENTER" maxWidth="1.7976931348623157E308" styleClass="page-title" text="Log in">
+                  <Label alignment="CENTER" maxWidth="1.7976931348623157E308" styleClass="page-title" text="%login.title">
                      <font>
                         <Font />
                      </font>
@@ -50,21 +47,21 @@
                         <Insets />
                      </VBox.margin>
                   </Label>
-                  <TextField fx:id="loginEmailTextField" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="50.0" prefWidth="520.0" promptText="Enter your email" styleClass="input-field" />
+                  <TextField fx:id="loginEmailTextField" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="50.0" prefWidth="520.0" promptText="%login.entEmail" styleClass="input-field" />
                   <HBox alignment="CENTER_LEFT" maxHeight="-Infinity" maxWidth="-Infinity" prefWidth="520.0" spacing="12.0">
                      <children>
                         <StackPane maxWidth="1.7976931348623157E308" minWidth="0.0" HBox.hgrow="ALWAYS">
                            <children>
-                              <TextField fx:id="loginPasswordVisibleField" managed="false" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="50.0" promptText="Enter your password" styleClass="input-field" visible="false" />
-                              <PasswordField fx:id="loginPasswordTextField" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="50.0" promptText="Enter your password" styleClass="input-field" />
+                              <TextField fx:id="loginPasswordVisibleField" managed="false" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="50.0" promptText="%login.entPass" styleClass="input-field" visible="false" />
+                              <PasswordField fx:id="loginPasswordTextField" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="50.0" promptText="%login.entPass" styleClass="input-field" />
                            </children>
                         </StackPane>
-                        <Button fx:id="togglePasswordButton" minWidth="-Infinity" mnemonicParsing="false" onAction="#togglePasswordAction" prefHeight="50.0" styleClass="primary-button" text="Show pass" />
+                        <Button fx:id="togglePasswordButton" minWidth="-Infinity" mnemonicParsing="false" onAction="#togglePasswordAction" prefHeight="50.0" styleClass="primary-button" text="%login.showPassButton" />
                      </children>
                   </HBox>
                </children>
             </VBox>
-            <Button fx:id="signInButton" alignment="CENTER" contentDisplay="TOP" defaultButton="true" mnemonicParsing="false" onAction="#signInButtonOnAction" prefHeight="44.0" prefWidth="150.0" styleClass="primary-button" text="Sign in" GridPane.halignment="CENTER" GridPane.hgrow="NEVER" GridPane.rowIndex="2" GridPane.valignment="BOTTOM" GridPane.vgrow="NEVER">
+            <Button fx:id="signInButton" alignment="CENTER" contentDisplay="TOP" defaultButton="true" mnemonicParsing="false" onAction="#signInButtonOnAction" prefHeight="44.0" prefWidth="150.0" styleClass="primary-button" text="%login.singInButton" GridPane.halignment="CENTER" GridPane.hgrow="NEVER" GridPane.rowIndex="2" GridPane.valignment="BOTTOM" GridPane.vgrow="NEVER">
                <GridPane.margin>
                   <Insets />
                </GridPane.margin>
@@ -74,8 +71,8 @@
             </Button>
             <HBox alignment="CENTER" maxWidth="1.7976931348623157E308" spacing="8.0" GridPane.rowIndex="3">
                <children>
-                  <Label styleClass="text-secondary" text="Don't have an account?" textFill="#9ca9bc" />
-                  <Hyperlink fx:id="createAccountHyperLink" onAction="#createAccountHyperLinkOnAction" styleClass="app-link" text="Create account" />
+                  <Label styleClass="text-secondary" text="%login.dontHaveAcc" textFill="#9ca9bc" />
+                  <Hyperlink fx:id="createAccountHyperLink" onAction="#createAccountHyperLinkOnAction" styleClass="app-link" text="%login.createAcc" />
                </children>
             </HBox>
          </children>

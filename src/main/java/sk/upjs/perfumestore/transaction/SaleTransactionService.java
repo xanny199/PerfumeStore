@@ -16,6 +16,7 @@ import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import sk.upjs.perfumestore.exception.LocalizedException;
 
 public class SaleTransactionService {
 
@@ -46,7 +47,7 @@ public class SaleTransactionService {
         }
 
         if (products == null || products.isEmpty()) {
-            throw new IllegalArgumentException("Sale cannot be empty");
+            throw new IllegalArgumentException("error.saleEmpty");
         }
 
         if (quantities == null) {
@@ -67,9 +68,7 @@ public class SaleTransactionService {
             if (product.currentStock() == null ||
                     quantity > product.currentStock() ||
                     !product.isAvailable()) {
-                throw new IllegalArgumentException(
-                        "Insufficient stock for: " + product.name()
-                );
+                throw new LocalizedException("error.insufficientStock", product.name());
             }
 
             TransactionItem item = new TransactionItem(
@@ -115,11 +114,11 @@ public class SaleTransactionService {
         }
 
         if (!saleTransaction.transactionType().equals(SaleTransaction.TransactionType.ONLINE_ORDER)) {
-            throw new IllegalArgumentException("You cannot change the status if the SaleTransaction is not of type ONLINE_ORDER.");
+            throw new IllegalArgumentException("error.orderNotOnline");
         }
 
         if (!saleTransaction.status().equals(SaleTransaction.OrderStatus.PENDING)) {
-            throw new IllegalArgumentException("To change its status, a SaleTransaction must have the status PENDING.");
+            throw new IllegalArgumentException("error.orderNotPending");
         }
 
         return saleTransactionDao.changeStatus(saleTransaction.id(), orderStatus);
@@ -157,14 +156,20 @@ public class SaleTransactionService {
             throw new IllegalArgumentException("Invalid delivery address id");
         }
 
-        Cart cart = cartDao.findByUserId(customerId).orElseThrow(() -> new NotFoundException("There is no cart with this id"));
+        Cart cart = cartDao.findByUserId(customerId).orElseThrow(() -> new NotFoundException("error.cartEmpty"));
         if(cart.items().isEmpty()) {
-            throw new NotFoundException("Cart is empty");
+            throw new NotFoundException("error.cartEmpty");
         }
         List<TransactionItem> items = new ArrayList<>();
         BigDecimal total = BigDecimal.ZERO;
         for(CartItem item : cart.items()) {
             Product product = productDao.findById(item.productId()).orElseThrow(() -> new NotFoundException("There is no product with this id" + item.productId()));
+            if(!product.isAvailable()) {
+                throw new LocalizedException("error.productUnavailable", product.name(), product.volumeML());
+            }
+            if(product.currentStock() < item.quantity()) {
+                throw new LocalizedException("error.notEnoughStock", product.name(), product.volumeML(), product.currentStock());
+            }
             items.add(new TransactionItem(
                     null,
                     null,

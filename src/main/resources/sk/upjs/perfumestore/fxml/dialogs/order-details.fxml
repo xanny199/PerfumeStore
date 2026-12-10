@@ -19,7 +19,7 @@
 
         <HBox alignment="CENTER_LEFT" spacing="10">
             <children>
-                <Label styleClass="page-title" text="Order Details" />
+                <Label styleClass="page-title" text="%orderDetails.title" />
 
                 <Region HBox.hgrow="ALWAYS" />
 
@@ -35,20 +35,20 @@
 
         <Label fx:id="orderTypeLabel" text="Order type:" textFill="WHITE" />
 
-        <Label styleClass="section-title" text="Ordered Products" />
+        <Label styleClass="section-title" text="%orderDetails.orderedProducts" />
 
         <TableView fx:id="orderItemsTable" maxWidth="Infinity" styleClass="data-table, left-cells, order-table, table-scroll" VBox.vgrow="NEVER">
 
             <columns>
-                <TableColumn fx:id="productColumn" prefWidth="120.0" text="Product" />
+                <TableColumn fx:id="productColumn" prefWidth="120.0" text="%common.product" />
 
-                <TableColumn fx:id="volumeColumn" text="Volume" />
+                <TableColumn fx:id="volumeColumn" text="%common.volume" />
 
-                <TableColumn fx:id="quantityColumn" prefWidth="120.0" text="Quantity" />
+                <TableColumn fx:id="quantityColumn" prefWidth="120.0" text="%common.quantity" />
 
-                <TableColumn fx:id="unitPriceColumn" prefWidth="120" text="Unit Price" />
+                <TableColumn fx:id="unitPriceColumn" prefWidth="120" text="%orderDetails.unitPrice" />
 
-                <TableColumn fx:id="subtotalColumn" prefWidth="120" text="Subtotal" />
+                <TableColumn fx:id="subtotalColumn" prefWidth="120" text="%orderDetails.subtotal" />
             </columns>
 
             <columnResizePolicy>

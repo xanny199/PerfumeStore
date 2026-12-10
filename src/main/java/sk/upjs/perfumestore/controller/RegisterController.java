@@ -1,5 +1,6 @@
 package sk.upjs.perfumestore.controller;
 
+import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
@@ -12,8 +13,17 @@ import sk.upjs.perfumestore.user.UserAccountService;
 
 
 import java.io.IOException;
+import java.util.Locale;
+import java.util.ResourceBundle;
 
 public class RegisterController {
+
+    @FXML
+    private ResourceBundle resources;
+
+    @FXML
+    private ComboBox<Locale> languageComboBox;
+
     @FXML
     private TextField firstNameField;
 
@@ -53,6 +63,22 @@ public class RegisterController {
 
     @FXML
     private void initialize() {
+        languageComboBox.setItems(FXCollections.observableArrayList(Locale.ENGLISH, Locale.of("sk")));
+        UIComponentConfigurator.setupCombox(languageComboBox, locale -> locale.getLanguage().toUpperCase());
+        languageComboBox.setValue(sceneManager.getLocale());
+
+        languageComboBox.valueProperty().addListener((obs, oldValue, newValue) -> {
+            if (newValue == null || newValue.equals(oldValue)) {
+                return;
+            }
+            sceneManager.setLocale(newValue);
+            try {
+                Stage stage = (Stage) languageComboBox.getScene().getWindow();
+                sceneManager.showLogin(stage);
+            } catch (IOException e) {
+                throw new IllegalStateException("Failed to reload login screen", e);
+            }
+        });
         passwordField.textProperty().bindBidirectional(passwordVisibleField.textProperty());
         confirmPasswordField.textProperty().bindBidirectional(confirmPasswordVisibleField.textProperty());
     }
@@ -75,11 +101,11 @@ public class RegisterController {
         String confirmPassword = confirmPasswordField.getText();
 
         if(firstName.isBlank() || lastName.isBlank() || email.isBlank() || password.isBlank() ||  confirmPassword.isBlank()) {
-            showAlert("Error","Please fill all required fields");
+            showAlert(resources.getString("common.error"), resources.getString("register.fillAll"));
             return;
         }
         if(!password.equals(confirmPassword)) {
-            showAlert("Error","Passwords do not match");
+            showAlert(resources.getString("common.error"), resources.getString("register.passwordsMismatch"));
             return;
         }
 
@@ -91,7 +117,7 @@ public class RegisterController {
             sceneManager.showMainLayout(stage, user);
 
         }catch(BadRequestException e){
-            showAlert("Registration failed",e.getMessage());
+            showAlert(resources.getString("register.failed"), UIComponentConfigurator.errorText(e, resources));
         }catch(IOException e){
             throw new RuntimeException(e);
         }
@@ -108,7 +134,7 @@ public class RegisterController {
         visibility = !visibility;
         setPasswordFieldVisible(passwordField,passwordVisibleField,visibility);
         setPasswordFieldVisible(confirmPasswordField,confirmPasswordVisibleField,visibility);
-        togglePasswordsButton.setText(visibility ? "Hide Pass" : "Show Pass");
+        togglePasswordsButton.setText(resources.getString(visibility ? "register.hidePassButton" : "register.showPassButton"));
     }
 
 

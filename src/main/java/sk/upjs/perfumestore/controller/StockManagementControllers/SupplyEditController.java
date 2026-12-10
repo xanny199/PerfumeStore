@@ -14,8 +14,12 @@ import sk.upjs.perfumestore.supply.StockSupplyService;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
+import java.util.ResourceBundle;
 
 public class SupplyEditController {
+
+    @FXML
+    private ResourceBundle resources;
 
     @FXML
     private Label productLabel;
@@ -70,7 +74,7 @@ public class SupplyEditController {
                     purchasePriceField.getText().strip()
             );
         } catch (BadRequestException exception) {
-            showError(exception.getMessage());
+            showError(UIComponentConfigurator.errorText(exception, resources));
             return;
         } catch (DataAccessException exception) {
             showError("Could not save the supply. Please try again.");
@@ -84,7 +88,7 @@ public class SupplyEditController {
     private void showError(String message) {
         Alert alert = UIComponentConfigurator.createAlert(Alert.AlertType.ERROR);
         alert.setTitle("Perfume Store");
-        alert.setHeaderText("Cannot save supply");
+        alert.setHeaderText(resources.getString("supply.cannotSave"));
         alert.setContentText(message);
         alert.showAndWait();
     }

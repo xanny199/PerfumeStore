@@ -1,5 +1,6 @@
 package sk.upjs.perfumestore.controller;
 
+import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
@@ -11,8 +12,16 @@ import sk.upjs.perfumestore.user.UserAccount;
 import sk.upjs.perfumestore.user.UserAccountService;
 
 import java.io.IOException;
+import java.util.Locale;
+import java.util.ResourceBundle;
 
 public class LoginController {
+
+    @FXML
+    private ResourceBundle resources;
+
+    @FXML
+    private ComboBox<Locale> languageComboBox;
 
     @FXML
     private Hyperlink createAccountHyperLink;
@@ -39,7 +48,24 @@ public class LoginController {
 
     @FXML
     public void initialize() {
+        languageComboBox.setItems(FXCollections.observableArrayList(Locale.ENGLISH, Locale.of("sk")));
+        UIComponentConfigurator.setupCombox(languageComboBox, locale -> locale.getLanguage().toUpperCase());
+        languageComboBox.setValue(sceneManager.getLocale());
+
+        languageComboBox.valueProperty().addListener((obs, oldValue, newValue) -> {
+            if (newValue == null || newValue.equals(oldValue)) {
+                return;
+            }
+            sceneManager.setLocale(newValue);
+            try {
+                Stage stage = (Stage) languageComboBox.getScene().getWindow();
+                sceneManager.showLogin(stage);
+            } catch (IOException e) {
+                throw new IllegalStateException("Failed to reload login screen", e);
+            }
+        });
         loginPasswordTextField.textProperty().bindBidirectional(loginPasswordVisibleField.textProperty());
+
     }
     public LoginController(UserAccountService userAccountService, SceneManager sceneManager) {
         this.userAccountService = userAccountService;
@@ -58,7 +84,7 @@ public class LoginController {
         var loginPassword = loginPasswordTextField.getText();
 
         if (loginEmail.isBlank() ||  loginPassword.isBlank()) {
-            showAlert(Alert.AlertType.ERROR, "Error", "Please fill all the fields");
+            showAlert(Alert.AlertType.ERROR, resources.getString("common.error"), resources.getString("login.fillAll"));
             return;
         }
 
@@ -69,7 +95,7 @@ public class LoginController {
             sceneManager.showMainLayout(stage, user);
 
         } catch (BadRequestException e) {
-            showAlert(Alert.AlertType.ERROR, "Error", "Invaild email or password");
+            showAlert(Alert.AlertType.ERROR, resources.getString("common.error"), resources.getString("login.invalid"));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -79,7 +105,7 @@ public class LoginController {
     void togglePasswordAction(ActionEvent event) {
         visible = !visible;
         setPasswordFieldVisible(loginPasswordTextField,loginPasswordVisibleField,visible);
-        togglePasswordButton.setText(visible ? "Hide Pass" : "Show Pass");
+        togglePasswordButton.setText(resources.getString(visible ? "login.hidePassButton" : "login.showPassButton"));
     }
 
     private void setPasswordFieldVisible(PasswordField hidden,TextField visible,boolean show) {

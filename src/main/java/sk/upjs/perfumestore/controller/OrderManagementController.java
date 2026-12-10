@@ -19,8 +19,13 @@ import sk.upjs.perfumestore.user.UserAccountService;
 import java.math.BigDecimal;
 import java.sql.Timestamp;
 import java.util.stream.Stream;
+import java.util.ResourceBundle;
+import java.text.MessageFormat;
 
 public class OrderManagementController {
+
+    @FXML
+    private ResourceBundle resources;
 
     @FXML
     private TextField orderSearchField;
@@ -112,14 +117,14 @@ public class OrderManagementController {
             statusFilterComboBox.getItems().add(orderStatus);
         }
 
-        UIComponentConfigurator.setupCombox(statusFilterComboBox, SaleTransaction.OrderStatus::name);
+        UIComponentConfigurator.setupCombox(statusFilterComboBox, status -> resources.getString("status." + status.name()));
         setupFilterListeners();
 
         newStatusComboBox.getItems().addAll(
                 SaleTransaction.OrderStatus.COMPLETED,
                 SaleTransaction.OrderStatus.CANCELLED
         );
-        UIComponentConfigurator.setupCombox(newStatusComboBox, SaleTransaction.OrderStatus::name);
+        UIComponentConfigurator.setupCombox(newStatusComboBox, status -> resources.getString("status." + status.name()));
     }
 
     @FXML
@@ -132,7 +137,7 @@ public class OrderManagementController {
         selectedOrder = null;
         ordersTable.getSelectionModel().clearSelection();
 
-        selectedOrderLabel.setText("Select an order to manage");
+        selectedOrderLabel.setText(resources.getString("orderManagement.selectOrder"));
         newStatusComboBox.setValue(null);
         newStatusComboBox.setDisable(true);
         updateStatusButton.setDisable(true);
@@ -155,6 +160,7 @@ public class OrderManagementController {
         statusColumn.setCellValueFactory(data ->
             new ReadOnlyObjectWrapper<>(data.getValue().status())
         );
+        UIComponentConfigurator.setupEnumColumn(statusColumn, resources, "status.");
 
         setupActionColumn();
 
@@ -205,7 +211,7 @@ public class OrderManagementController {
 
         if (selectedOrder == null) {return;}
 
-        selectedOrderLabel.setText("Selected Order ID: " + selectedOrder.id());
+        selectedOrderLabel.setText(MessageFormat.format(resources.getString("orderManagement.selectedOrderId"), String.valueOf(selectedOrder.id())));
         newStatusComboBox.setValue(null);
 
         if (selectedOrder.status().equals(SaleTransaction.OrderStatus.PENDING)) {
@@ -234,16 +240,16 @@ public class OrderManagementController {
         if (isChanged) {
             resetSelectedOrder();
             loadOrders();
-            showAlert("Success", "Order Status has been changed!");
+            showAlert(resources.getString("common.success"), resources.getString("orderManagement.statusChanged"));
         }  else {
-            showAlert("Error", "Order Status was not changed");
+            showAlert(resources.getString("common.error"), resources.getString("orderManagement.statusNotChanged"));
         }
     }
 
     private void setupActionColumn() {
         actionColumn.setCellFactory(column -> new TableCell<>() {
 
-            private final Button detailsButton = new Button("Details");
+            private final Button detailsButton = new Button(resources.getString("common.details"));
 
             @Override
             protected void updateItem(Void item, boolean empty) {

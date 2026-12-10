@@ -1,13 +1,20 @@
 package sk.upjs.perfumestore.cart;
 
+import sk.upjs.perfumestore.exception.NotFoundException;
+import sk.upjs.perfumestore.product.Product;
+import sk.upjs.perfumestore.product.ProductDAO;
+
 import java.util.Optional;
+import sk.upjs.perfumestore.exception.LocalizedException;
 
 public class CartService {
 
     private final CartDAO cartDAO;
+    private final ProductDAO productDAO;
 
-    public CartService(CartDAO cartDAO) {
+    public CartService(CartDAO cartDAO, ProductDAO productDAO) {
         this.cartDAO = cartDAO;
+        this.productDAO = productDAO;
     }
 
     public Optional<Cart> findByUserId(Long userId) {
@@ -44,6 +51,20 @@ public class CartService {
         }
 
         Cart cart = getOrCreateCart(userId);
+
+        int alreadyInCart = cart.items().stream()
+                        .filter(item -> item.productId().equals(productId))
+                                .mapToInt(CartItem::quantity).sum();
+
+        Product product = productDAO.findById(productId).orElseThrow(()->new NotFoundException("Product not found"));
+        if(alreadyInCart + quantity > product.currentStock()) {
+            if (alreadyInCart > 0) {
+                throw new LocalizedException("error.stockLimitInCart",
+                        product.currentStock(), product.name(), product.volumeML(), alreadyInCart);
+            }
+            throw new LocalizedException("error.stockLimit",
+                    product.currentStock(), product.name(), product.volumeML());
+        }
         cartDAO.addItem(cart.id(), productId, quantity);
     }
 

@@ -14,8 +14,13 @@ import sk.upjs.perfumestore.product.productImage.ProductImageService;
 import sk.upjs.perfumestore.user.UserAccount;
 
 import java.net.URL;
+import java.util.ResourceBundle;
+import java.text.MessageFormat;
 
 public class ProductCardController {
+
+    @FXML
+    private ResourceBundle resources;
 
     @FXML
     private Spinner<Integer> quantitySpinner;
@@ -90,13 +95,13 @@ public class ProductCardController {
         productNameLabel.setText(product.name());
         brandLabel.setText(product.brand());
         volumeLabel.setText(product.volumeML() + " ml");
-        audienceLabel.setText(product.targetAudience() == null ? "" : product.targetAudience().name());
+        audienceLabel.setText(product.targetAudience() == null ? "" : resources.getString("audience." + product.targetAudience().name()));
         priceLabel.setText(product.price() + " €");
 
-        releaseYearLabel.setText("Release Year: "+ product.releaseYear());
+        releaseYearLabel.setText(MessageFormat.format(resources.getString("card.releaseYear"), String.valueOf(product.releaseYear())));
 
         descriptionLabel.setText(
-                product.description() == null || product.description().isBlank() ? "No description available." : product.description()
+                product.description() == null || product.description().isBlank() ? resources.getString("card.noDescription") : product.description()
         );
 
         productImageService.getProductImageByProductId(product.id())
@@ -120,7 +125,7 @@ public class ProductCardController {
     void detailsButtonOnAction(ActionEvent event) {
         boolean show = !detailsBox.isVisible();
         detailsBox.setVisible(show);
-        detailsButton.setText(show ? "Hide Details" : "Show Details");
+        detailsButton.setText(resources.getString(show ? "card.hideDetails" : "card.showDetails"));
     }
 
     @FXML
@@ -133,14 +138,14 @@ public class ProductCardController {
         try {
             cartService.addToCart(currentUserAccount.id(), product.id(), quantity);
         } catch (IllegalArgumentException e) {
-            showAlert(Alert.AlertType.ERROR, "Could not add to cart", e.getMessage());
+            showAlert(Alert.AlertType.ERROR, resources.getString("card.addFailedHeader"), UIComponentConfigurator.errorText(e, resources));
             return;
         } catch (DataAccessException e) {
-            showAlert(Alert.AlertType.ERROR, "Could not add to cart", "The cart could not be saved. Please try again.");
+            showAlert(Alert.AlertType.ERROR, resources.getString("card.addFailedHeader"), resources.getString("card.addFailed"));
             return;
         }
         quantitySpinner.getValueFactory().setValue(1);
-        showAlert(Alert.AlertType.INFORMATION, "Added to cart", "Added " + quantity + " " + product.name() + " to your cart");
+        showAlert(Alert.AlertType.INFORMATION, resources.getString("card.addedHeader"), MessageFormat.format(resources.getString("card.added"), String.valueOf(quantity), product.name()));
     }
 
     private void showAlert(Alert.AlertType type, String header, String message) {

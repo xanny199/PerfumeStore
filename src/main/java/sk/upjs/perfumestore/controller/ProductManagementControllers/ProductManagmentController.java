@@ -15,8 +15,12 @@ import sk.upjs.perfumestore.product.ProductService;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.ResourceBundle;
 
 public class ProductManagmentController {
+
+    @FXML
+    private ResourceBundle resources;
 
     @FXML
     private TextField productSearchField;
@@ -96,6 +100,7 @@ public class ProductManagmentController {
 
         categoryColumn.setCellValueFactory(data->
                 new ReadOnlyObjectWrapper<>(data.getValue().categoryType()));
+        UIComponentConfigurator.setupEnumColumn(categoryColumn, resources, "category.");
 
         priceColumn.setCellValueFactory(data->
                 new ReadOnlyObjectWrapper<>(data.getValue().price()));
@@ -128,6 +133,9 @@ public class ProductManagmentController {
                     return;
                 }
                 try{
+                    if(!priceField.getText().trim().matches("\\d+(\\.\\d+)?")){
+                        throw new NumberFormatException("Price must be a number");
+                    }
                     BigDecimal newPrice = new BigDecimal(priceField.getText().trim().replace(",", "."));
                     if(newPrice.compareTo(product.price()) == 0){
                         return;
@@ -135,11 +143,11 @@ public class ProductManagmentController {
                     productService.changePrice(product.id(), newPrice);
                     loadProducts();
                 }catch(NumberFormatException e){
-                    showAlert(Alert.AlertType.ERROR,"Invalid price format",e.getMessage());
                     priceField.setText(product.price().toString());
+                    showAlert(Alert.AlertType.ERROR, resources.getString("productManagement.invalidPriceFormat"), resources.getString("error.priceFormat"));
                 }catch (IllegalArgumentException e){
-                    showAlert(Alert.AlertType.ERROR,"Invalid price",e.getMessage());
                     priceField.setText(product.price().toString());
+                    showAlert(Alert.AlertType.ERROR, resources.getString("productManagement.invalidPrice"), UIComponentConfigurator.errorText(e, resources));
                 }
             }
 
@@ -174,10 +182,10 @@ public class ProductManagmentController {
                 }
                 removeButton.getStyleClass().removeAll("danger-button", "primary-button");
                  if(product.isAvailable()){
-                     removeButton.setText("Desctivate");
+                     removeButton.setText(resources.getString("common.deactivate"));
                      removeButton.getStyleClass().add("danger-button");
                  }else{
-                     removeButton.setText("Activate");
+                     removeButton.setText(resources.getString("common.activate"));
                      removeButton.getStyleClass().add("primary-button");
                  }
                  setGraphic(removeButton);

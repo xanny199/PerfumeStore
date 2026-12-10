@@ -10,14 +10,16 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
+<?import javafx.scene.control.ComboBox?>
 <BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="700.0" prefWidth="1100.0" stylesheets="@../../css/style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sk.upjs.perfumestore.controller.MainLayoutController">
    <top>
       <HBox prefHeight="70.0" spacing="15.0" styleClass="app-header" BorderPane.alignment="CENTER_LEFT">
          <children>
             <Label styleClass="brand-title" text="Perfume Store" />
             <Region maxWidth="1.7976931348623157E308" prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
-            <Button fx:id="profileButton" mnemonicParsing="false" onAction="#profileButtonOnAction" prefHeight="40.0" styleClass="secondary-button" text="Profile" />
-            <Button fx:id="logoutButton" mnemonicParsing="false" onAction="#logoutButtonOnAction" prefHeight="40.0" styleClass="secondary-button" text="Logout" />
+            <ComboBox fx:id="languageComboBox" prefWidth="70.0" styleClass="filter-combo" />
+            <Button fx:id="profileButton" mnemonicParsing="false" onAction="#profileButtonOnAction" prefHeight="40.0" styleClass="secondary-button" text="%mainLayout.accountButton" />
+            <Button fx:id="logoutButton" mnemonicParsing="false" onAction="#logoutButtonOnAction" prefHeight="40.0" styleClass="secondary-button" text="%mainLayout.logOutButton" />
          </children>
          <padding>
             <Insets bottom="15.0" left="25.0" right="25.0" top="15.0" />
@@ -29,15 +31,15 @@
          <content>
             <VBox spacing="10.0" styleClass="app-sidebar">
                <children>
-                  <Button fx:id="productsButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#productsButtonOnAction" prefHeight="42.0" styleClass="nav-button" text="Products" />
-                  <Button fx:id="cartButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#cartButtonOnAction" prefHeight="42.0" styleClass="nav-button" text="Cart" />
-                  <Button fx:id="myOrdersButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#myOrdersButtonOnAction" prefHeight="42.0" styleClass="nav-button" text="My Orders" />
-                  <Button fx:id="cashRegisterButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#cashRegisterButtonOnAction" prefHeight="42.0" styleClass="nav-button" text="Cash Register" />
-                  <Button fx:id="manageProductsButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#manageProductsButtonOnAction" prefHeight="42.0" styleClass="nav-button" text="Manage Products" />
-                  <Button fx:id="manageEmployersButton" mnemonicParsing="false" onAction="#manageEmployersButtonOnAction" styleClass="nav-button" text="Manage Employers" />
-                  <Button fx:id="stockButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#stockButtonOnAction" prefHeight="42.0" styleClass="nav-button" text="Stock" />
-                  <Button fx:id="ordersButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#ordersButtonOnAction" prefHeight="42.0" styleClass="nav-button" text="Order Managment" />
-                  <Button fx:id="statisticsButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#statisticsButtonOnAction" prefHeight="42.0" styleClass="nav-button" text="Statistics" />
+                  <Button fx:id="productsButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#productsButtonOnAction" prefHeight="42.0" styleClass="nav-button" text="%mainLayout.products" />
+                  <Button fx:id="cartButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#cartButtonOnAction" prefHeight="42.0" styleClass="nav-button" text="%mainLayout.cart" />
+                  <Button fx:id="myOrdersButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#myOrdersButtonOnAction" prefHeight="42.0" styleClass="nav-button" text="%mainLayout.myOrders" />
+                  <Button fx:id="cashRegisterButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#cashRegisterButtonOnAction" prefHeight="42.0" styleClass="nav-button" text="%mainLayout.cashRegister" />
+                  <Button fx:id="manageProductsButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#manageProductsButtonOnAction" prefHeight="42.0" styleClass="nav-button" text="%mainLayout.manageProduct" />
+                  <Button fx:id="manageEmployersButton" mnemonicParsing="false" onAction="#manageEmployersButtonOnAction" styleClass="nav-button" text="%mainLayout.manageEmployee" />
+                  <Button fx:id="stockButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#stockButtonOnAction" prefHeight="42.0" styleClass="nav-button" text="%mainLayout.stock" />
+                  <Button fx:id="ordersButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#ordersButtonOnAction" prefHeight="42.0" styleClass="nav-button" text="%mainLayout.orderManagement" />
+                  <Button fx:id="statisticsButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#statisticsButtonOnAction" prefHeight="42.0" styleClass="nav-button" text="%mainLayout.statistics" />
                </children>
                <padding>
                   <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
@@ -51,7 +53,7 @@
          <content>
             <StackPane fx:id="contentPane" alignment="TOP_LEFT" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minWidth="0.0" styleClass="content-area">
                <children>
-                  <Label text="Welcome to PerfumeStore" />
+                  <Label text="%mainLayout.welcome" />
                </children>
                <padding>
                   <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />

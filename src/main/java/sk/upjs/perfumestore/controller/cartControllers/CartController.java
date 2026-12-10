@@ -21,8 +21,12 @@ import sk.upjs.perfumestore.user.UserAccount;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.ResourceBundle;
 
 public class CartController {
+
+    @FXML
+    private ResourceBundle resources;
 
     @FXML
     private VBox cartItemsContainer;
@@ -86,7 +90,7 @@ public class CartController {
             sceneManager.showAddAddressDialog(currentUser.id());
             loadAddresses();
         }catch (IOException e){
-            showAlert(Alert.AlertType.ERROR,"Error","Failed to open Add Address dialog.");
+            showAlert(Alert.AlertType.ERROR, resources.getString("common.error"), resources.getString("common.addAddressFailed"));
         }
     }
 
@@ -94,15 +98,15 @@ public class CartController {
     void placeOrderButtonOnAction(){
         DeliveryAddress deliveryAddress = deliveryAddressComboBox.getValue();
         if (deliveryAddress == null){
-            showAlert(Alert.AlertType.WARNING,"No address","Please select a delivery address");
+            showAlert(Alert.AlertType.WARNING, resources.getString("cart.noAddressHeader"), resources.getString("cart.noAddress"));
             return;
         }
         try{
             saleTransactionService.placeOnlineOrder(currentUser.id(),deliveryAddress.id());
             loadCartItems();
-            showAlert(Alert.AlertType.INFORMATION,"Success","Your order has been placed successfully");
+            showAlert(Alert.AlertType.INFORMATION, resources.getString("common.success"), resources.getString("cart.orderPlaced"));
         }catch (IllegalArgumentException | IllegalStateException | NotFoundException e){
-            showAlert(Alert.AlertType.ERROR,"Error",e.getMessage());
+            showAlert(Alert.AlertType.ERROR, resources.getString("common.error"), UIComponentConfigurator.errorText(e, resources));
         }
     }
 
@@ -110,8 +114,8 @@ public class CartController {
     void clearCartButtonOnAction(){
         Alert confirm = UIComponentConfigurator.createAlert(Alert.AlertType.CONFIRMATION);
         confirm.setTitle("PerfumeStore");
-        confirm.setHeaderText("Clear cart");
-        confirm.setContentText("Remove all products from your cart?");
+        confirm.setHeaderText(resources.getString("cart.clear"));
+        confirm.setContentText(resources.getString("cart.clearConfirmText"));
 
         if (confirm.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK){
             cartService.clearCart(currentUser.id());
@@ -125,7 +129,7 @@ public class CartController {
         List<CartItem> items = cartService.findByUserId(currentUser.id()).map(Cart::items).orElse(List.of());
 
         if(items.isEmpty()){
-            cartItemsContainer.getChildren().add(new Label("Your cart is empty"));
+            cartItemsContainer.getChildren().add(new Label(resources.getString("cart.empty")));
             totalLabel.setText("0.00 €");
             placeOrderButton.setDisable(true);
             clearCartButton.setDisable(true);

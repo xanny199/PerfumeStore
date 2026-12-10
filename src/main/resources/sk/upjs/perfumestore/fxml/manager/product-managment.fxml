@@ -11,22 +11,22 @@
 
 <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="552.0" prefWidth="770.0" spacing="18.0" styleClass="management-page, management-actions" stylesheets="@../../css/style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sk.upjs.perfumestore.controller.ProductManagementControllers.ProductManagmentController">
     <children>
-        <Label styleClass="page-title" text="Product Management" />
+        <Label styleClass="page-title" text="%productManagement.title" />
         <HBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" minWidth="0.0" spacing="10.0">
             <children>
-                <TextField fx:id="productSearchField" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="40.0" promptText="Search by name or brand..." styleClass="input-field" HBox.hgrow="ALWAYS" />
-                <Button fx:id="addProductButton" minWidth="-Infinity" mnemonicParsing="false" onAction="#addProductAction" prefHeight="40.0" styleClass="primary-button" text="+ Add Product" />
+                <TextField fx:id="productSearchField" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="40.0" promptText="%productManagement.search" styleClass="input-field" HBox.hgrow="ALWAYS" />
+                <Button fx:id="addProductButton" minWidth="-Infinity" mnemonicParsing="false" onAction="#addProductAction" prefHeight="40.0" styleClass="primary-button" text="%productManagement.addProduct" />
             </children>
         </HBox>
         <TableView fx:id="productsTable" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="350.0" styleClass="data-table, left-cells, compact-table, table-scroll" VBox.vgrow="ALWAYS">
             <columns>
-                <TableColumn fx:id="productNameColumn" prefWidth="75.0" text="Product" />
-                <TableColumn fx:id="volumeColumn" prefWidth="75.0" text="Volume" />
-                <TableColumn fx:id="brandColumn" prefWidth="75.0" text="Brand" />
-                <TableColumn fx:id="categoryColumn" prefWidth="75.0" text="Category" />
-                <TableColumn fx:id="priceColumn" prefWidth="75.0" text="Price" />
-                <TableColumn fx:id="stockColumn" prefWidth="75.0" text="Stock" />
-                <TableColumn fx:id="actionColumn" prefWidth="75.0" text="Action" />
+                <TableColumn fx:id="productNameColumn" prefWidth="75.0" text="%common.product" />
+                <TableColumn fx:id="volumeColumn" prefWidth="75.0" text="%common.volume" />
+                <TableColumn fx:id="brandColumn" prefWidth="75.0" text="%common.brand" />
+                <TableColumn fx:id="categoryColumn" prefWidth="75.0" text="%productEdit.category" />
+                <TableColumn fx:id="priceColumn" prefWidth="75.0" text="%common.price" />
+                <TableColumn fx:id="stockColumn" prefWidth="75.0" text="%productManagement.stock" />
+                <TableColumn fx:id="actionColumn" prefWidth="75.0" text="%common.action" />
             </columns>
             <columnResizePolicy>
                 <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />

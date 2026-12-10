@@ -19,8 +19,12 @@ import java.math.BigDecimal;
 import java.sql.Timestamp;
 import java.util.Comparator;
 import java.util.stream.Stream;
+import java.util.ResourceBundle;
 
 public class SalesHistoryController {
+
+    @FXML
+    private ResourceBundle resources;
 
     @FXML
     private TextField saleSearchField;
@@ -93,11 +97,11 @@ public class SalesHistoryController {
 
     private void initializeTextFieldAndCombox() {
         dateFilterComboBox.setItems(FXCollections.observableArrayList(
-                "Newest First",
-                "Oldest First"
+                "sort.newest",
+                "sort.oldest"
         ));
 
-        UIComponentConfigurator.setupCombox(dateFilterComboBox, date -> date);
+        UIComponentConfigurator.setupCombox(dateFilterComboBox, key -> resources.getString(key));
         setupFiltersListeners();
     }
 
@@ -140,12 +144,12 @@ public class SalesHistoryController {
 
         if (selectedOption != null) {
             switch (selectedOption) {
-                case "Newest First":
+                case "sort.newest":
                     stream = stream.sorted(
                             Comparator.comparing(SaleTransaction::createdAt).reversed()
                     );
                     break;
-                case "Oldest First":
+                case "sort.oldest":
                     stream = stream.sorted(
                             Comparator.comparing(SaleTransaction::createdAt)
                     );
@@ -167,7 +171,7 @@ public class SalesHistoryController {
 
     private void setupDetailsColumn() {
         detailsColumn.setCellFactory(column -> new TableCell<>() {
-            private final Button detailsButton = new Button("Details");
+            private final Button detailsButton = new Button(resources.getString("common.details"));
 
             @Override
             protected void updateItem(Void item, boolean empty) {

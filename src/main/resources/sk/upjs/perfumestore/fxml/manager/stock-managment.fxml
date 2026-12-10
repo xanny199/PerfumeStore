@@ -11,20 +11,20 @@
 
 <VBox maxWidth="1.7976931348623157E308" minWidth="0.0" prefWidth="750.0" spacing="18.0" styleClass="management-page, management-actions" stylesheets="@../../css/style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sk.upjs.perfumestore.controller.StockManagementControllers.StockManagementController">
     <children>
-        <Label styleClass="page-title" text="Stock Management" />
+        <Label styleClass="page-title" text="%stock.title" />
         <HBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" minWidth="0.0" spacing="10.0">
             <children>
-                <TextField fx:id="productSearchField" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="40.0" promptText="Search product..." styleClass="input-field" HBox.hgrow="ALWAYS" />
-                <Button fx:id="addSupplyButton" minHeight="-Infinity" mnemonicParsing="false" onAction="#addSupplyButtonOnAction" prefHeight="40.0" styleClass="primary-button" text="+ Add New Supply" />
+                <TextField fx:id="productSearchField" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="40.0" promptText="%stock.search" styleClass="input-field" HBox.hgrow="ALWAYS" />
+                <Button fx:id="addSupplyButton" minHeight="-Infinity" mnemonicParsing="false" onAction="#addSupplyButtonOnAction" prefHeight="40.0" styleClass="primary-button" text="%stock.addSupply" />
             </children>
         </HBox>
         <TableView fx:id="stockTable" maxWidth="1.7976931348623157E308" minWidth="0.0" onMouseClicked="#stockTableOnMouseClicked" styleClass="data-table, left-cells, compact-table, table-scroll" VBox.vgrow="NEVER">
             <columns>
-                <TableColumn fx:id="productColumn" prefWidth="75.0" text="Product" />
-                <TableColumn fx:id="volumeColumn" prefWidth="75.0" text="Volume" />
-                <TableColumn fx:id="brandColumn" prefWidth="75.0" text="Brand" />
-                <TableColumn fx:id="currentStockColumn" prefWidth="75.0" text="Current Stock" />
-                <TableColumn fx:id="statusColumn" prefWidth="75.0" text="Status" />
+                <TableColumn fx:id="productColumn" prefWidth="75.0" text="%common.product" />
+                <TableColumn fx:id="volumeColumn" prefWidth="75.0" text="%common.volume" />
+                <TableColumn fx:id="brandColumn" prefWidth="75.0" text="%common.brand" />
+                <TableColumn fx:id="currentStockColumn" prefWidth="75.0" text="%stock.currentStock" />
+                <TableColumn fx:id="statusColumn" prefWidth="75.0" text="%common.status" />
             </columns>
             <columnResizePolicy>
                 <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />

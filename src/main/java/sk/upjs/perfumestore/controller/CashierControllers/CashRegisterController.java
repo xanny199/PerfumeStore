@@ -17,8 +17,12 @@ import java.math.BigDecimal;
 import java.util.HashMap;
 import java.util.IllegalFormatException;
 import java.util.Map;
+import java.util.ResourceBundle;
 
 public class CashRegisterController  {
+
+    @FXML
+    private ResourceBundle resources;
 
     @FXML
     private TableColumn<Product, BigDecimal> itemTotalColumn;
@@ -157,7 +161,7 @@ public class CashRegisterController  {
     @FXML
     void completeSaleButtonOnAction(ActionEvent event) {
         if (saleProducts.isEmpty()) {
-            showAlert("Error", "No products selected");
+            showAlert(resources.getString("common.error"), resources.getString("cashRegister.noProducts"));
             return;
         }
 
@@ -168,9 +172,9 @@ public class CashRegisterController  {
             productComboBox.setValue(null);
             updateTotalAmount();
 
-            showAlert("Success", "Sale completed successfully!");
+            showAlert(resources.getString("common.success"), resources.getString("cashRegister.saleCompleted"));
         } catch (Exception e) {
-            showAlert("Error", e.getMessage());
+            showAlert(resources.getString("common.error"), UIComponentConfigurator.errorText(e, resources));
         }
     }
 
@@ -206,7 +210,7 @@ public class CashRegisterController  {
     private void setupActionColumn(TableColumn<Product, Void> column) {
         column.setCellFactory(col -> new TableCell<>() {
 
-            private final Button removeButton = new Button("Remove");
+            private final Button removeButton = new Button(resources.getString("common.remove"));
             @Override
             protected void updateItem(Void item, boolean empty) {
                 super.updateItem(item, empty);
@@ -237,7 +241,7 @@ public class CashRegisterController  {
         try {
             int quantity = Integer.parseInt(quantityField.getText().trim());
             if (quantity <= 0) {
-                showAlert("Error", "Please enter a quantity greater than 0");
+                showAlert(resources.getString("common.error"), resources.getString("cashRegister.quantityPositive"));
                 quantityField.setText(String.valueOf(quantities.get(product.id())));
                 return;
             }
@@ -250,7 +254,7 @@ public class CashRegisterController  {
             saleItemsTable.refresh();
             updateTotalAmount();
         } catch (NumberFormatException | IllegalFormatException e) {
-            showAlert("Error", "Please enter the product quantity");
+            showAlert(resources.getString("common.error"), resources.getString("cashRegister.enterQuantity"));
         }
     }
 

@@ -11,20 +11,20 @@
 
 <VBox maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="0.0" prefWidth="750.0" spacing="18.0" styleClass="management-page, management-actions" stylesheets="@../../css/style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sk.upjs.perfumestore.controller.EmployeeManagementControllers.EmployeeManagementController">
     <children>
-        <Label styleClass="page-title" text="Employee Management" />
+        <Label styleClass="page-title" text="%employees.title" />
         <HBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" minWidth="0.0" spacing="10.0">
             <children>
-                <TextField fx:id="employeeSearchField" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="40.0" promptText="Search employee..." styleClass="input-field" HBox.hgrow="ALWAYS" />
-                <Button fx:id="addCashierButton" minHeight="-Infinity" mnemonicParsing="false" onAction="#addCashierButtonOnAction" prefHeight="40.0" styleClass="primary-button" text="+ Add Cashier" />
+                <TextField fx:id="employeeSearchField" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="40.0" promptText="%employees.search" styleClass="input-field" HBox.hgrow="ALWAYS" />
+                <Button fx:id="addCashierButton" minHeight="-Infinity" mnemonicParsing="false" onAction="#addCashierButtonOnAction" prefHeight="40.0" styleClass="primary-button" text="%employees.addCashier" />
             </children>
         </HBox>
         <TableView fx:id="employeesTable" maxWidth="1.7976931348623157E308" minWidth="0.0" styleClass="data-table, left-cells, compact-table, table-scroll" VBox.vgrow="NEVER">
             <columns>
-                <TableColumn fx:id="nameColumn" prefWidth="75.0" text="Name" />
-                <TableColumn fx:id="emailColumn" prefWidth="75.0" text="Email" />
-                <TableColumn fx:id="phoneColumn" prefWidth="75.0" text="Phone" />
-                <TableColumn fx:id="statusColumn" prefWidth="75.0" text="Status" />
-                <TableColumn fx:id="actionColumn" prefWidth="75.0" text="Action" />
+                <TableColumn fx:id="nameColumn" prefWidth="75.0" text="%employees.name" />
+                <TableColumn fx:id="emailColumn" prefWidth="75.0" text="%common.email" />
+                <TableColumn fx:id="phoneColumn" prefWidth="75.0" text="%common.phone" />
+                <TableColumn fx:id="statusColumn" prefWidth="75.0" text="%common.status" />
+                <TableColumn fx:id="actionColumn" prefWidth="75.0" text="%common.action" />
             </columns>
             <columnResizePolicy>
                 <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />

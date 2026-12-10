@@ -16,7 +16,7 @@
 
 <VBox maxWidth="1.7976931348623157E308" minWidth="0.0" prefWidth="600.0" spacing="16.0" styleClass="form-dialog, dense-fields" stylesheets="@../../css/style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sk.upjs.perfumestore.controller.EmployeeManagementControllers.EmployeeEditController">
     <children>
-        <Label styleClass="page-title" text="Add Cashier" />
+        <Label styleClass="page-title" text="%employeeEdit.title" />
         <GridPane hgap="15.0" maxWidth="1.7976931348623157E308" minWidth="0.0" vgap="8.0">
             <columnConstraints>
                 <ColumnConstraints hgrow="ALWAYS" percentWidth="50.0" />
@@ -29,22 +29,22 @@
                 <RowConstraints vgrow="SOMETIMES" />
             </rowConstraints>
             <children>
-                <Label text="First Name" />
-                <Label text="Last Name" GridPane.columnIndex="1" />
-                <Label text="Email" GridPane.rowIndex="2" />
-                <Label text="Phone Number" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                <TextField fx:id="firstNameField" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="40.0" promptText="First Name" styleClass="input-field" GridPane.rowIndex="1" />
-                <TextField fx:id="lastNameField" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="40.0" promptText="Last Name" styleClass="input-field" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                <TextField fx:id="emailField" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="40.0" promptText="Email         " styleClass="input-field" GridPane.rowIndex="3" />
-                <TextField fx:id="phoneField" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="40.0" promptText="Phone         " styleClass="input-field" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                <Label text="%employeeEdit.firstName" />
+                <Label text="%employeeEdit.lastName" GridPane.columnIndex="1" />
+                <Label text="%common.email" GridPane.rowIndex="2" />
+                <Label text="%employeeEdit.phone" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                <TextField fx:id="firstNameField" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="40.0" promptText="%employeeEdit.firstName" styleClass="input-field" GridPane.rowIndex="1" />
+                <TextField fx:id="lastNameField" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="40.0" promptText="%employeeEdit.lastName" styleClass="input-field" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                <TextField fx:id="emailField" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="40.0" promptText="%common.email" styleClass="input-field" GridPane.rowIndex="3" />
+                <TextField fx:id="phoneField" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="40.0" promptText="%common.phone" styleClass="input-field" GridPane.columnIndex="1" GridPane.rowIndex="3" />
             </children>
         </GridPane>
         <Separator prefWidth="200.0" styleClass="form-separator" />
         <HBox alignment="CENTER_LEFT">
             <children>
-                <Label styleClass="section-title" text="Account Password" />
+                <Label styleClass="section-title" text="%employeeEdit.accountPassword" />
                 <Region HBox.hgrow="ALWAYS" />
-                <Button fx:id="showPassButton" mnemonicParsing="false" onAction="#showPassButtonOnAction" styleClass="primary-button" text="Show pass" />
+                <Button fx:id="showPassButton" mnemonicParsing="false" onAction="#showPassButtonOnAction" styleClass="primary-button" text="%common.showPass" />
             </children>
         </HBox>
         <GridPane hgap="15.0" maxWidth="1.7976931348623157E308" minWidth="0.0" vgap="8.0">
@@ -57,26 +57,26 @@
                 <RowConstraints vgrow="SOMETIMES" />
             </rowConstraints>
             <children>
-                <Label text="Password" />
-                <Label text="Confirm Password" GridPane.columnIndex="1" />
+                <Label text="%employeeEdit.password" />
+                <Label text="%employeeEdit.confirmPassword" GridPane.columnIndex="1" />
                 <StackPane GridPane.rowIndex="1">
                     <children>
-                        <TextField fx:id="passwordVisibleField" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="40.0" styleClass="input-field" promptText="Password"/>
-                        <PasswordField fx:id="passwordField" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="40.0" promptText="Password" styleClass="input-field" />
+                        <TextField fx:id="passwordVisibleField" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="40.0" styleClass="input-field" promptText="%employeeEdit.password"/>
+                        <PasswordField fx:id="passwordField" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="40.0" promptText="%employeeEdit.password" styleClass="input-field" />
                     </children>
                 </StackPane>
                 <StackPane GridPane.columnIndex="1" GridPane.rowIndex="1">
                     <children>
-                        <TextField fx:id="confirmPasswordVisibleField" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="40.0" styleClass="input-field" promptText="Confirm"/>
-                        <PasswordField fx:id="confirmPasswordField" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="40.0" promptText="Confirm" styleClass="input-field" />
+                        <TextField fx:id="confirmPasswordVisibleField" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="40.0" styleClass="input-field" promptText="%employeeEdit.confirm"/>
+                        <PasswordField fx:id="confirmPasswordField" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="40.0" promptText="%employeeEdit.confirm" styleClass="input-field" />
                     </children>
                 </StackPane>
             </children>
         </GridPane>
         <HBox alignment="CENTER_RIGHT" maxWidth="1.7976931348623157E308" spacing="10.0">
             <children>
-                <Button mnemonicParsing="false" onAction="#cancelButtonOnAction" prefHeight="40.0" styleClass="secondary-button" text="Cancel" />
-                <Button mnemonicParsing="false" onAction="#createCashierButtonOnAction" prefHeight="40.0" styleClass="primary-button" text="Create Cashier" />
+                <Button mnemonicParsing="false" onAction="#cancelButtonOnAction" prefHeight="40.0" styleClass="secondary-button" text="%common.cancel" />
+                <Button mnemonicParsing="false" onAction="#createCashierButtonOnAction" prefHeight="40.0" styleClass="primary-button" text="%employeeEdit.create" />
             </children>
         </HBox>
     </children>

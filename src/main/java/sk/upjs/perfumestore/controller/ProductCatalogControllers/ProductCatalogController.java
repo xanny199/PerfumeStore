@@ -16,18 +16,21 @@ import java.io.IOException;
 import java.util.List;
 import java.util.Objects;
 import java.util.Comparator;
+import java.util.ResourceBundle;
 import java.util.stream.Stream;
 
 public class ProductCatalogController {
+    @FXML
+    private ResourceBundle resources;
 
     @FXML
-    private ComboBox<String> audienceComboBox;
+    private ComboBox<Product.TargetAudience> audienceComboBox;
 
     @FXML
     private ComboBox<String> brandComboBox;
 
     @FXML
-    private ComboBox<String> categoryComboBox;
+    private ComboBox<Product.CategoryType> categoryComboBox;
 
     @FXML
     private Label productCountLabel;
@@ -59,7 +62,7 @@ public class ProductCatalogController {
     private void initialize() {
         availableProducts = productService.getAllAvailableProducts();
 
-        productCountLabel.setText(availableProducts.size() + " products");
+        productCountLabel.setText(availableProducts.size() + " " +resources.getString("productsLabel"));
 
         initializeComboBoxes();
         setupFilterListeners();
@@ -100,13 +103,8 @@ public class ProductCatalogController {
     }
 
     private void initializeComboBoxes() {
-        for (Product.CategoryType category : Product.CategoryType.values()) {
-            categoryComboBox.getItems().add(category.name());
-        }
-
-        for (Product.TargetAudience audience : Product.TargetAudience.values()) {
-            audienceComboBox.getItems().add(audience.name());
-        }
+        categoryComboBox.setItems(FXCollections.observableArrayList(Product.CategoryType.values()));
+        audienceComboBox.setItems(FXCollections.observableArrayList(Product.TargetAudience.values()));
 
         brandComboBox.setItems(FXCollections.observableArrayList(
                 availableProducts.stream()
@@ -119,27 +117,27 @@ public class ProductCatalogController {
         );
 
         sortComboBox.setItems(FXCollections.observableArrayList(
-                "Name: A-Z",
-                "Name: Z-A",
-                "Price: Low to High",
-                "Price: High to Low"
+                "sort.nameAsc",
+                "sort.nameDesc",
+                "sort.priceAsc",
+                "sort.priceDesc"
         ));
 
-        UIComponentConfigurator.setupCombox(categoryComboBox, categoryType -> categoryType.replace("_", " "));
-        UIComponentConfigurator.setupCombox(audienceComboBox, audienceType -> audienceType);
+        UIComponentConfigurator.setupCombox(categoryComboBox, category -> resources.getString("category." + category.name()));
+        UIComponentConfigurator.setupCombox(audienceComboBox, audience -> resources.getString("audience." + audience.name()));
         UIComponentConfigurator.setupCombox(brandComboBox, brand -> brand);
-        UIComponentConfigurator.setupCombox(sortComboBox, sort -> sort);
+        UIComponentConfigurator.setupCombox(sortComboBox, key -> resources.getString(key));
     }
 
 
     private void applyFilters() {
         String search = searchField.getText().trim().toLowerCase();
 
-        String selectedCategory = categoryComboBox.getValue();
+        Product.CategoryType selectedCategory = categoryComboBox.getValue();
 
         String selectedBrand = brandComboBox.getValue();
 
-        String selectedAudience = audienceComboBox.getValue();
+        Product.TargetAudience selectedAudience = audienceComboBox.getValue();
 
         String selectedSort = sortComboBox.getValue();
 
@@ -152,10 +150,8 @@ public class ProductCatalogController {
             );
         }
 
-        if (selectedCategory != null && !selectedCategory.equals("Category")) {
-            stream = stream.filter(product ->
-                    product.categoryType().name().equals(selectedCategory)
-            );
+        if (selectedCategory != null) {
+            stream = stream.filter(product -> product.categoryType() == selectedCategory);
         }
 
         if (selectedBrand != null && !selectedBrand.equals("Brand")) {
@@ -164,31 +160,28 @@ public class ProductCatalogController {
             );
         }
 
-        if (selectedAudience != null && !selectedAudience.equals("Audience")) {
-            stream = stream.filter(product ->
-                    product.targetAudience() != null
-                            && product.targetAudience().name().equals(selectedAudience)
-            );
+        if (selectedAudience != null) {
+            stream = stream.filter(product -> product.targetAudience() == selectedAudience);
         }
 
-        if (selectedSort != null && !selectedSort.equals("Sort")) {
+        if (selectedSort != null) {
             switch (selectedSort) {
-                case "Name: A-Z" ->
+                case "sort.nameAsc" ->
                         stream = stream.sorted(
                                 Comparator.comparing(Product::name)
                         );
 
-                case "Name: Z-A" ->
+                case "sort.nameDesc" ->
                         stream = stream.sorted(
                                 Comparator.comparing(Product::name).reversed()
                         );
 
-                case "Price: Low to High" ->
+                case "sort.priceAsc" ->
                         stream = stream.sorted(
                                 Comparator.comparing(Product::price)
                         );
 
-                case "Price: High to Low" ->
+                case "sort.priceDesc" ->
                         stream = stream.sorted(
                                 Comparator.comparing(Product::price).reversed()
                         );
@@ -197,7 +190,7 @@ public class ProductCatalogController {
 
         List<Product> filteredProducts = stream.toList();
 
-        productCountLabel.setText(filteredProducts.size() + " products");
+        productCountLabel.setText(filteredProducts.size() + " " + resources.getString("productsLabel"));
         displayProducts(filteredProducts);
     }
 

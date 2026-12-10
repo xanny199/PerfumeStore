@@ -12,9 +12,9 @@
     <children>
         <HBox alignment="CENTER_LEFT">
             <children>
-                <Label styleClass="page-title" text="Shopping Cart" />
+                <Label styleClass="page-title" text="%cart.title" />
                 <Region HBox.hgrow="ALWAYS" />
-                <Button fx:id="clearCartButton" mnemonicParsing="false" onAction="#clearCartButtonOnAction" styleClass="danger-button" text="Clear Cart" />
+                <Button fx:id="clearCartButton" mnemonicParsing="false" onAction="#clearCartButtonOnAction" styleClass="danger-button" text="%cart.clear" />
             </children>
         </HBox>
         <VBox fx:id="cartItemsContainer" spacing="10.0" styleClass="checkout-section">
@@ -24,9 +24,9 @@
         </VBox>
         <VBox spacing="12.0" styleClass="checkout-section">
             <children>
-                <Label styleClass="section-title" text="Delivery Address" />
-                <ComboBox fx:id="deliveryAddressComboBox" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="50.0" promptText="Select address..." styleClass="filter-combo" />
-                <Button mnemonicParsing="false" onAction="#addAddressButtonOnAction" styleClass="app-link-button" text="+ Add Address" />
+                <Label styleClass="section-title" text="%cart.deliveryAddress" />
+                <ComboBox fx:id="deliveryAddressComboBox" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="50.0" promptText="%cart.selectAddress" styleClass="filter-combo" />
+                <Button mnemonicParsing="false" onAction="#addAddressButtonOnAction" styleClass="app-link-button" text="%cart.addAddress" />
             </children>
             <padding>
                 <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
@@ -36,12 +36,12 @@
             <children>
                 <HBox alignment="CENTER_LEFT">
                     <children>
-                        <Label styleClass="section-title" text="Total" />
+                        <Label styleClass="section-title" text="%common.total" />
                         <Region styleClass="section-title" HBox.hgrow="ALWAYS" />
                         <Label fx:id="totalLabel" styleClass="product-price" text="€89.00" />
                     </children>
                 </HBox>
-                <Button fx:id="placeOrderButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#placeOrderButtonOnAction" prefHeight="45.0" styleClass="primary-button" text="Place Order" />
+                <Button fx:id="placeOrderButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#placeOrderButtonOnAction" prefHeight="45.0" styleClass="primary-button" text="%cart.placeOrder" />
             </children>
             <padding>
                 <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />

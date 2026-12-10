@@ -31,9 +31,29 @@ import sk.upjs.perfumestore.user.UserAccount;
 import sk.upjs.perfumestore.user.UserAccountService;
 
 import java.io.IOException;
+import java.util.Locale;
+import java.util.ResourceBundle;
 import java.util.function.Consumer;
 
 public class SceneManager {
+
+    private Locale locale = detectSystemLocale();
+
+    private static Locale detectSystemLocale() {
+        return Locale.getDefault().getLanguage().equals("sk") ? Locale.of("sk") : Locale.ENGLISH;
+    }
+
+    public ResourceBundle getBundle() {
+        return ResourceBundle.getBundle("sk.upjs.perfumestore.i18n.messages", locale);
+    }
+
+    public Locale getLocale() {
+        return locale;
+    }
+
+    public void setLocale(Locale locale) {
+        this.locale = locale;
+    }
 
     private final UserAccountService userAccountService;
 
@@ -60,7 +80,7 @@ public class SceneManager {
     }
 
     public void showLogin(Stage stage) throws IOException {
-        var loaderForLogin = new FXMLLoader(getClass().getResource("/sk/upjs/perfumestore/fxml/common/login.fxml"));
+        var loaderForLogin = new FXMLLoader(getClass().getResource("/sk/upjs/perfumestore/fxml/common/login.fxml"),getBundle());
 
         loaderForLogin.setControllerFactory(controllerClass -> {
             if (controllerClass.equals(LoginController.class)) {
@@ -80,7 +100,11 @@ public class SceneManager {
     }
 
     public void showMainLayout(Stage stage, UserAccount user) throws IOException {
-        var loaderForMainLayout = new FXMLLoader(getClass().getResource("/sk/upjs/perfumestore/fxml/common/main-layout.fxml"));
+        showMainLayout(stage, user,null);
+    }
+
+    public void showMainLayout(Stage stage, UserAccount user, String startPage) throws IOException {
+        var loaderForMainLayout = new FXMLLoader(getClass().getResource("/sk/upjs/perfumestore/fxml/common/main-layout.fxml"),getBundle());
 
         loaderForMainLayout.setControllerFactory(controllerClass -> {
             if(controllerClass.equals(MainLayoutController.class)) {
@@ -93,7 +117,7 @@ public class SceneManager {
         Parent root = loaderForMainLayout.load();
 
         MainLayoutController controller = loaderForMainLayout.getController();
-        controller.setCurrentUserAccount(user);
+        controller.setCurrentUserAccount(user,startPage);
 
         Scene scene = new Scene(root);
         stage.setScene(scene);
@@ -102,7 +126,7 @@ public class SceneManager {
     }
 
     public void showRegister(Stage stage) throws IOException {
-        var loaderForRegister = new FXMLLoader(getClass().getResource("/sk/upjs/perfumestore/fxml/common/register.fxml"));
+        var loaderForRegister = new FXMLLoader(getClass().getResource("/sk/upjs/perfumestore/fxml/common/register.fxml"),getBundle());
 
         loaderForRegister.setControllerFactory(controllerClass -> {
             if(controllerClass.equals(RegisterController.class)) {
@@ -120,7 +144,7 @@ public class SceneManager {
     }
 
     public Parent showLoadContentPageForMainLayout(String path, UserAccount currentUserAccount, MainLayoutController mainLayoutController) throws IOException {
-        var loader = new FXMLLoader(getClass().getResource(path));
+        var loader = new FXMLLoader(getClass().getResource(path),getBundle());
 
         loader.setControllerFactory(controllerClass -> {
             if(controllerClass.equals(ProductCatalogController.class)) {
@@ -173,7 +197,7 @@ public class SceneManager {
         return root;
     }
     public Parent showMyAccountPage(UserAccount user, Consumer<UserAccount> onUserUpdated) throws IOException {
-        var loaderForMyAccount = new FXMLLoader(getClass().getResource("/sk/upjs/perfumestore/fxml/client/my-account.fxml"));
+        var loaderForMyAccount = new FXMLLoader(getClass().getResource("/sk/upjs/perfumestore/fxml/client/my-account.fxml"),getBundle());
 
         loaderForMyAccount.setControllerFactory(controllerClass -> {
             if (controllerClass.equals(MyAccountController.class)) {
@@ -193,7 +217,7 @@ public class SceneManager {
     }
 
     public void showAddAddressDialog(Long userId) throws IOException{
-        var loaderForDeliveryAddressAdd = new FXMLLoader(getClass().getResource("/sk/upjs/perfumestore/fxml/dialogs/address-edit.fxml"));
+        var loaderForDeliveryAddressAdd = new FXMLLoader(getClass().getResource("/sk/upjs/perfumestore/fxml/dialogs/address-edit.fxml"),getBundle());
 
         loaderForDeliveryAddressAdd.setControllerFactory(controllerClass -> {
             if(controllerClass.equals(AddressEditController.class)){
@@ -204,7 +228,7 @@ public class SceneManager {
         Parent root = loaderForDeliveryAddressAdd.load();
 
         Stage dialogStage = new Stage();
-        dialogStage.setTitle("Add Delivery Address");
+        dialogStage.setTitle(getBundle().getString("dialog.addAddress"));
         dialogStage.initModality(Modality.APPLICATION_MODAL);
         dialogStage.setScene(new Scene(root));
         dialogStage.centerOnScreen();
@@ -212,7 +236,7 @@ public class SceneManager {
     }
 
     public FXMLLoader loadProductCatalogCard(String path) {
-        var loader = new FXMLLoader(getClass().getResource(path));
+        var loader = new FXMLLoader(getClass().getResource(path),getBundle());
 
         loader.setControllerFactory(controllerClass -> {
             if(controllerClass.equals(ProductCardController.class)) {
@@ -226,7 +250,7 @@ public class SceneManager {
     }
 
     public FXMLLoader loadCartItem(String path) {
-        var loader = new FXMLLoader(getClass().getResource(path));
+        var loader = new FXMLLoader(getClass().getResource(path),getBundle());
 
         loader.setControllerFactory(controllerClass -> {
             if(controllerClass.equals(CartItemController.class)) {
@@ -237,7 +261,7 @@ public class SceneManager {
     }
 
     public Parent showOrderDetails(SaleTransaction saleTransaction, MainLayoutController mainLayoutController, OrdersDetailsContorller.PreviousPage previousPage) throws IOException {
-        var loaderForOrderDetails = new FXMLLoader(getClass().getResource("/sk/upjs/perfumestore/fxml/dialogs/order-details.fxml"));
+        var loaderForOrderDetails = new FXMLLoader(getClass().getResource("/sk/upjs/perfumestore/fxml/dialogs/order-details.fxml"),getBundle());
 
         loaderForOrderDetails.setControllerFactory(controllerClass -> {
             if(controllerClass.equals(OrdersDetailsContorller.class)) {
@@ -258,7 +282,7 @@ public class SceneManager {
     }
 
     public boolean showAddEmployeeDialogs() throws IOException {
-        var loader = new FXMLLoader(getClass().getResource("/sk/upjs/perfumestore/fxml/dialogs/employee-edit.fxml"));
+        var loader = new FXMLLoader(getClass().getResource("/sk/upjs/perfumestore/fxml/dialogs/employee-edit.fxml"),getBundle());
 
         loader.setControllerFactory(controllerClass -> {
             if(controllerClass.equals(EmployeeEditController.class)) {
@@ -271,7 +295,7 @@ public class SceneManager {
         Parent root = loader.load();
 
         Stage dialogStage = new Stage();
-        dialogStage.setTitle("Add Employee");
+        dialogStage.setTitle(getBundle().getString("dialog.addEmployee"));
         dialogStage.initModality(Modality.APPLICATION_MODAL);
         dialogStage.setScene(new Scene(root));
         dialogStage.centerOnScreen();
@@ -282,7 +306,7 @@ public class SceneManager {
     }
 
     public boolean showAddSupplyDialogs(Product product) throws IOException {
-        var loader = new FXMLLoader(getClass().getResource("/sk/upjs/perfumestore/fxml/dialogs/supply-edit.fxml"));
+        var loader = new FXMLLoader(getClass().getResource("/sk/upjs/perfumestore/fxml/dialogs/supply-edit.fxml"),getBundle());
 
         loader.setControllerFactory(controllerClass -> {
             if(controllerClass.equals(SupplyEditController.class)) {
@@ -298,7 +322,7 @@ public class SceneManager {
         controller.setSelectedProduct(product);
 
         Stage dialogStage = new Stage();
-        dialogStage.setTitle("Add Supply");
+        dialogStage.setTitle(getBundle().getString("dialog.addSupply"));
         dialogStage.initModality(Modality.APPLICATION_MODAL);
         dialogStage.setScene(new Scene(root));
         dialogStage.centerOnScreen();
@@ -308,7 +332,7 @@ public class SceneManager {
     }
 
     public void showAddProductDialogs() throws IOException {
-        var loader = new FXMLLoader(getClass().getResource("/sk/upjs/perfumestore/fxml/dialogs/product-edit.fxml"));
+        var loader = new FXMLLoader(getClass().getResource("/sk/upjs/perfumestore/fxml/dialogs/product-edit.fxml"),getBundle());
 
         loader.setControllerFactory(controllerClass -> {
             if (controllerClass.equals(AddProductController.class)) {
@@ -320,7 +344,7 @@ public class SceneManager {
         Parent root = loader.load();
 
         Stage dialogStage = new Stage();
-        dialogStage.setTitle("Add Product");
+        dialogStage.setTitle(getBundle().getString("dialog.addProduct"));
         dialogStage.initModality(Modality.APPLICATION_MODAL);
         dialogStage.setScene(new Scene(root));
         dialogStage.centerOnScreen();

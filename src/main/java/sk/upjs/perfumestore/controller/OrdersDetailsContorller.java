@@ -18,8 +18,13 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.ResourceBundle;
+import java.text.MessageFormat;
 
 public class OrdersDetailsContorller {
+
+    @FXML
+    private ResourceBundle resources;
 
     @FXML
     private Button backButton;
@@ -84,14 +89,14 @@ public class OrdersDetailsContorller {
     public void setCurrentSaleTransaction(SaleTransaction saleTransaction) {
         Objects.requireNonNull(saleTransaction);
 
-        orderIdLabel.setText("Order ID: " + saleTransaction.id());
-        orderDateLabel.setText("Date: " + saleTransaction.createdAt().toLocalDateTime().format(
+        orderIdLabel.setText(MessageFormat.format(resources.getString("orderDetails.orderId"), String.valueOf(saleTransaction.id())));
+        orderDateLabel.setText(MessageFormat.format(resources.getString("orderDetails.date"), saleTransaction.createdAt().toLocalDateTime().format(
                 DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm")
-        ));
-        orderStatusLabel.setText("Status: " + saleTransaction.status());
-        orderTypeLabel.setText("Type: " + saleTransaction.transactionType());
+        )));
+        orderStatusLabel.setText(MessageFormat.format(resources.getString("orderDetails.status"), resources.getString("status." + saleTransaction.status().name())));
+        orderTypeLabel.setText(MessageFormat.format(resources.getString("orderDetails.type"), resources.getString("orderType." + saleTransaction.transactionType().name())));
 
-        totalPriceLabel.setText("Total Price: " + saleTransaction.totalPrice() + " €");
+        totalPriceLabel.setText(MessageFormat.format(resources.getString("orderDetails.totalPrice"), saleTransaction.totalPrice().toPlainString()));
 
         orderItems.setAll((saleTransaction.items() == null) ? List.of() : saleTransaction.items());
 
@@ -115,11 +120,11 @@ public class OrdersDetailsContorller {
         this.previousPage = previousPage;
 
         if (previousPage == PreviousPage.MY_ORDERS) {
-            backButton.setText("Back to orders");
+            backButton.setText(resources.getString("orderDetails.backToOrders"));
         } else if (previousPage == PreviousPage.ORDER_MANAGEMENT) {
-            backButton.setText("Back to order management");
+            backButton.setText(resources.getString("orderDetails.backToOrderManagement"));
         } else if (previousPage == PreviousPage.SALES_HISTORY) {
-            backButton.setText("Back to sale history");
+            backButton.setText(resources.getString("orderDetails.backToSalesHistory"));
         }
     }
 
