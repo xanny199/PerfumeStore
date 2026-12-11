@@ -69,11 +69,8 @@ public class SupplyEditController {
                     supplyDatePicker.getValue(),
                     purchasePriceField.getText().strip().replace(",", ".")
             );
-        } catch (NumberFormatException e) {
-            showError("Enter a whole quantity");
-            return;
-        } catch (BadRequestException exception) {
-            showError(exception.getMessage());
+        } catch (NumberFormatException | BadRequestException e) {
+            showError(e.getMessage());
             return;
         } catch (DataAccessException exception) {
             showError("Could not save the supply. Please try again");

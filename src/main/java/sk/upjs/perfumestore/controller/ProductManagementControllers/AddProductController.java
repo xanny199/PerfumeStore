@@ -66,6 +66,10 @@ public class AddProductController {
                 throw new IllegalArgumentException("Fields cannot be empty");
             }
 
+            if (!volumeField.getText().matches("[0-9]+")) throw new NumberFormatException("Volume must be positive integer");
+            if (!priceField.getText().matches("[0-9]+([.,][0-9]{1,2})?")) throw new NumberFormatException("Price must be positive number");
+            if (!releaseYearField.getText().matches("[0-9]+")) throw new NumberFormatException("Year must be positive integer");
+
             Integer volume = Integer.parseInt(volumeField.getText().trim());
             BigDecimal price = new BigDecimal(priceField.getText().trim().replace(",", "."));
             Integer releaseYear = Integer.parseInt(releaseYearField.getText().trim());
@@ -82,11 +86,11 @@ public class AddProductController {
             );
             cancelOnAction(event);
         } catch (NumberFormatException e) {
-            showAlert(Alert.AlertType.ERROR, "Invalid number format", "Volume, price and release year must be valid numbers");
+            showAlert(Alert.AlertType.ERROR, "Invalid number format", e.getMessage());
         } catch (IllegalArgumentException e) {
             showAlert(Alert.AlertType.ERROR, "Fields are filled out incorrectly", e.getMessage());
         } catch (BadRequestException e) {
-            showAlert(Alert.AlertType.ERROR, "Image didn't found", "Image with this path does not exist");
+            showAlert(Alert.AlertType.ERROR, "Image didn't found", e.getMessage());
         }
     }
 

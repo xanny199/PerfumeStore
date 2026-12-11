@@ -132,6 +132,7 @@ public class CashRegisterController  {
     void addButtonOnAction(ActionEvent event) {
         Product selectedProduct = productComboBox.getValue();
         if (selectedProduct == null) {
+            showAlert(Alert.AlertType.ERROR, "Error", "Please select a product");
             return;
         }
 
@@ -157,7 +158,7 @@ public class CashRegisterController  {
     @FXML
     void completeSaleButtonOnAction(ActionEvent event) {
         if (saleProducts.isEmpty()) {
-            showAlert("Error", "No products selected");
+            showAlert(Alert.AlertType.ERROR, "Error", "No products selected");
             return;
         }
 
@@ -169,9 +170,9 @@ public class CashRegisterController  {
             availableProducts.setAll(productService.getAllAvailableProducts());
             updateTotalAmount();
 
-            showAlert("Success", "Sale completed successfully!");
+            showAlert(Alert.AlertType.INFORMATION, "Success", "Sale completed successfully!");
         } catch (Exception e) {
-            showAlert("Error", e.getMessage());
+            showAlert(Alert.AlertType.ERROR, "Error", e.getMessage());
         }
     }
 
@@ -238,7 +239,7 @@ public class CashRegisterController  {
         try {
             int quantity = Integer.parseInt(quantityField.getText().trim());
             if (quantity <= 0) {
-                showAlert("Error", "Please enter a quantity greater than 0");
+                showAlert(Alert.AlertType.ERROR, "Error", "Please enter a quantity greater than 0");
                 quantityField.setText(String.valueOf(quantities.get(product.id())));
                 return;
             }
@@ -250,12 +251,12 @@ public class CashRegisterController  {
             saleItemsTable.refresh();
             updateTotalAmount();
         } catch (NumberFormatException | IllegalFormatException e) {
-            showAlert("Error", "Please enter the product quantity");
+            showAlert(Alert.AlertType.ERROR, "Error", "Please enter the product quantity");
         }
     }
 
-    private void showAlert(String header, String message) {
-        Alert alert = UIComponentConfigurator.createAlert(header.equals("Error") ? Alert.AlertType.ERROR : Alert.AlertType.INFORMATION);
+    private void showAlert(Alert.AlertType type, String header, String message) {
+        Alert alert = UIComponentConfigurator.createAlert(type);
         alert.setTitle("PerfumeStore");
         alert.setHeaderText(header);
         alert.setContentText(message);

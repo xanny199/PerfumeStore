@@ -35,6 +35,10 @@ public class StockSupplyService {
             throw new BadRequestException("Enter the quantity");
         }
 
+        if (!quantity.matches("[0-9]+")) {
+            throw new BadRequestException("Quantity should be a number");
+        }
+
         int quantityToInt = Integer.parseInt(quantity);
         if (quantityToInt <= 0) {
             throw new BadRequestException("Quantity must be greater than zero");
@@ -48,7 +52,12 @@ public class StockSupplyService {
             throw new BadRequestException("Enter the purchase price");
         }
 
-        var purchasePriceToBigDecimal = new BigDecimal(purchasePrice);
+        String priceText = purchasePrice.strip();
+        if (!priceText.matches("[0-9]+([.,][0-9]{1,2})?")) {
+            throw new BadRequestException("Price should be a number");
+        }
+
+        var purchasePriceToBigDecimal = new BigDecimal(priceText.replaceAll(",", ""));
         if (purchasePriceToBigDecimal.signum() <= 0
                 || purchasePriceToBigDecimal.compareTo(MAX_PURCHASE_PRICE) > 0
                 || purchasePriceToBigDecimal.stripTrailingZeros().scale() > 2) {

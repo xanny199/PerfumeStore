@@ -58,7 +58,7 @@ class StockSupplyServiceTest {
         assertThrows(BadRequestException.class, () -> service.receiveSupply(PRODUCT_ID, "Supplier", null, DATE, "7.50"));
         assertThrows(BadRequestException.class, () -> service.receiveSupply(PRODUCT_ID, "Supplier", " ", DATE, "7.50"));
         assertThrows(BadRequestException.class, () -> service.receiveSupply(PRODUCT_ID, "Supplier", "0", DATE, "7.50"));
-        assertThrows(NumberFormatException.class, () -> service.receiveSupply(PRODUCT_ID, "Supplier", "2.5", DATE, "7.50"));
+        assertThrows(BadRequestException.class, () -> service.receiveSupply(PRODUCT_ID, "Supplier", "2.5", DATE, "7.50"));
         verifyNoInteractions(productDAO, supplyDAO);
     }
 
@@ -74,7 +74,7 @@ class StockSupplyServiceTest {
         for (String price : new String[]{" ", "0", "-1", "100000000", "0.001"}) {
             assertThrows(BadRequestException.class, () -> service.receiveSupply(PRODUCT_ID, "Supplier", "5", DATE, price));
         }
-        assertThrows(NumberFormatException.class, () -> service.receiveSupply(PRODUCT_ID, "Supplier", "5", DATE, "abc"));
+        assertThrows(BadRequestException.class, () -> service.receiveSupply(PRODUCT_ID, "Supplier", "5", DATE, "abc"));
         verifyNoInteractions(productDAO, supplyDAO);
     }
 
