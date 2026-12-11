@@ -69,7 +69,7 @@ public class LoginController {
             sceneManager.showMainLayout(stage, user);
 
         } catch (BadRequestException e) {
-            showAlert(Alert.AlertType.ERROR, "Error", "Invaild email or password");
+            showAlert(Alert.AlertType.ERROR, "Error", "Invalid email or password");
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

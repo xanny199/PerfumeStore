@@ -57,7 +57,7 @@ public class StockSupplyService {
             throw new BadRequestException("Price should be a number");
         }
 
-        var purchasePriceToBigDecimal = new BigDecimal(priceText.replaceAll(",", ""));
+        var purchasePriceToBigDecimal = new BigDecimal(priceText.replaceAll(",", "."));
         if (purchasePriceToBigDecimal.signum() <= 0
                 || purchasePriceToBigDecimal.compareTo(MAX_PURCHASE_PRICE) > 0
                 || purchasePriceToBigDecimal.stripTrailingZeros().scale() > 2) {
@@ -68,6 +68,6 @@ public class StockSupplyService {
             throw new BadRequestException("The selected product is no longer available");
         }
 
-        stockSupplyDAO.save(new StockSupply(null, productId, supplierName, quantityToInt, supplyDate, purchasePriceToBigDecimal));
+        stockSupplyDAO.save(new StockSupply(null, productId, supplier, quantityToInt, supplyDate, purchasePriceToBigDecimal));
     }
 }

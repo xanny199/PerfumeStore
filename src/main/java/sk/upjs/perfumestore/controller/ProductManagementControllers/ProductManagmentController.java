@@ -128,6 +128,7 @@ public class ProductManagmentController {
                     return;
                 }
                 try{
+                    if(!priceField.getText().matches("[0-9]+([.,][0-9]{1,2})?"))throw new IllegalArgumentException("Price must be positive number");
                     BigDecimal newPrice = new BigDecimal(priceField.getText().trim().replace(",", "."));
                     if(newPrice.compareTo(product.price()) == 0){
                         return;
@@ -135,11 +136,11 @@ public class ProductManagmentController {
                     productService.changePrice(product.id(), newPrice);
                     loadProducts();
                 }catch(NumberFormatException e){
+                    priceField.setText(product.price().toString());
                     showAlert(Alert.AlertType.ERROR,"Invalid price format",e.getMessage());
-                    priceField.setText(product.price().toString());
                 }catch (IllegalArgumentException e){
-                    showAlert(Alert.AlertType.ERROR,"Invalid price",e.getMessage());
                     priceField.setText(product.price().toString());
+                    showAlert(Alert.AlertType.ERROR,"Invalid price",e.getMessage());
                 }
             }
 
@@ -174,7 +175,7 @@ public class ProductManagmentController {
                 }
                 removeButton.getStyleClass().removeAll("danger-button", "primary-button");
                  if(product.isAvailable()){
-                     removeButton.setText("Desctivate");
+                     removeButton.setText("Deactivate");
                      removeButton.getStyleClass().add("danger-button");
                  }else{
                      removeButton.setText("Activate");

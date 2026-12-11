@@ -165,6 +165,13 @@ public class SaleTransactionService {
         BigDecimal total = BigDecimal.ZERO;
         for(CartItem item : cart.items()) {
             Product product = productDao.findById(item.productId()).orElseThrow(() -> new NotFoundException("There is no product with this id" + item.productId()));
+            if (!product.isAvailable()) {
+                throw new NotFoundException(product.name() + " (" + product.volumeML() + " ml) is no longer available");
+            }
+            if (product.currentStock() < item.quantity()) {
+                throw new IllegalArgumentException("Not enough " + product.name() + " (" + product.volumeML()
+                        + " ml) in stock. Available: " + product.currentStock());
+            }
             items.add(new TransactionItem(
                     null,
                     null,
