@@ -54,7 +54,7 @@ public class StockSupplyService {
 
         String priceText = purchasePrice.strip();
         if (!priceText.matches("[0-9]+([.,][0-9]{1,2})?")) {
-            throw new BadRequestException("Price should be a number");
+            throw new BadRequestException("Enter a purchase price between 0 and 99999999.99 with up to two decimals");
         }
 
         var purchasePriceToBigDecimal = new BigDecimal(priceText.replaceAll(",", "."));

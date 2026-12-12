@@ -120,6 +120,6 @@ public enum Factory {
         if (priceHistoryDao == null) {
             priceHistoryDao = new JdbcPriceHistoryDAO(getJdbcTemplate());
         }
-        return new JdbcPriceHistoryDAO(getJdbcTemplate());
+        return priceHistoryDao;
     }
 }
