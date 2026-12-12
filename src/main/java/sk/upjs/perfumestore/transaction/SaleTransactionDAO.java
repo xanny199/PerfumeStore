@@ -1,6 +1,5 @@
 package sk.upjs.perfumestore.transaction;
 
-import java.sql.Timestamp;
 import java.time.OffsetDateTime;
 import java.util.List;
 

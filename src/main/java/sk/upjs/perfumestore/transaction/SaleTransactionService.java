@@ -7,7 +7,6 @@ import sk.upjs.perfumestore.cart.CartItem;
 import sk.upjs.perfumestore.exception.NotFoundException;
 import sk.upjs.perfumestore.product.Product;
 import sk.upjs.perfumestore.product.ProductDAO;
-import sk.upjs.perfumestore.user.DeliveryAddress;
 import sk.upjs.perfumestore.user.UserAccount;
 import sk.upjs.perfumestore.user.UserAccountDAO;
 

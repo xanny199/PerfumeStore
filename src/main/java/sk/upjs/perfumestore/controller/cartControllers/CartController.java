@@ -5,7 +5,6 @@ import javafx.fxml.FXML;
 import javafx.scene.Parent;
 import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
-import javafx.util.StringConverter;
 import sk.upjs.perfumestore.cart.Cart;
 import sk.upjs.perfumestore.cart.CartItem;
 import sk.upjs.perfumestore.cart.CartService;

@@ -3,10 +3,7 @@ package sk.upjs.perfumestore.config;
 import javafx.scene.control.*;
 import javafx.scene.text.Text;
 import javafx.util.StringConverter;
-import sk.upjs.perfumestore.product.Product;
 import sk.upjs.perfumestore.user.DeliveryAddress;
-import sk.upjs.perfumestore.user.UserAccount;
-
 import java.math.BigDecimal;
 import java.sql.Timestamp;
 import java.time.OffsetDateTime;

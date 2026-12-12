@@ -45,9 +45,6 @@ public class MyOrdersController {
     @FXML
     private TableColumn<SaleTransaction, BigDecimal> totalColumn;
 
-
-    private UserAccount currentUserAccount;
-
     private List<SaleTransaction> allOrders = List.of();
 
     private final ObservableList<SaleTransaction> userOrders =
@@ -67,7 +64,6 @@ public class MyOrdersController {
     }
 
     public void setCurrentUserAccount(UserAccount currentUserAccount) {
-        this.currentUserAccount = currentUserAccount;
 
         allOrders = saleTransactionService.getUserOrders(currentUserAccount.id());
 

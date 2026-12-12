@@ -2,7 +2,6 @@ package sk.upjs.perfumestore.product.productImage;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
-import sk.upjs.perfumestore.exception.NotFoundException;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
