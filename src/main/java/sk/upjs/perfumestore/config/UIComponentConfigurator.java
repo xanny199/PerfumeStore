@@ -143,7 +143,7 @@ public class UIComponentConfigurator {
 
                     switch (value) {
                         case "Inactive" -> status.getStyleClass().add("inactive-status");
-                        case "Out off stock" -> status.getStyleClass().add("out-off-stock");
+                        case "Out of stock" -> status.getStyleClass().add("out-off-stock");
                         case "In stock" -> status.getStyleClass().add("active-status");
                     }
 

@@ -138,6 +138,7 @@ public class CashRegisterController  {
 
         int count = quantities.getOrDefault(selectedProduct.id(), 0);
         if (!productService.isAvaliableCountForCurrentStock(selectedProduct, count + 1)) {
+            showAlert(Alert.AlertType.ERROR, "Error", "This count of product is out of stock");
             return;
         }
 
@@ -185,6 +186,16 @@ public class CashRegisterController  {
 
             private final TextField quantityField = new TextField();
 
+            {
+                quantityField.setPrefWidth(65);
+                quantityField.setOnAction(event -> saveQuantity(this, quantityField));
+                quantityField.focusedProperty().addListener((obs, wasFocused, isFocused) -> {
+                    if (!isFocused) {
+                        saveQuantity(this, quantityField);
+                    }
+                });
+            }
+
             @Override
             protected void updateItem(Integer quantity, boolean empty) {
                 super.updateItem(quantity, empty);
@@ -195,10 +206,7 @@ public class CashRegisterController  {
                     return;
                 }
 
-                quantityField.setPrefWidth(65);
                 quantityField.setText(String.valueOf(quantity));
-                quantityField.setOnAction(event -> saveQuantity(this, quantityField));
-
                 setText(null);
                 setGraphic(quantityField);
             }
@@ -239,18 +247,20 @@ public class CashRegisterController  {
         try {
             int quantity = Integer.parseInt(quantityField.getText().trim());
             if (quantity <= 0) {
-                showAlert(Alert.AlertType.ERROR, "Error", "Please enter a quantity greater than 0");
                 quantityField.setText(String.valueOf(quantities.get(product.id())));
+                showAlert(Alert.AlertType.ERROR, "Error", "Please enter a quantity greater than 0");
                 return;
             }
             if (!productService.isAvaliableCountForCurrentStock(product, quantity)) {
                 quantityField.setText(String.valueOf(quantities.get(product.id())));
+                showAlert(Alert.AlertType.ERROR, "Error", "Only " + product.currentStock() + " pcs in stock");
                 return;
             }
             quantities.put(product.id(), quantity);
             saleItemsTable.refresh();
             updateTotalAmount();
         } catch (NumberFormatException | IllegalFormatException e) {
+            quantityField.setText(String.valueOf(quantities.get(product.id())));
             showAlert(Alert.AlertType.ERROR, "Error", "Please enter the product quantity");
         }
     }

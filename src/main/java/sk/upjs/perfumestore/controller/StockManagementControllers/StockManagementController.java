@@ -136,7 +136,7 @@ public class StockManagementController {
             }
 
             return new ReadOnlyObjectWrapper<>(
-                    product.currentStock() <= 0 ? "Out off stock" : "In stock"
+                    product.currentStock() <= 0 ? "Out of stock" : "In stock"
             );
         });
 

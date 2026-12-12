@@ -111,7 +111,7 @@ public class EmployeeEditController {
 
     private void showError(String message) {
         Alert alert = UIComponentConfigurator.createAlert(Alert.AlertType.ERROR);
-        alert.setTitle("PerfumesTore");
+        alert.setTitle("PerfumeStore");
         alert.setHeaderText("Cannot create cashier");
         alert.setContentText(message);
         alert.showAndWait();
