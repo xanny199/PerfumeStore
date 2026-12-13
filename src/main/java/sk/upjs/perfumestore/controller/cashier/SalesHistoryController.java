@@ -1,4 +1,4 @@
-package sk.upjs.perfumestore.controller;
+package sk.upjs.perfumestore.controller.cashier;
 
 import javafx.beans.binding.Bindings;
 import javafx.beans.property.ReadOnlyObjectWrapper;
@@ -10,6 +10,8 @@ import javafx.scene.Parent;
 import javafx.scene.control.*;
 import sk.upjs.perfumestore.config.SceneManager;
 import sk.upjs.perfumestore.config.UIComponentConfigurator;
+import sk.upjs.perfumestore.controller.common.MainLayoutController;
+import sk.upjs.perfumestore.controller.order.OrdersDetailsContorller;
 import sk.upjs.perfumestore.exception.NotFoundException;
 import sk.upjs.perfumestore.transaction.SaleTransaction;
 import sk.upjs.perfumestore.transaction.SaleTransactionService;
@@ -17,6 +19,7 @@ import sk.upjs.perfumestore.user.UserAccount;
 
 import java.math.BigDecimal;
 import java.sql.Timestamp;
+import java.time.OffsetDateTime;
 import java.util.Comparator;
 import java.util.stream.Stream;
 
@@ -35,7 +38,7 @@ public class SalesHistoryController {
     private TableColumn<SaleTransaction, Long> saleIdColumn;
 
     @FXML
-    private TableColumn<SaleTransaction, Timestamp> saleDateColumn;
+    private TableColumn<SaleTransaction, OffsetDateTime> saleDateColumn;
 
     @FXML
     private TableColumn<SaleTransaction, Void> detailsColumn;

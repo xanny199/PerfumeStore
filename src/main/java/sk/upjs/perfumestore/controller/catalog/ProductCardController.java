@@ -1,4 +1,4 @@
-package sk.upjs.perfumestore.controller.ProductCatalogControllers;
+package sk.upjs.perfumestore.controller.catalog;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -66,7 +66,6 @@ public class ProductCardController {
     @FXML
     private void initialize() {
         detailsBox.managedProperty().bind(detailsBox.visibleProperty());
-
 
         quantitySpinner.getStyleClass().add(Spinner.STYLE_CLASS_SPLIT_ARROWS_HORIZONTAL);
 

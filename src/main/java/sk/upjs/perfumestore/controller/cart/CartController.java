@@ -1,4 +1,4 @@
-package sk.upjs.perfumestore.controller.cartControllers;
+package sk.upjs.perfumestore.controller.cart;
 
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;

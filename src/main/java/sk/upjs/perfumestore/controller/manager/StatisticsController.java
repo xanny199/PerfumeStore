@@ -1,4 +1,4 @@
-package sk.upjs.perfumestore.controller;
+package sk.upjs.perfumestore.controller.manager;
 
 import javafx.beans.binding.Bindings;
 import javafx.beans.binding.DoubleBinding;
@@ -196,7 +196,7 @@ public class StatisticsController {
 
         dateColumn.setCellValueFactory(data ->
                 new ReadOnlyObjectWrapper<>(data.getValue().changedAt()));
-        UIComponentConfigurator.setupOffsetDateColumn(dateColumn);
+        UIComponentConfigurator.setupDateColumn(dateColumn);
     }
 
     private void fitTableHeight(TableView<?> table, ObservableList<?> items) {

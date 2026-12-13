@@ -1,4 +1,4 @@
-package sk.upjs.perfumestore.controller.ProductCatalogControllers;
+package sk.upjs.perfumestore.controller.catalog;
 
 import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
@@ -152,26 +152,26 @@ public class ProductCatalogController {
             );
         }
 
-        if (selectedCategory != null && !selectedCategory.equals("Category")) {
+        if (selectedCategory != null) {
             stream = stream.filter(product ->
                     product.categoryType().name().equals(selectedCategory)
             );
         }
 
-        if (selectedBrand != null && !selectedBrand.equals("Brand")) {
+        if (selectedBrand != null) {
             stream = stream.filter(product ->
                     product.brand().equals(selectedBrand)
             );
         }
 
-        if (selectedAudience != null && !selectedAudience.equals("Audience")) {
+        if (selectedAudience != null) {
             stream = stream.filter(product ->
                     product.targetAudience() != null
                             && product.targetAudience().name().equals(selectedAudience)
             );
         }
 
-        if (selectedSort != null && !selectedSort.equals("Sort")) {
+        if (selectedSort != null) {
             switch (selectedSort) {
                 case "Name: A-Z" ->
                         stream = stream.sorted(

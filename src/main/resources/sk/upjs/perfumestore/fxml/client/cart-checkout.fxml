@@ -8,7 +8,7 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox maxWidth="1.7976931348623157E308" minWidth="0.0" prefWidth="800.0" spacing="20.0" stylesheets="@../../css/style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sk.upjs.perfumestore.controller.cartControllers.CartController">
+<VBox maxWidth="1.7976931348623157E308" minWidth="0.0" prefWidth="800.0" spacing="20.0" stylesheets="@../../css/style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sk.upjs.perfumestore.controller.cart.CartController">
     <children>
         <HBox alignment="CENTER_LEFT">
             <children>

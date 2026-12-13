@@ -1,4 +1,4 @@
-package sk.upjs.perfumestore.controller.ProductManagementControllers;
+package sk.upjs.perfumestore.controller.manager.product;
 
 import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
@@ -51,6 +51,7 @@ public class AddProductController {
     private void initialize() {
         targetAudienceComboBox.setItems(FXCollections.observableArrayList(Product.TargetAudience.values()));
         categoryTypeComboBox.setItems(FXCollections.observableArrayList(Product.CategoryType.values()));
+        UIComponentConfigurator.setupCombox(categoryTypeComboBox, categoryType -> categoryType.name().replace("_", " "));
     }
 
     @FXML

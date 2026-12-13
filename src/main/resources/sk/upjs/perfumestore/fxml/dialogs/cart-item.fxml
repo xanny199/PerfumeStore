@@ -10,7 +10,7 @@
 <HBox alignment="CENTER_LEFT" minWidth="0.0" spacing="12.0"
       stylesheets="@../../css/style.css"
       xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="sk.upjs.perfumestore.controller.cartControllers.CartItemController">
+      fx:controller="sk.upjs.perfumestore.controller.cart.CartItemController">
     <children>
         <VBox spacing="5.0">
             <children>

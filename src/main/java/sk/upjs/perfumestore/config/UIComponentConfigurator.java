@@ -69,23 +69,9 @@ public class UIComponentConfigurator {
         });
     }
 
-    public static <T> void setupDateColumn(TableColumn<T, Timestamp> column) {
+    public static <T> void setupDateColumn(TableColumn<T, OffsetDateTime> column) {
         column.setCellFactory(cl -> new TableCell<>() {
 
-            DateTimeFormatter formatter =
-                    DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm");
-
-            @Override
-            protected void updateItem(Timestamp date, boolean empty) {
-                super.updateItem(date, empty);
-
-                setText(empty || date == null ? null : date.toLocalDateTime().format(formatter));
-            }
-        });
-    }
-
-    public static <T> void setupOffsetDateColumn(TableColumn<T, OffsetDateTime> column) {
-        column.setCellFactory(cl -> new TableCell<>() {
             private final DateTimeFormatter formatter =
                     DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm");
 
@@ -93,9 +79,7 @@ public class UIComponentConfigurator {
             protected void updateItem(OffsetDateTime date, boolean empty) {
                 super.updateItem(date, empty);
 
-                setText(empty || date == null
-                        ? null
-                        : date.atZoneSameInstant(ZoneId.systemDefault()).format(formatter));
+                setText(empty || date == null ? null : date.atZoneSameInstant(ZoneId.systemDefault()).format(formatter));
             }
         });
     }

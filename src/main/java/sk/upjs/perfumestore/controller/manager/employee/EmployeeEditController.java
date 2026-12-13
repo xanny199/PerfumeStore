@@ -1,4 +1,4 @@
-package sk.upjs.perfumestore.controller.EmployeeManagementControllers;
+package sk.upjs.perfumestore.controller.manager.employee;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;

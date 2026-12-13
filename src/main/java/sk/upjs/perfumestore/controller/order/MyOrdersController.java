@@ -1,4 +1,4 @@
-package sk.upjs.perfumestore.controller.MyOrdersControllers;
+package sk.upjs.perfumestore.controller.order;
 
 import javafx.beans.binding.Bindings;
 import javafx.beans.property.ReadOnlyObjectWrapper;
@@ -10,8 +10,7 @@ import javafx.scene.Parent;
 import javafx.scene.control.*;
 import sk.upjs.perfumestore.config.SceneManager;
 import sk.upjs.perfumestore.config.UIComponentConfigurator;
-import sk.upjs.perfumestore.controller.MainLayoutController;
-import sk.upjs.perfumestore.controller.OrdersDetailsContorller;
+import sk.upjs.perfumestore.controller.common.MainLayoutController;
 import sk.upjs.perfumestore.exception.NotFoundException;
 import sk.upjs.perfumestore.transaction.SaleTransaction;
 import sk.upjs.perfumestore.transaction.SaleTransactionService;
@@ -20,6 +19,7 @@ import sk.upjs.perfumestore.user.UserAccount;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.sql.Timestamp;
+import java.time.OffsetDateTime;
 import java.util.List;
 
 public class MyOrdersController {
@@ -31,7 +31,7 @@ public class MyOrdersController {
     private ComboBox<String> allStatusesComboBox;
 
     @FXML
-    private TableColumn<SaleTransaction, Timestamp> dateColumn;
+    private TableColumn<SaleTransaction, OffsetDateTime> dateColumn;
 
     @FXML
     private TableColumn<SaleTransaction, Long> orderIdColumn;

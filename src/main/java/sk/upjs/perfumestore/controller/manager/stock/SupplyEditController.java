@@ -1,4 +1,4 @@
-package sk.upjs.perfumestore.controller.StockManagementControllers;
+package sk.upjs.perfumestore.controller.manager.stock;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;

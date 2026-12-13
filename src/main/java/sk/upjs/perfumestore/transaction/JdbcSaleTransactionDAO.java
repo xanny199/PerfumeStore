@@ -32,7 +32,7 @@ public class JdbcSaleTransactionDAO implements SaleTransactionDAO {
                         rs.getObject("t_employee_id", Long.class),
                         SaleTransaction.TransactionType.valueOf(rs.getString("t_transaction_type")),
                         rs.getObject("t_delivery_address_id", Long.class),
-                        rs.getObject("t_created_at", Timestamp.class),
+                        rs.getObject("t_created_at", OffsetDateTime.class),
                         SaleTransaction.OrderStatus.valueOf(rs.getString("t_status")),
                         rs.getBigDecimal("t_total_price"),
                         items
@@ -79,7 +79,7 @@ public class JdbcSaleTransactionDAO implements SaleTransactionDAO {
         }, keyHolder);
 
         Number key = (Number) keyHolder.getKeys().get("id");
-        Timestamp createdAt = (Timestamp) keyHolder.getKeys().get("created_at");
+        OffsetDateTime createdAt = (OffsetDateTime) keyHolder.getKeys().get("created_at");
 
         if (!saleTransaction.items().isEmpty()) {
             String sqlForItem = "INSERT INTO transaction_item(product_id,transaction_id,quantity,unit_price) VALUES(?,?,?,?)";

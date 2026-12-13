@@ -1,4 +1,4 @@
-package sk.upjs.perfumestore.controller.ProductManagementControllers;
+package sk.upjs.perfumestore.controller.manager.product;
 
 import javafx.beans.binding.Bindings;
 import javafx.beans.property.ReadOnlyObjectWrapper;

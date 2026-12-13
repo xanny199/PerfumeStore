@@ -1,4 +1,4 @@
-package sk.upjs.perfumestore.controller.CashierControllers;
+package sk.upjs.perfumestore.controller.cashier;
 
 import javafx.beans.binding.Bindings;
 import javafx.beans.property.ReadOnlyObjectWrapper;

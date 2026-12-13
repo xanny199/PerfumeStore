@@ -4,6 +4,7 @@ package sk.upjs.perfumestore.transaction;
 import lombok.With;
 import java.math.BigDecimal;
 import java.sql.Timestamp;
+import java.time.OffsetDateTime;
 import java.util.List;
 
 @With
@@ -13,7 +14,7 @@ public record SaleTransaction(
         Long employeeId,
         TransactionType transactionType,
         Long deliveryAddressId,
-        Timestamp createdAt,
+        OffsetDateTime createdAt,
         OrderStatus status,
         BigDecimal totalPrice,
         List<TransactionItem> items

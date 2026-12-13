@@ -1,4 +1,4 @@
-package sk.upjs.perfumestore.controller;
+package sk.upjs.perfumestore.controller.common;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
