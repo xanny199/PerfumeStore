@@ -148,37 +148,6 @@ public class JdbcCartDAO implements CartDAO {
     }
 
     @Override
-    public void removeItem(Long cartId, Long productId) {
-        if (cartId == null || cartId <= 0) {
-            throw new IllegalArgumentException("Cart id must by strictly positive");
-        }
-
-        if (productId == null || productId <= 0) {
-            throw new IllegalArgumentException("Product id must by strictly positive");
-        }
-
-        String updateSql = """
-                UPDATE cart_item
-                SET quantity = quantity - 1
-                WHERE cart_id = ?
-                    AND product_id = ?
-                    AND quantity > 1
-                """;
-        var updatedRows = jdbcTemplate.update(updateSql, cartId, productId);
-
-        if (updatedRows == 0) {
-            String deletedSql = """
-                    DELETE FROM cart_item
-                    WHERE cart_id = ?
-                        AND product_id = ?
-                        AND quantity = 1
-                    """;
-
-            jdbcTemplate.update(deletedSql, cartId, productId);
-        }
-    }
-
-    @Override
     public void clearAll(Long cartId) {
         if (cartId == null || cartId <= 0) {
             throw new IllegalArgumentException("Cart id must by strictly positive");

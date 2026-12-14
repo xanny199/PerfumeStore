@@ -73,23 +73,6 @@ class CartServiceTest {
     }
 
     @Test
-    void testCreateCart() {
-        when(cartDAO.findByUserId(USER_ID)).thenReturn(Optional.empty());
-        when(cartDAO.create(USER_ID)).thenReturn(CART);
-
-        assertEquals(CART, service.createCart(USER_ID));
-        verify(cartDAO).create(USER_ID);
-    }
-
-    @Test
-    void testCreateCartWithExistingCart() {
-        when(cartDAO.findByUserId(USER_ID)).thenReturn(Optional.of(CART));
-
-        assertThrows(IllegalStateException.class, () -> service.createCart(USER_ID));
-        verify(cartDAO, never()).create(any());
-    }
-
-    @Test
     void testGetOrCreateCart() {
         when(cartDAO.findByUserId(USER_ID)).thenReturn(Optional.of(CART));
 

@@ -154,17 +154,6 @@ public class JdbcProductDAO implements ProductDAO {
     }
 
     @Override
-    public Boolean deleteById(Long id) {
-        if(id == null || id <= 0) {
-            throw new IllegalArgumentException("id must be greater than zero");
-        }
-        String deleteProductSql = "DELETE FROM product WHERE id = ?";
-        int rowAffected = jdbcTemplate.update(deleteProductSql, id);
-
-        return rowAffected > 0;
-    }
-
-    @Override
     public void updatePrice(Long id, BigDecimal newPrice) {
         if(id == null || id <= 0) {
             throw new IllegalArgumentException("id must be greater than zero");

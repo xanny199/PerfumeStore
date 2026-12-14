@@ -85,16 +85,6 @@ class JdbcUserAccountDAOTest {
         assertThrows(IllegalArgumentException.class, () -> userDAO.findHashByEmail(" "));
     }
 
-    @Test
-    void testFindAll() {
-        UserAccount active = addUser("active@example.test", Role.CLIENT, true);
-        UserAccount inactive = addUser("inactive@example.test", Role.CASHIER, false);
-
-        List<UserAccount> users = userDAO.findAll();
-
-        assertTrue(users.contains(active));
-        assertTrue(users.contains(inactive));
-    }
 
     @Test
     void testFindAllByRole() {
@@ -110,17 +100,6 @@ class JdbcUserAccountDAOTest {
     @Test
     void testFindAllByRoleWithNullRole() {
         assertThrows(IllegalArgumentException.class, () -> userDAO.findAllByRole(null));
-    }
-
-    @Test
-    void testFindAllActive() {
-        UserAccount active = addUser("active@example.test", Role.CLIENT, true);
-        UserAccount inactive = addUser("inactive@example.test", Role.CLIENT, false);
-
-        List<UserAccount> users = userDAO.findAllActive();
-
-        assertTrue(users.contains(active));
-        assertFalse(users.contains(inactive));
     }
 
     @Test

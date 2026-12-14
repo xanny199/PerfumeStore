@@ -184,47 +184,6 @@ class JdbcCartDAOTest {
     }
 
     @Test
-    void testRemoveItem() {
-        Long cartId = addCart(addUser("client@example.test"));
-        Long productId = addProduct("Test Brand", "Test Product");
-        CartItem item = addCartItem(cartId, productId, 2);
-
-        cartDAO.removeItem(cartId, productId);
-
-        assertEquals(List.of(new CartItem(item.id(), cartId, productId, 1)), findItems(cartId));
-    }
-
-    @Test
-    void testRemoveItemWithQuantityOne() {
-        Long cartId = addCart(addUser("client@example.test"));
-        Long productId = addProduct("Test Brand", "Test Product");
-        addCartItem(cartId, productId, 1);
-
-        cartDAO.removeItem(cartId, productId);
-
-        assertTrue(findItems(cartId).isEmpty());
-    }
-
-    @Test
-    void testRemoveItemWithMissingProductInCart() {
-        Long cartId = addCart(addUser("client@example.test"));
-        Long missingProductId = addProduct("Test Brand", "First Product");
-        CartItem other = addCartItem(cartId, addProduct("Test Brand", "Second Product"), 1);
-
-        cartDAO.removeItem(cartId, missingProductId);
-
-        assertEquals(List.of(other), findItems(cartId));
-    }
-
-    @Test
-    void testRemoveItemWithInvalidIds() {
-        for (Long id : INVALID_IDS) {
-            assertThrows(IllegalArgumentException.class, () -> cartDAO.removeItem(id, 1L));
-            assertThrows(IllegalArgumentException.class, () -> cartDAO.removeItem(1L, id));
-        }
-    }
-
-    @Test
     void testClearAll() {
         Long cartId = addCart(addUser("client@example.test"));
         Long otherCartId = addCart(addUser("other@example.test"));

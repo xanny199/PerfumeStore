@@ -119,22 +119,6 @@ class JdbcProductDAOTest {
     }
 
     @Test
-    void testDeleteById() {
-        Product product = productDAO.save(newProduct(5, true));
-
-        assertTrue(productDAO.deleteById(product.id()));
-        assertTrue(productDAO.findById(product.id()).isEmpty());
-        assertFalse(productDAO.deleteById(product.id()));
-    }
-
-    @Test
-    void testDeleteByIdWithInvalidId() {
-        assertThrows(IllegalArgumentException.class, () -> productDAO.deleteById(null));
-        assertThrows(IllegalArgumentException.class, () -> productDAO.deleteById(0L));
-        assertThrows(IllegalArgumentException.class, () -> productDAO.deleteById(-1L));
-    }
-
-    @Test
     void testUpdatePrice() {
         Product product = productDAO.save(newProduct(5, true));
         BigDecimal newPrice = new BigDecimal("24.10");

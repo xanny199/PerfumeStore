@@ -23,9 +23,6 @@
                 <version>0.0.8</version>
                 <configuration>
                     <mainClass>sk.upjs.perfumestore.app.IDELauncher</mainClass>
-                    <options>
-                        <option>-Duser.timezone=Europe/Bratislava</option>
-                    </options>
                 </configuration>
             </plugin>
             <plugin>
@@ -62,12 +59,16 @@
             <version>1.18.46</version>
             <scope>compile</scope>
         </dependency>
+
+        <!-- Source: https://mvnrepository.com/artifact/org.junit.jupiter/junit-jupiter/5.14.2 -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
             <version>5.14.2</version>
             <scope>test</scope>
         </dependency>
+
+        <!-- Source: https://mvnrepository.com/artifact/org.openjfx/javafx-controls -->
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-controls</artifactId>
@@ -78,6 +79,8 @@
             <artifactId>javafx-fxml</artifactId>
             <version>${javafx.version}</version>
         </dependency>
+
+        <!--Source: https://mvnrepository.com/artifact/org.springframework/spring-jdbc/6.1.13 -->
         <dependency>
             <groupId>org.springframework</groupId>
             <artifactId>spring-jdbc</artifactId>
@@ -88,6 +91,8 @@
             <artifactId>spring-context</artifactId>
             <version>6.1.13</version>
         </dependency>
+
+        <!-- Source: https://mvnrepository.com/artifact/org.postgresql/postgresql/42.7.3 -->
         <dependency>
             <groupId>org.postgresql</groupId>
             <artifactId>postgresql</artifactId>
@@ -102,6 +107,7 @@
             <scope>test</scope>
         </dependency>
 
+        <!-- Source: https://mvnrepository.com/artifact/org.mockito/mockito-core/5.18.0 -->
         <dependency>
             <groupId>org.mockito</groupId>
             <artifactId>mockito-core</artifactId>
@@ -115,6 +121,8 @@
             <artifactId>HikariCP</artifactId>
             <version>7.1.0</version>
         </dependency>
+
+        <!-- Source: https://mvnrepository.com/artifact/de.mkammerer/argon2-jvm/2.12 -->
         <dependency>
             <groupId>de.mkammerer</groupId>
             <artifactId>argon2-jvm</artifactId>

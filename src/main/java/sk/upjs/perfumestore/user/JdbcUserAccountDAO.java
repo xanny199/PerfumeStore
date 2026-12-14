@@ -114,24 +114,6 @@ public class JdbcUserAccountDAO implements UserAccountDAO {
     }
 
     @Override
-    public List<UserAccount> findAll() {
-        String sql = """
-                SELECT\s
-                    id,
-                    email,
-                    first_name,
-                    last_name,
-                    phone,
-                    role,
-                    is_active
-                FROM user_account
-               \s""";
-
-        var resultSQL = jdbcTemplate.query(sql, rowMapper);
-        return Collections.unmodifiableList(resultSQL);
-    }
-
-    @Override
     public List<UserAccount> findAllByRole(UserAccount.Role role) {
         if (role == null) {
             throw new IllegalArgumentException("Role must not be null");
@@ -155,24 +137,6 @@ public class JdbcUserAccountDAO implements UserAccountDAO {
         return Collections.unmodifiableList(resultSQL);
     }
 
-    @Override
-    public List<UserAccount> findAllActive() {
-        String sql = """
-                SELECT\s
-                    id,
-                    email,
-                    first_name,
-                    last_name,
-                    phone,
-                    role,
-                    is_active
-                FROM user_account
-                WHERE is_active=?
-               \s""";
-
-        var resultSQL = jdbcTemplate.query(sql, rowMapper, true);
-        return Collections.unmodifiableList(resultSQL);
-    }
 
     @Override
     public boolean existsByEmail(String email) {

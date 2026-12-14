@@ -196,12 +196,6 @@ public class SaleTransactionService {
         return saved;
     }
 
-    public List<SaleTransaction> findAllByTransactionStatus(SaleTransaction.OrderStatus orderStatus) {
-        if (orderStatus == null) {
-            throw new IllegalArgumentException("Invalid order status");
-        }
-        return saleTransactionDao.findByStatus(orderStatus);
-    }
 
     public List<SaleTransaction> findAllCompletedTransaction(OffsetDateTime start, OffsetDateTime end) {
         if(start == null || end == null) {

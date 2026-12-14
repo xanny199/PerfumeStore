@@ -27,15 +27,6 @@ public class CartService {
     }
 
 
-    public Cart createCart(Long userId) {
-        validateUserId(userId);
-        if (cartExists(userId)) {
-            throw new IllegalStateException("Cart for user " + userId + " already exists");
-        }
-        return cartDAO.create(userId);
-    }
-
-
     public Cart getOrCreateCart(Long userId) {
         return findByUserId(userId).orElseGet(() -> cartDAO.create(userId));
     }

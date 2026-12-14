@@ -1,8 +1,6 @@
 package sk.upjs.perfumestore.supply;
 
-import org.springframework.jdbc.core.DataClassRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
 
@@ -14,7 +12,6 @@ import java.util.List;
 
 public class JdbcPriceHistoryDAO implements PriceHistoryDAO {
     private final JdbcTemplate jdbcTemplate;
-    private final RowMapper<PriceHistory> rowMapper = new DataClassRowMapper<>(PriceHistory.class);
 
     public JdbcPriceHistoryDAO(JdbcTemplate jdbcTemplate) {
         this.jdbcTemplate = jdbcTemplate;
@@ -48,16 +45,6 @@ public class JdbcPriceHistoryDAO implements PriceHistoryDAO {
     }
 
     @Override
-    public List<PriceHistory> findAll() {
-        String sql = """
-                SELECT id,product_id,old_price,new_price,changed_at
-                 FROM price_history
-                 ORDER BY changed_at DESC
-                """;
-        return jdbcTemplate.query(sql, rowMapper);
-    }
-
-    @Override
     public List<ProductPriceChange> findProductPriceChanges(OffsetDateTime start, OffsetDateTime end){
         String sql = """
                 SELECT
@@ -81,59 +68,5 @@ public class JdbcPriceHistoryDAO implements PriceHistoryDAO {
                 rs.getBigDecimal("new_price"),
                 rs.getObject("changed_at", OffsetDateTime.class)
         ),start,end);
-    }
-
-    @Override
-    public List<PriceHistory> findByProductId(Long id) {
-        if(id == null || id <= 0) {
-            throw new IllegalArgumentException("ID must be strictly positive");
-        }
-        String sql = """
-                        SELECT id,product_id,old_price,new_price,changed_at
-                         FROM price_history
-                         WHERE product_id = ?
-                         ORDER BY changed_at DESC
-                """;
-        return jdbcTemplate.query(sql, rowMapper, id);
-    }
-
-    @Override
-    public List<PriceHistory> findByProductIdAndDateRange(Long id, OffsetDateTime start, OffsetDateTime end) {
-        if(id == null || id <= 0) {
-            throw new IllegalArgumentException("ID must be strictly positive");
-        }
-        String sql = """
-                SELECT id,product_id,old_price,new_price,changed_at
-                FROM price_history
-                WHERE product_id = ? AND changed_at BETWEEN ? AND ?
-                ORDER BY changed_at DESC
-                """;
-
-        return jdbcTemplate.query(sql, rowMapper, id, start, end);
-    }
-
-    @Override
-    public List<PriceHistory> findByDateRange(OffsetDateTime start, OffsetDateTime end) {
-        String sql = """
-                SELECT id,product_id,old_price,new_price,changed_at
-                FROM price_history
-                WHERE changed_at BETWEEN ? AND ?
-                ORDER BY changed_at DESC
-                """;
-
-        return jdbcTemplate.query(sql, rowMapper, start, end);
-    }
-
-    @Override
-    public boolean deleteById(Long id) {
-        if(id == null || id <= 0) {
-            throw new IllegalArgumentException("ID must be strictly positive");
-        }
-        String sql = """
-                DELETE FROM price_history
-                WHERE id = ?
-                """;
-        int rowsAffected = jdbcTemplate.update(sql, id);
-        return rowsAffected > 0;
     }
 }

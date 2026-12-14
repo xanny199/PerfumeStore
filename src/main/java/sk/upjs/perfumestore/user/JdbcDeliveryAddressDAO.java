@@ -34,22 +34,6 @@ public class JdbcDeliveryAddressDAO implements DeliveryAddressDAO {
     }
 
     @Override
-    public List<DeliveryAddress> findAll() {
-        String sql = """
-                SELECT\s
-                    id,
-                    user_id,
-                    street,
-                    city,
-                    postal_code,
-                    country
-                FROM delivery_address
-               \s""";
-
-        return Collections.unmodifiableList(jdbcTemplate.query(sql, rowMapper));
-    }
-
-    @Override
     public Optional<DeliveryAddress> findById(Long id) {
         if (id == null || id <= 0) {
             throw new IllegalArgumentException("Delivery address id cannot be null or zero or negative");
@@ -132,29 +116,6 @@ public class JdbcDeliveryAddressDAO implements DeliveryAddressDAO {
     }
 
     @Override
-    public void update(DeliveryAddress deliveryAddress) {
-        validateDeliveryAddressID(deliveryAddress);
-        validateDeliveryAddressData(deliveryAddress);
-
-        String sql = """
-                UPDATE delivery_address
-                SET street=?, city=?, postal_code=?, country=?
-                WHERE id=?
-                """;
-
-        var affectedRows = jdbcTemplate.update(
-                sql,
-                deliveryAddress.street(),
-                deliveryAddress.city(),
-                deliveryAddress.postalCode(),
-                deliveryAddress.country(),
-                deliveryAddress.id()
-        );
-
-        if (affectedRows == 0) throw new NotFoundException("Delivery address was not found");
-    }
-
-    @Override
     public boolean isUsedInSaleTransaction(Long id){
         String sql = "SELECT EXISTS (SELECT 1 FROM sale_transaction WHERE delivery_address_id = ?)";
         Boolean exists = jdbcTemplate.queryForObject(sql, Boolean.class, id);
@@ -168,23 +129,6 @@ public class JdbcDeliveryAddressDAO implements DeliveryAddressDAO {
         if (rowsAffected == 0) {
             throw new NotFoundException("Delivery address was not found");
         }
-    }
-
-    @Override
-    public boolean existsById(Long id) {
-        if (id == null || id <= 0) {
-            throw new IllegalArgumentException("Delivery address id cannot be null or zero or negative");
-        }
-
-        String sql = """
-                SELECT EXISTS (
-                    SELECT 1
-                    FROM delivery_address
-                    WHERE id=?
-                )
-                """;
-
-        return jdbcTemplate.queryForObject(sql, Boolean.class, id);
     }
 
     @Override

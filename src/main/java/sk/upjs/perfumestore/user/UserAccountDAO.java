@@ -10,11 +10,7 @@ public interface UserAccountDAO {
 
     Optional<String> findHashByEmail(String email);
 
-    List<UserAccount> findAll();
-
     List<UserAccount> findAllByRole(UserAccount.Role role);
-
-    List<UserAccount> findAllActive();
 
     boolean existsByEmail(String email);
 

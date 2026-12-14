@@ -14,7 +14,5 @@ public interface CartDAO {
 
     void deleteItem(Long cartId, Long productId);
 
-    void removeItem(Long cartId, Long productId);
-
     void clearAll(Long cartId);
 }

@@ -10,6 +10,7 @@ import java.sql.Statement;
 import java.sql.Timestamp;
 import java.sql.Types;
 import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
 import java.util.*;
 
 public class JdbcSaleTransactionDAO implements SaleTransactionDAO {
@@ -79,7 +80,8 @@ public class JdbcSaleTransactionDAO implements SaleTransactionDAO {
         }, keyHolder);
 
         Number key = (Number) keyHolder.getKeys().get("id");
-        OffsetDateTime createdAt = (OffsetDateTime) keyHolder.getKeys().get("created_at");
+        Timestamp timestamp = (Timestamp) keyHolder.getKeys().get("created_at");
+        OffsetDateTime createdAt = timestamp.toInstant().atOffset(ZoneOffset.UTC);
 
         if (!saleTransaction.items().isEmpty()) {
             String sqlForItem = "INSERT INTO transaction_item(product_id,transaction_id,quantity,unit_price) VALUES(?,?,?,?)";

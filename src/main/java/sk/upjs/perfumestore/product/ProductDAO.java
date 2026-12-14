@@ -16,8 +16,6 @@ public interface ProductDAO {
 
     List<Product> findAllAvailable();
 
-    Boolean deleteById(Long id);
-
     void updatePrice(Long id, BigDecimal newPrice);
 
     void changeAvailability(Long id, Boolean newAvailability);

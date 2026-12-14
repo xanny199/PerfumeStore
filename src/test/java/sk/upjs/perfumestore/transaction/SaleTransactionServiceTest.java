@@ -189,13 +189,6 @@ class SaleTransactionServiceTest {
     }
 
     @Test
-    void testFindAllByTransactionStatus() {
-        when(sales.findByStatus(PENDING)).thenReturn(List.of(ORDER));
-        assertEquals(List.of(ORDER), service.findAllByTransactionStatus(PENDING));
-        assertThrows(IllegalArgumentException.class, () -> service.findAllByTransactionStatus(null));
-    }
-
-    @Test
     void testFindAllCompletedTransaction() {
         when(sales.findSaleTransactionsByDateRange(START, END)).thenReturn(List.of(SALE));
         assertEquals(List.of(SALE), service.findAllCompletedTransaction(START, END));

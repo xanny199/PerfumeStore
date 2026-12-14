@@ -40,17 +40,6 @@ class JdbcDeliveryAddressDAOTest {
     }
 
     @Test
-    void testFindAll() {
-        DeliveryAddress first = addAddress(addUser("first@example.test"));
-        DeliveryAddress second = addAddress(addUser("second@example.test"));
-
-        List<DeliveryAddress> addresses = addressDAO.findAll();
-
-        assertTrue(addresses.contains(first));
-        assertTrue(addresses.contains(second));
-    }
-
-    @Test
     void testFindById() {
         DeliveryAddress address = addAddress(addUser("client@example.test"));
 
@@ -111,59 +100,6 @@ class JdbcDeliveryAddressDAOTest {
         for (DeliveryAddress invalid : invalidAddresses(address)) {
             assertThrows(IllegalArgumentException.class, () -> addressDAO.create(invalid));
         }
-    }
-
-    @Test
-    void testUpdate() {
-        DeliveryAddress address = addAddress(addUser("client@example.test"));
-        DeliveryAddress updated = new DeliveryAddress(
-                address.id(), address.userId(), "Nova 20", "Presov", "08001", "Slovakia");
-
-        addressDAO.update(updated);
-
-        assertEquals(Optional.of(updated), addressDAO.findById(address.id()));
-    }
-
-    @Test
-    void testUpdateWithInvalidId() {
-        DeliveryAddress address = newAddress(1L);
-
-        assertThrows(IllegalArgumentException.class, () -> addressDAO.update(null));
-        assertThrows(IllegalArgumentException.class, () -> addressDAO.update(address));
-        assertThrows(IllegalArgumentException.class, () -> addressDAO.update(address.withId(0L)));
-        assertThrows(IllegalArgumentException.class, () -> addressDAO.update(address.withId(-1L)));
-    }
-
-    @Test
-    void testUpdateWithInvalidData() {
-        DeliveryAddress address = addAddress(addUser("client@example.test"));
-
-        for (DeliveryAddress invalid : invalidAddresses(address)) {
-            assertThrows(IllegalArgumentException.class, () -> addressDAO.update(invalid));
-        }
-        assertEquals(Optional.of(address), addressDAO.findById(address.id()));
-    }
-
-    @Test
-    void testUpdateForMissingAddress() {
-        DeliveryAddress address = newAddress(addUser("client@example.test")).withId(MISSING_ID);
-
-        assertThrows(NotFoundException.class, () -> addressDAO.update(address));
-    }
-
-    @Test
-    void testExistsById() {
-        DeliveryAddress address = addAddress(addUser("client@example.test"));
-
-        assertTrue(addressDAO.existsById(address.id()));
-        assertFalse(addressDAO.existsById(MISSING_ID));
-    }
-
-    @Test
-    void testExistsByIdWithInvalidId() {
-        assertThrows(IllegalArgumentException.class, () -> addressDAO.existsById(null));
-        assertThrows(IllegalArgumentException.class, () -> addressDAO.existsById(0L));
-        assertThrows(IllegalArgumentException.class, () -> addressDAO.existsById(-1L));
     }
 
     @Test
