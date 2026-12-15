@@ -26,7 +26,7 @@ import sk.upjs.perfumestore.controller.account.MyAccountController;
 import sk.upjs.perfumestore.controller.common.LoginController;
 import sk.upjs.perfumestore.controller.common.MainLayoutController;
 import sk.upjs.perfumestore.controller.common.RegisterController;
-import sk.upjs.perfumestore.controller.order.OrderManagementController;
+import sk.upjs.perfumestore.controller.cashier.OrderManagementController;
 import sk.upjs.perfumestore.product.Product;
 import sk.upjs.perfumestore.product.ProductService;
 import sk.upjs.perfumestore.product.productImage.ProductImageService;

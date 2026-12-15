@@ -90,7 +90,7 @@ public class OrdersDetailsContorller {
                 DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm")
         ));
         orderStatusLabel.setText("Status: " + saleTransaction.status());
-        orderTypeLabel.setText("Type: " + saleTransaction.transactionType());
+        orderTypeLabel.setText("Type: " + saleTransaction.transactionType().name().replace("_ ", " "));
 
         totalPriceLabel.setText("Total Price: " + saleTransaction.totalPrice() + " €");
 

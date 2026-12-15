@@ -1,4 +1,4 @@
-package sk.upjs.perfumestore.controller.order;
+package sk.upjs.perfumestore.controller.cashier;
 
 import javafx.beans.binding.Bindings;
 import javafx.beans.property.ReadOnlyObjectWrapper;
@@ -12,13 +12,13 @@ import javafx.scene.input.MouseEvent;
 import sk.upjs.perfumestore.config.SceneManager;
 import sk.upjs.perfumestore.config.UIComponentConfigurator;
 import sk.upjs.perfumestore.controller.common.MainLayoutController;
+import sk.upjs.perfumestore.controller.order.OrdersDetailsContorller;
 import sk.upjs.perfumestore.exception.NotFoundException;
 import sk.upjs.perfumestore.transaction.SaleTransaction;
 import sk.upjs.perfumestore.transaction.SaleTransactionService;
 import sk.upjs.perfumestore.user.UserAccountService;
 
 import java.math.BigDecimal;
-import java.sql.Timestamp;
 import java.time.OffsetDateTime;
 import java.util.stream.Stream;
 
