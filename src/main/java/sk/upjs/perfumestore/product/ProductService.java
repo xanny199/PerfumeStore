@@ -146,7 +146,15 @@ public class ProductService {
         if (imageName == null || imageName.isBlank()) {
             throw new IllegalArgumentException("Image name cannot be empty");
         }
-        String imagePath = "/sk/upjs/perfumestore/images/" + imageName.trim() + ".png";
+        String imagePath = null;
+        if (category == Product.CategoryType.PARFUM){
+            imagePath = "/sk/upjs/perfumestore/images/parfums/" + imageName.trim() + ".png";
+        }else if(category == Product.CategoryType.COSMETICS){
+            imagePath = "/sk/upjs/perfumestore/images/cosmetics/" + imageName.trim() + ".png";
+        }else if(category == Product.CategoryType.HOME_FRAGRANCE){
+            imagePath = "/sk/upjs/perfumestore/images/home-fragrance/" + imageName.trim() + ".png";
+        }
+
         if (ProductService.class.getResource(imagePath) == null) {
             throw new BadRequestException("Image does not exist in resources");
         }
